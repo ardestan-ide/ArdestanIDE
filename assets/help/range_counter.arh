@@ -4,7 +4,7 @@
 			"instanceName": "loadbang_0",
 			"className": "loadbang",
 			"x": 40,
-			"y": 110,
+			"y": 145,
 			"w": 96,
 			"h": 16,
 			"numOfInlets": 1,
@@ -17,7 +17,7 @@
 			"instanceName": "symbol_0",
 			"className": "symbol",
 			"x": 40,
-			"y": 140,
+			"y": 175,
 			"w": 128,
 			"h": 16,
 			"numOfInlets": 2,
@@ -35,7 +35,7 @@
 			"instanceName": "metro_0",
 			"className": "metro",
 			"x": 40,
-			"y": 170,
+			"y": 205,
 			"w": 104,
 			"h": 16,
 			"numOfInlets": 2,
@@ -53,7 +53,7 @@
 			"instanceName": "range_counter_0",
 			"className": "range_counter",
 			"x": 40,
-			"y": 205,
+			"y": 240,
 			"w": 208,
 			"h": 16,
 			"numOfInlets": 3,
@@ -75,7 +75,7 @@
 			"instanceName": "serial_println_0",
 			"className": "serial_println",
 			"x": 40,
-			"y": 240,
+			"y": 275,
 			"w": 144,
 			"h": 16,
 			"numOfInlets": 3,
@@ -88,7 +88,7 @@
 			"instanceName": "toggle_0",
 			"className": "toggle",
 			"x": 300,
-			"y": 205,
+			"y": 240,
 			"w": 80,
 			"h": 16,
 			"numOfInlets": 1,
@@ -101,7 +101,7 @@
 			"instanceName": "dout_0",
 			"className": "dout",
 			"x": 300,
-			"y": 240,
+			"y": 275,
 			"w": 88,
 			"h": 16,
 			"numOfInlets": 1,
@@ -145,7 +145,17 @@
 			"src": "range_counter_0",
 			"outletNo": 1,
 			"dest": "toggle_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					243,
+					278
+				],
+				[
+					305,
+					278
+				]
+			]
 		},
 		{
 			"src": "toggle_0",
@@ -177,7 +187,7 @@
 		},
 		{
 			"x": 40,
-			"y": 290,
+			"y": 325,
 			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n  bang: output the current value, then add the step\n        (default 1), wrapping inside [min, max].\n  integer/float: set the current value, clamped to\n        the range, without output.\n\nmiddle inlet: set min without output.\nright inlet: set max without output.\n  If min > max the two are swapped.",
 			"fontName": "Courier",
 			"fontSize": 12.0,
@@ -187,7 +197,7 @@
 		},
 		{
 			"x": 460,
-			"y": 290,
+			"y": 325,
 			"comment": "----------------\n    outlets\n----------------\nleft outlet: the current count, as an integer.\nright outlet: bang (carry) when the count wraps,\n  together with the wrapped value.\n\n----------------\n   arguments\n----------------\narguments (optional):\n\n    max, or min max, or min max step.\n    No argument counts 0 to 255.\n    range_counter 7 counts 0 to 7.\n    range_counter 0 255 -1 counts down from 255.\n    Counting starts at min, or at max when the\n    step is negative. A step of 0 holds the value.",
 			"fontName": "Courier",
 			"fontSize": 12.0,
@@ -197,7 +207,7 @@
 		},
 		{
 			"x": 40,
-			"y": 560,
+			"y": 595,
 			"comment": "----------------\n    see also\n----------------\ncounter, int, metro\n\nAI-generated built-in object (2027-01-01).",
 			"fontName": "Courier",
 			"fontSize": 12.0,

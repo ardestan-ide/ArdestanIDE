@@ -4,7 +4,7 @@
 			"instanceName": "loadbang_0",
 			"className": "loadbang",
 			"x": 30,
-			"y": 110,
+			"y": 250,
 			"w": 96,
 			"h": 16,
 			"numOfInlets": 1,
@@ -17,7 +17,7 @@
 			"instanceName": "int_0",
 			"className": "int",
 			"x": 30,
-			"y": 143,
+			"y": 283,
 			"w": 72,
 			"h": 16,
 			"numOfInlets": 2,
@@ -35,7 +35,7 @@
 			"instanceName": "&_0",
 			"className": "&",
 			"x": 30,
-			"y": 190,
+			"y": 330,
 			"w": 64,
 			"h": 16,
 			"numOfInlets": 2,
@@ -53,8 +53,8 @@
 			"instanceName": "serial_println_0",
 			"className": "serial_println",
 			"x": 30,
-			"y": 225,
-			"w": 160,
+			"y": 365,
+			"w": 212,
 			"h": 16,
 			"numOfInlets": 3,
 			"numOfOutlets": 1,
@@ -70,8 +70,8 @@
 		{
 			"instanceName": "|_0",
 			"className": "|",
-			"x": 200,
-			"y": 190,
+			"x": 220,
+			"y": 330,
 			"w": 64,
 			"h": 16,
 			"numOfInlets": 2,
@@ -88,9 +88,9 @@
 		{
 			"instanceName": "serial_println_1",
 			"className": "serial_println",
-			"x": 200,
-			"y": 225,
-			"w": 160,
+			"x": 220,
+			"y": 402,
+			"w": 212,
 			"h": 16,
 			"numOfInlets": 3,
 			"numOfOutlets": 1,
@@ -106,8 +106,8 @@
 		{
 			"instanceName": "^_0",
 			"className": "^",
-			"x": 370,
-			"y": 190,
+			"x": 410,
+			"y": 330,
 			"w": 64,
 			"h": 16,
 			"numOfInlets": 2,
@@ -124,9 +124,9 @@
 		{
 			"instanceName": "serial_println_2",
 			"className": "serial_println",
-			"x": 370,
-			"y": 225,
-			"w": 160,
+			"x": 410,
+			"y": 365,
+			"w": 212,
 			"h": 16,
 			"numOfInlets": 3,
 			"numOfOutlets": 1,
@@ -142,8 +142,8 @@
 		{
 			"instanceName": "<<_0",
 			"className": "<<",
-			"x": 540,
-			"y": 190,
+			"x": 600,
+			"y": 330,
 			"w": 64,
 			"h": 16,
 			"numOfInlets": 2,
@@ -160,9 +160,9 @@
 		{
 			"instanceName": "serial_println_3",
 			"className": "serial_println",
-			"x": 540,
-			"y": 225,
-			"w": 160,
+			"x": 600,
+			"y": 402,
+			"w": 212,
 			"h": 16,
 			"numOfInlets": 3,
 			"numOfOutlets": 1,
@@ -178,8 +178,8 @@
 		{
 			"instanceName": ">>_0",
 			"className": ">>",
-			"x": 710,
-			"y": 190,
+			"x": 790,
+			"y": 330,
 			"w": 64,
 			"h": 16,
 			"numOfInlets": 2,
@@ -196,9 +196,9 @@
 		{
 			"instanceName": "serial_println_4",
 			"className": "serial_println",
-			"x": 710,
-			"y": 225,
-			"w": 160,
+			"x": 790,
+			"y": 365,
+			"w": 212,
 			"h": 16,
 			"numOfInlets": 3,
 			"numOfOutlets": 1,
@@ -215,7 +215,7 @@
 			"instanceName": "serial_0",
 			"className": "serial",
 			"x": 30,
-			"y": 270,
+			"y": 448,
 			"w": 120,
 			"h": 16,
 			"numOfInlets": 2,
@@ -253,7 +253,17 @@
 			"src": "int_0",
 			"outletNo": 0,
 			"dest": "|_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					35,
+					315
+				],
+				[
+					225,
+					315
+				]
+			]
 		},
 		{
 			"src": "|_0",
@@ -265,7 +275,17 @@
 			"src": "int_0",
 			"outletNo": 0,
 			"dest": "^_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					35,
+					315
+				],
+				[
+					415,
+					315
+				]
+			]
 		},
 		{
 			"src": "^_0",
@@ -277,7 +297,17 @@
 			"src": "int_0",
 			"outletNo": 0,
 			"dest": "<<_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					35,
+					315
+				],
+				[
+					605,
+					315
+				]
+			]
 		},
 		{
 			"src": "<<_0",
@@ -289,7 +319,17 @@
 			"src": "int_0",
 			"outletNo": 0,
 			"dest": ">>_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					35,
+					315
+				],
+				[
+					795,
+					315
+				]
+			]
 		},
 		{
 			"src": ">>_0",
@@ -321,7 +361,7 @@
 		},
 		{
 			"x": 30,
-			"y": 320,
+			"y": 498,
 			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n    left operand. Only this inlet is hot: when a\n    value arrives here, the operation is performed\n    and the result is output.\n\nright inlet\n\n    right operand. A value arriving here is stored\n    silently and used from the next calculation on.\n    The optional argument is its initial value.",
 			"fontName": "Courier",
 			"fontSize": 12.0,
@@ -331,7 +371,7 @@
 		},
 		{
 			"x": 430,
-			"y": 320,
+			"y": 498,
 			"comment": "----------------\n    outlets\n----------------\nleft outlet\n\n    The integer result. Bitwise operations are\n    always integer operations: a float operand is\n    truncated toward zero (and clamped to the\n    32-bit integer range) before the operation.\n    The shift count of << and >> is clamped to\n    0-31; << wraps modulo 2^32 and >> is\n    arithmetic (sign-extending), so -8 >> 2 = -2.\n\n----------------\n    see also\n----------------\nbop (band bor bxor shl shr), shift595,\nlogical operators, arithmetic operators\n\nAI-generated built-in objects (2027-01-02).",
 			"fontName": "Courier",
 			"fontSize": 12.0,

@@ -104,7 +104,7 @@
 			"b": 0
 		},
 		{
-			"x": 420,
+			"x": 475,
 			"y": 280,
 			"comment": "----------------\n    outlets\n----------------\nThe shift595 object has no outlet.\n\n----------------\n   arguments\n----------------\narguments (required):\n\n    data pin, latch pin, clock pin.\n    Example: shift595 11 8 12\n    A pin name D0-D69 or A0-A15 may be written\n    instead of a pin number.",
 			"fontName": "Courier",
