@@ -1872,6 +1872,14 @@ class EditorController extends ChangeNotifier {
   /// clamped to <= 0, making them unreachable and snapping
   /// zoom-around-cursor pan back to 0).
   void clampPan(Size viewSize) {
+    if (!viewSize.width.isFinite ||
+        !viewSize.height.isFinite ||
+        viewSize.width <= 0 ||
+        viewSize.height <= 0 ||
+        !zoom.isFinite ||
+        zoom <= 0) {
+      return;
+    }
     var minX = 0.0;
     var minY = 0.0;
     var maxX = 0.0;
@@ -1912,16 +1920,40 @@ class EditorController extends ChangeNotifier {
         button.y + (button.h > 0 ? button.h.toDouble() : 28.0),
       );
     }
-    // Pan range that keeps the content (plus a 40-unit margin)
-    // reachable: content left edge at most at the view's right
-    // side minus margin, right edge at least at the margin.
-    final maxPanX = math.max(viewSize.width - 40, -(minX - 40) * zoom);
-    final minPanX = math.min(0.0, viewSize.width - (maxX + 40) * zoom);
-    final maxPanY = math.max(viewSize.height - 40, -(minY - 40) * zoom);
-    final minPanY = math.min(0.0, viewSize.height - (maxY + 40) * zoom);
+    for (final conn in program.connections) {
+      for (final point in conn.points) {
+        if (!point.x.isFinite || !point.y.isFinite) continue;
+        minX = math.min(minX, point.x);
+        minY = math.min(minY, point.y);
+        maxX = math.max(maxX, point.x);
+        maxY = math.max(maxY, point.y);
+      }
+    }
+    // Scroll range: the two edge-aligned pans for the content
+    // plus the same 40-unit margin the scroll bars use --
+    // left/top margin at the view's left/top edge, and
+    // right/bottom margin at the view's right/bottom edge.
+    // The range also includes pan 0, the view a patch opens
+    // with, so content placed away from the origin (including
+    // at negative coordinates, M6) stays reachable by
+    // scrolling from there. It must not extend a view-size
+    // beyond either edge: that let a patch be scrolled almost
+    // entirely off-screen into blank canvas while the scroll
+    // bar thumb sat clamped at its end (scroll overflow).
+    // When the content fits the view the edge-aligned pans
+    // swap order; the hull of the three values is then every
+    // pan that keeps the whole patch visible, plus pan 0.
+    double clampAxis(double panValue, double view, double min, double max) {
+      final startEdgePan = -(min - 40) * zoom;
+      final endEdgePan = view - (max + 40) * zoom;
+      final low = math.min(0.0, math.min(startEdgePan, endEdgePan));
+      final high = math.max(0.0, math.max(startEdgePan, endEdgePan));
+      return panValue.clamp(low, high);
+    }
+
     pan = Offset(
-      pan.dx.clamp(math.min(minPanX, maxPanX), math.max(minPanX, maxPanX)),
-      pan.dy.clamp(math.min(minPanY, maxPanY), math.max(minPanY, maxPanY)),
+      clampAxis(pan.dx, viewSize.width, minX, maxX),
+      clampAxis(pan.dy, viewSize.height, minY, maxY),
     );
   }
 
