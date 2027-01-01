@@ -522,6 +522,14 @@ void main() {
       expect(ArgType.convertToSymID('timer_callback'), 'ID_TIMER_CALLBACK');
       expect(ArgType.convertToSymID('=='), 'ID_EQ');
       expect(ArgType.convertToSymID('&&'), 'ID_LAND');
+      // Bitwise operators (AI-generated addition, 2027-01-02).
+      expect(ArgType.convertToSymID('&'), 'ID_BAND');
+      expect(ArgType.convertToSymID('|'), 'ID_BOR');
+      expect(ArgType.convertToSymID('^'), 'ID_BXOR');
+      expect(ArgType.convertToSymID('<<'), 'ID_SHL');
+      expect(ArgType.convertToSymID('>>'), 'ID_SHR');
+      expect(ArBinOpID.byClassName['&'], ArBinOpID.band);
+      expect(ArBinOpID.byClassName['>>'], ArBinOpID.shr);
     });
   });
 }

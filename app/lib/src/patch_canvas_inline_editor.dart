@@ -353,7 +353,9 @@ extension _PatchCanvasInlineEditor on PatchCanvasState {
                   fontFamily: _editingComment
                       ? commentFontName
                       : PatchGeometry.boxFontFamily,
-                  fontFamilyFallback: PatchGeometry.fontFallback,
+                  fontFamilyFallback: _editingComment
+                      ? PatchGeometry.fontFallbackFor(commentFontName)
+                      : PatchGeometry.fontFallback,
                   fontSize:
                       (_editingComment
                           ? commentFontSize

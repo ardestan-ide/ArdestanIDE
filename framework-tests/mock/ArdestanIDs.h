@@ -57,6 +57,12 @@ enum ARSymID: int32_t
     ID_SUB,
     ID_SYMBOL,
     ID_TIMER_CALLBACK,
+    // Bitwise operator names (AI-generated addition, 2027-01-02).
+    ID_BAND,
+    ID_BOR,
+    ID_BXOR,
+    ID_SHL,
+    ID_SHR,
     ID_A6,
     ID_A7,
     ID_A8,

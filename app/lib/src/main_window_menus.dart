@@ -93,10 +93,20 @@ extension _MainWindowMenus on _MainWindowState {
               ],
               child: const Text('Recent Projects'),
             ),
+            // Examples are grouped into category submenus
+            // (Basic Tutorials / ARDX Compatible) so the
+            // 30 projects do not form one long flat menu.
             SubmenuButton(
               menuChildren: [
-                for (final name in ArdestanAssets.exampleProjects.keys)
-                  _item(name, null, () => _openExampleProject(name)),
+                for (final category
+                    in ArdestanAssets.exampleProjectCategories.entries)
+                  SubmenuButton(
+                    menuChildren: [
+                      for (final name in category.value.keys)
+                        _item(name, null, () => _openExampleProject(name)),
+                    ],
+                    child: Text(category.key),
+                  ),
               ],
               child: const Text('Examples'),
             ),

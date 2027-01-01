@@ -15,8 +15,11 @@ void main() {
       db = await ArClassDatabase.loadDefault();
     });
 
-    test('loads the 45 default classes', () {
-      expect(db.length, 45);
+    test('loads the 53 default classes', () {
+      expect(db.length, 53);
+      expect(db.classNames, containsAll(['counter', 'range_counter']));
+      // Bitwise operators (AI-generated addition, 2027-01-02).
+      expect(db.classNames, containsAll(['&', '|', '^', '<<', '>>']));
       expect(db.classNames, containsAll(['metro', 'gate', '==', 'inlet']));
       // classNames is sorted.
       final sorted = [...db.classNames]..sort();

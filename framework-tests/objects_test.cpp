@@ -28,6 +28,7 @@
 #include "arobj_aout.h"
 #include "arobj_bang.h"
 #include "arobj_bop.h"
+#include "arobj_counter.hpp"
 #include "arobj_delay.h"
 #include "arobj_din.h"
 #include "arobj_din_change.h"
@@ -42,6 +43,7 @@
 #include "arobj_pin_mode.h"
 #include "arobj_poll.h"
 #include "arobj_random.h"
+#include "arobj_range_counter.hpp"
 #include "arobj_select.h"
 #include "arobj_serial.h"
 #include "arobj_serial_in.h"
@@ -410,7 +412,7 @@ static void test_float_int_symbol_string(void)
 }
 
 //----------------------------------------------------------------------------
-// bop and the 14 operator classes (rewritten to bop + operator id).
+// bop and the 18 operator classes (rewritten to bop + operator id).
 // Direct bop takes a symbol argument (DB argTypes "s"), e.g. bop add.
 //----------------------------------------------------------------------------
 static void setup_bop_int(int binop_id, int32_t rhs)
@@ -503,6 +505,49 @@ static void test_bop(void)
     send_float(OBJ, 0, 5.5f);
     CHECK_EQ(log_count(), 1);
     CHECK_FEQ(log_at(0).value.f, 1.5);
+
+    // Bitwise operators (AI-generated addition, 2027-01-02):
+    // & | ^ << >> on 32-bit integers.
+    {
+        struct { int id; int32_t rhs; int32_t lhs; int32_t want; }
+        cases[] = {
+            { BINOP_ID_BAND, 10, 12, 8 },
+            { BINOP_ID_BOR,  10, 12, 14 },
+            { BINOP_ID_BXOR, 10, 12, 6 },
+            { BINOP_ID_SHL,  2,  12, 48 },
+            { BINOP_ID_SHR,  2,  12, 3 },
+            { BINOP_ID_SHR,  2,  -8, -2 },        // arithmetic >>
+            { BINOP_ID_SHL,  31, 1, INT32_MIN },  // wraps
+            { BINOP_ID_SHL,  99, 1, INT32_MIN },  // count clamped
+            { BINOP_ID_SHR,  -1, 12, 12 },        // count clamped
+            { BINOP_ID_BAND, -1, -5, -5 },
+        };
+        for (size_t k = 0; k < sizeof(cases) / sizeof(cases[0]); k++){
+            reset_world();
+            setup_bop_int(cases[k].id, cases[k].rhs);
+            send_int(OBJ, 0, cases[k].lhs);
+            CHECK_EQ(log_count(), 1);
+            CHECK_EQ(log_at(0).value.i, cases[k].want);
+        }
+    }
+    // Direct bop with a bitwise symbol argument (bop band 10).
+    reset_world();
+    {
+        ARMessageType at[] = { ARMessageType::SYM_ID,
+                               ARMessageType::INT };
+        ARValue av[] = { vsym(ID_BAND), vint(10) };
+        setup_obj(OBJ, trigger_func_bop, 2, init_func_bop, 2, at, av);
+        connect(OBJ, 0, REC0, 0);
+    }
+    send_int(OBJ, 0, 12);
+    CHECK_EQ(log_count(), 1);
+    CHECK_EQ(log_at(0).value.i, 8);
+    // Float operands are truncated to integers, result is int.
+    reset_world();
+    setup_bop_int(BINOP_ID_BOR, 10);
+    send_float(OBJ, 0, 12.9f);
+    CHECK_EQ(log_count(), 1);
+    CHECK_EQ(log_at(0).value.i, 14);
 }
 
 //----------------------------------------------------------------------------
@@ -1441,6 +1486,124 @@ static void test_serial_in(void)
     CHECK_EQ(log_at(1).value.i, 7);           // not the skipped tail
 }
 
+
+//----------------------------------------------------------------------------
+// counter / range_counter (AI-generated built-in objects, 2027-01-01).
+// counter is the simple Pure Data style: bang outputs the current
+// value, then advances. range_counter is the Max style: it wraps
+// inside [min, max] and bangs its right outlet on wrap (carry).
+//----------------------------------------------------------------------------
+static void test_counter_range_counter(void)
+{
+    // counter: 0, 1, 2, ...; int resets silently; right inlet = step.
+    reset_world();
+    setup_obj(OBJ, trigger_func_counter, 2, init_func_counter,
+              0, NULL, NULL);
+    connect(OBJ, 0, REC0, 0);
+    send_bang(OBJ, 0);
+    send_bang(OBJ, 0);
+    send_int(OBJ, 0, 10);                 // reset, no output
+    send_bang(OBJ, 0);
+    send_int(OBJ, 1, -3);                 // step, no output
+    send_bang(OBJ, 0);
+    send_bang(OBJ, 0);
+    CHECK_EQ(log_count(), 5);
+    CHECK_EQ(log_at(0).value.i, 0);
+    CHECK_EQ(log_at(1).value.i, 1);
+    CHECK_EQ(log_at(2).value.i, 10);
+    CHECK_EQ(log_at(3).value.i, 11);
+    CHECK_EQ(log_at(4).value.i, 8);
+
+    // counter with initial value and step arguments; saturates.
+    reset_world();
+    {
+        ARMessageType at[] = { ARMessageType::INT, ARMessageType::INT };
+        ARValue av[] = { vint(INT32_MAX - 1), vint(5) };
+        setup_obj(OBJ, trigger_func_counter, 2, init_func_counter,
+                  2, at, av);
+    }
+    connect(OBJ, 0, REC0, 0);
+    send_bang(OBJ, 0);
+    send_bang(OBJ, 0);
+    send_bang(OBJ, 0);
+    CHECK_EQ(log_count(), 3);
+    CHECK_EQ(log_at(0).value.i, INT32_MAX - 1);
+    CHECK_EQ(log_at(1).value.i, INT32_MAX);   // saturated, no overflow
+    CHECK_EQ(log_at(2).value.i, INT32_MAX);
+
+    // range_counter 0 2: 0, 1, 2, then wraps to 0 with a carry bang
+    // (right outlet first, so the carry is logged before the 0).
+    reset_world();
+    {
+        ARMessageType at[] = { ARMessageType::INT, ARMessageType::INT };
+        ARValue av[] = { vint(0), vint(2) };
+        setup_obj(OBJ, trigger_func_range_counter, 3,
+                  init_func_range_counter, 2, at, av);
+    }
+    connect(OBJ, 0, REC0, 0);
+    connect(OBJ, 1, REC1, 0);
+    send_bang(OBJ, 0);
+    send_bang(OBJ, 0);
+    send_bang(OBJ, 0);
+    send_bang(OBJ, 0);
+    send_bang(OBJ, 0);
+    CHECK_EQ(log_count(), 6);
+    CHECK_EQ(log_at(0).value.i, 0);
+    CHECK_EQ(log_at(1).value.i, 1);
+    CHECK_EQ(log_at(2).value.i, 2);
+    CHECK_EQ(log_at(3).id, REC1);
+    CHECK_EQ(log_at(3).value.sym_id, ID_BANG);
+    CHECK_EQ(log_at(4).value.i, 0);
+    CHECK_EQ(log_at(5).value.i, 1);
+
+    // range_counter 7 (max only) set/clamp and cold min/max inlets.
+    reset_world();
+    {
+        ARMessageType at[] = { ARMessageType::INT };
+        ARValue av[] = { vint(7) };
+        setup_obj(OBJ, trigger_func_range_counter, 3,
+                  init_func_range_counter, 1, at, av);
+    }
+    connect(OBJ, 0, REC0, 0);
+    connect(OBJ, 1, REC1, 0);
+    send_int(OBJ, 0, 99);                 // clamped to 7, no output
+    send_bang(OBJ, 0);                    // 7, wraps for next time
+    send_bang(OBJ, 0);                    // carry + 0
+    send_int(OBJ, 2, 3);                  // new max, no output
+    send_int(OBJ, 0, 3);
+    send_bang(OBJ, 0);                    // 3, wraps to 0
+    send_bang(OBJ, 0);                    // carry + 0
+    CHECK_EQ(log_count(), 6);
+    CHECK_EQ(log_at(0).value.i, 7);
+    CHECK_EQ(log_at(1).id, REC1);
+    CHECK_EQ(log_at(2).value.i, 0);
+    CHECK_EQ(log_at(3).value.i, 3);
+    CHECK_EQ(log_at(4).id, REC1);
+    CHECK_EQ(log_at(5).value.i, 0);
+
+    // range_counter counting down: starts at max, wraps to max.
+    reset_world();
+    {
+        ARMessageType at[] = { ARMessageType::INT, ARMessageType::INT,
+                               ARMessageType::INT };
+        ARValue av[] = { vint(0), vint(2), vint(-1) };
+        setup_obj(OBJ, trigger_func_range_counter, 3,
+                  init_func_range_counter, 3, at, av);
+    }
+    connect(OBJ, 0, REC0, 0);
+    connect(OBJ, 1, REC1, 0);
+    send_bang(OBJ, 0);
+    send_bang(OBJ, 0);
+    send_bang(OBJ, 0);
+    send_bang(OBJ, 0);
+    CHECK_EQ(log_count(), 5);
+    CHECK_EQ(log_at(0).value.i, 2);
+    CHECK_EQ(log_at(1).value.i, 1);
+    CHECK_EQ(log_at(2).value.i, 0);
+    CHECK_EQ(log_at(3).id, REC1);
+    CHECK_EQ(log_at(4).value.i, 2);
+}
+
 //----------------------------------------------------------------------------
 // Runner.
 //----------------------------------------------------------------------------
@@ -1458,6 +1621,7 @@ static const TestCase kTests[] = {
     { "servo_tone_uln2003", test_servo_tone_uln2003 },
     { "trigger_obj", test_trigger_obj },
     { "serial_in", test_serial_in },
+    { "counter_range_counter", test_counter_range_counter },
 };
 
 int main(int argc, char** argv)

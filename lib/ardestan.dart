@@ -5,6 +5,7 @@ export 'src/atomic_file.dart';
 export 'src/errors.dart';
 export 'src/json_codec.dart';
 export 'src/model.dart';
+export 'src/comment_style.dart';
 export 'src/wire_geometry.dart';
 export 'src/class_database.dart';
 export 'src/project.dart';

@@ -134,7 +134,7 @@
 		{
 			"x": 330,
 			"y": 141,
-			"comment": "In everyday patching, prefer the operator objects\nthemselves (+, -, <, ==, &&, ...). The bop object\nis the machinery behind them, but it can also be\nused directly when the operation name is clearer.",
+			"comment": "In everyday patching, prefer the operator objects\nthemselves (+, -, <, ==, &&, ...). The bop object\nis the machinery behind them, but it can also be\nused directly when the operation name is clearer.\nBitwise operations are band, bor, bxor,\nshl and shr (the & | ^ << >> objects).",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,
@@ -164,7 +164,7 @@
 		{
 			"x": 451,
 			"y": 325,
-			"comment": "----------------\n    outlets\n----------------\nleft outlet\n    The result of the operation. Integer and integer\n    give an integer; if either operand is a float,\n    the result is a float. Comparison and logical\n    operations output 1 (true) or 0 (false).\n\n----------------\n   arguments\n----------------\nfirst argument\n\n    The name of the operation: add, sub, mul, div,\n    mod, eq, neq, lt, lteq, gt, gteq, land or lor.\n\nsecond argument (optional)\n\n    The initial value of the right operand.",
+			"comment": "----------------\n    outlets\n----------------\nleft outlet\n    The result of the operation. Integer and integer\n    give an integer; if either operand is a float,\n    the result is a float. Comparison and logical\n    operations output 1 (true) or 0 (false).\n    Bitwise operations output an integer;\n    float operands are truncated to integers.\n\n----------------\n   arguments\n----------------\nfirst argument\n\n    The name of the operation: add, sub, mul, div,\n    mod, eq, neq, lt, lteq, gt, gteq, land, lor,\n    band, bor, bxor, shl or shr.\n\nsecond argument (optional)\n\n    The initial value of the right operand.",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,

@@ -76,6 +76,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'errors.dart';
+import 'comment_style.dart';
 import 'model.dart';
 import 'pdf_document.dart';
 import 'pdf_image.dart';
@@ -851,12 +852,11 @@ class PatchPdfGenerator {
   // Comments
 
   /// Comment lines: CRLF/CR line endings are line breaks (not
-  /// '?' placeholders) and tabs expand to spaces, so width and
-  /// drawing agree (audit L4).
-  static List<String> _commentLines(ArComment c) => c.comment
-      .split(RegExp(r'\r\n|\r|\n'))
-      .map((line) => line.replaceAll('\t', '    '))
-      .toList();
+  /// '?' placeholders), tabs expand to spaces, and heading
+  /// markers (`#` / `##` / `###`, see comment_style.dart) are
+  /// removed, so width and drawing agree (audit L4).
+  static List<ArCommentLine> _commentLines(ArComment c) =>
+      parseCommentLines(c.comment);
 
   /// Sanitised comment font size: non-finite or non-positive
   /// sizes (JSON `1e999`, a programmatic Infinity) fall back to
@@ -870,21 +870,32 @@ class PatchPdfGenerator {
   static double _commentWidth(ArComment c) {
     var w = 0.0;
     for (final line in _commentLines(c)) {
-      w = math.max(w, _textWidth(line, _commentFontSize(c)));
+      w = math.max(
+          w, _textWidth(line.text, line.fontSize(_commentFontSize(c))));
     }
     return w;
   }
 
-  static double _commentHeight(ArComment c) =>
-      _commentLines(c).length * _commentFontSize(c) * 1.2;
+  static double _commentHeight(ArComment c) {
+    var h = 0.0;
+    for (final line in _commentLines(c)) {
+      h += line.fontSize(_commentFontSize(c)) * 1.2;
+    }
+    return h;
+  }
 
   static void _appendComment(
       StringBuffer cs, ArComment c, _LazyFontResolver fonts) {
     final fs = _commentFontSize(c);
-    var y = c.y + fs; // baseline of the first line
-    for (final line in _commentLines(c)) {
-      _appendText(cs, line, c.x.toDouble(), y, fs, c.r, c.g, c.b, fonts);
-      y += fs * 1.2;
+    final lines = _commentLines(c);
+    // Baseline of the first line (a heading's baseline sits
+    // lower by its scaled size).
+    var y = c.y + (lines.isEmpty ? fs : lines.first.fontSize(fs));
+    for (final line in lines) {
+      _appendText(cs, line.text, c.x.toDouble(), y, line.fontSize(fs),
+          c.r, c.g, c.b, fonts,
+          bold: line.bold);
+      y += line.fontSize(fs) * 1.2;
     }
   }
 
@@ -910,7 +921,8 @@ class PatchPdfGenerator {
   /// glyph, and as '?' placeholders otherwise -- see the library
   /// doc comment. Both keep the Java layout advance.
   static void _appendText(StringBuffer cs, String text, double x, double y,
-      double fontSize, int r, int g, int b, _LazyFontResolver fonts) {
+      double fontSize, int r, int g, int b, _LazyFontResolver fonts,
+      {bool bold = false}) {
     if (text.isEmpty) {
       return;
     }
@@ -933,7 +945,10 @@ class PatchPdfGenerator {
       // The y axis is flipped by the cm matrix; the text matrix
       // flips it back for the glyphs themselves.
       if (ascii) {
-        cs.write('BT /F1 ${pdfNumber(fontSize, 2)} Tf 1 0 0 -1 '
+        // /F2 is Courier-Bold (comment headings); its advance
+        // is the same 0.6 em, so layout does not change.
+        cs.write('BT /${bold ? 'F2' : 'F1'} ${pdfNumber(fontSize, 2)} Tf '
+            '1 0 0 -1 '
             '${pdfNumber(cursorX, 2)} ${pdfNumber(y, 2)} Tm '
             '(${escapePdfString(run)}) Tj ET\n');
       } else {

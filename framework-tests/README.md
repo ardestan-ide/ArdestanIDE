@@ -37,7 +37,7 @@ make clean
 - `progmem_test` — 20 checks: `USE_PROGMEM_FOR_OUTLETS` /
   `USE_PROGMEM_FOR_CONNECTIONS` table decoding and dispatch, with
   tables packed by the exact formulas `sketch_writer.dart` emits.
-- `objects-check` — syntax-checks all 31 bundled object sources against
+- `objects-check` — syntax-checks all 32 bundled object sources against
   the framework header (generated-sketch source compatibility).
 - `objects_test` — 12 tests / 231 checks: behavioural tests for the
   bundled objects (`../assets/arduino/object/`), added by the

@@ -4,7 +4,7 @@
 			"instanceName": "loadbang_0",
 			"className": "loadbang",
 			"x": 60,
-			"y": 317,
+			"y": 437,
 			"w": 80,
 			"h": 16,
 			"numOfInlets": 1,
@@ -17,7 +17,7 @@
 			"instanceName": "serial_in_0",
 			"className": "serial_in",
 			"x": 60,
-			"y": 397,
+			"y": 517,
 			"w": 104,
 			"h": 16,
 			"numOfInlets": 1,
@@ -35,7 +35,7 @@
 			"instanceName": "trigger_0",
 			"className": "trigger",
 			"x": 60,
-			"y": 477,
+			"y": 597,
 			"w": 104,
 			"h": 16,
 			"numOfInlets": 1,
@@ -57,7 +57,7 @@
 			"instanceName": "dout_0",
 			"className": "dout",
 			"x": 60,
-			"y": 557,
+			"y": 677,
 			"w": 72,
 			"h": 16,
 			"numOfInlets": 1,
@@ -75,7 +75,7 @@
 			"instanceName": "serial_0",
 			"className": "serial",
 			"x": 320,
-			"y": 317,
+			"y": 437,
 			"w": 104,
 			"h": 16,
 			"numOfInlets": 2,
@@ -111,11 +111,11 @@
 			"points": [
 				[
 					182.0,
-					515
+					635
 				],
 				[
 					64,
-					515
+					635
 				]
 			]
 		},
@@ -127,19 +127,19 @@
 			"points": [
 				[
 					64.0,
-					498.0
+					618.0
 				],
 				[
 					44,
-					498.0
+					618.0
 				],
 				[
 					44,
-					392.0
+					512.0
 				],
 				[
 					64,
-					392.0
+					512.0
 				]
 			]
 		}
@@ -148,8 +148,8 @@
 		{
 			"x": 40,
 			"y": 20,
-			"comment": "16_serial_control_led  Control from the Computer (serial_in)",
-			"fontName": "Courier",
+			"comment": "# Control from the Computer (serial_in)",
+			"fontName": "Arial",
 			"fontSize": 14.0,
 			"r": 0,
 			"g": 0,
@@ -157,9 +157,9 @@
 		},
 		{
 			"x": 40,
-			"y": 46,
-			"comment": "Goal: Receive values from a computer program (Processing, p5.js,\nPython...) and act on them.\nWiring: LED on pin 13. The computer sends null-terminated ASCII, e.g. the\nbytes '1' 0x00 to turn on, '0' 0x00 to turn off, at 9600 baud.\nHow it works: loadbang arms serial_in i (it waits for one integer). When a\nvalue arrives, trigger b i sends it to dout and re-arms serial_in for the\nnext value. Note: serial_in needs a null byte (0x00) after the digits,\nwhich most programming environments can send; the Serial Monitor cannot\neasily do this.\nTry this: Use serial_in i i to receive two values (for example X and Y\nfrom a mouse) and drive two servos.",
-			"fontName": "Courier",
+			"y": 64,
+			"comment": "## Goal\nReceive values from a computer program (Processing, p5.js, Python...) and act\non them.\n\n## Wiring\nLED on pin 13. The computer sends null-terminated ASCII, e.g. the bytes '1'\n0x00 to turn on, '0' 0x00 to turn off, at 9600 baud.\n\n## How it works\nloadbang arms serial_in i (it waits for one integer). When a value arrives,\ntrigger b i sends it to dout and re-arms serial_in for the next value. Note:\nserial_in needs a null byte (0x00) after the digits, which most programming\nenvironments can send; the Serial Monitor cannot easily do this.\n\n## Try this\nUse serial_in i i to receive two values (for example X and Y from a mouse) and\ndrive two servos.",
+			"fontName": "Arial",
 			"fontSize": 14.0,
 			"r": 47,
 			"g": 62,
@@ -170,7 +170,7 @@
 		{
 			"id": "btn_1",
 			"x": 40,
-			"y": 265,
+			"y": 385,
 			"w": 300,
 			"h": 32,
 			"label": "Show circuit diagram (PDF)",

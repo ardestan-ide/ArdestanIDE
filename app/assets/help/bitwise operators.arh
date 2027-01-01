@@ -1,0 +1,343 @@
+{
+	"instances": [
+		{
+			"instanceName": "loadbang_0",
+			"className": "loadbang",
+			"x": 30,
+			"y": 110,
+			"w": 96,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "loadbang"
+		},
+		{
+			"instanceName": "int_0",
+			"className": "int",
+			"x": 30,
+			"y": 143,
+			"w": 72,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "12"
+				}
+			],
+			"valid": true,
+			"boxText": "int 12"
+		},
+		{
+			"instanceName": "&_0",
+			"className": "&",
+			"x": 30,
+			"y": 190,
+			"w": 64,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "10"
+				}
+			],
+			"valid": true,
+			"boxText": "& 10"
+		},
+		{
+			"instanceName": "serial_println_0",
+			"className": "serial_println",
+			"x": 30,
+			"y": 225,
+			"w": 160,
+			"h": 16,
+			"numOfInlets": 3,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "STRING",
+					"value": "\"12 & 10 =\""
+				}
+			],
+			"valid": true,
+			"boxText": "serial_println \"12 & 10 =\""
+		},
+		{
+			"instanceName": "|_0",
+			"className": "|",
+			"x": 200,
+			"y": 190,
+			"w": 64,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "10"
+				}
+			],
+			"valid": true,
+			"boxText": "| 10"
+		},
+		{
+			"instanceName": "serial_println_1",
+			"className": "serial_println",
+			"x": 200,
+			"y": 225,
+			"w": 160,
+			"h": 16,
+			"numOfInlets": 3,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "STRING",
+					"value": "\"12 | 10 =\""
+				}
+			],
+			"valid": true,
+			"boxText": "serial_println \"12 | 10 =\""
+		},
+		{
+			"instanceName": "^_0",
+			"className": "^",
+			"x": 370,
+			"y": 190,
+			"w": 64,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "10"
+				}
+			],
+			"valid": true,
+			"boxText": "^ 10"
+		},
+		{
+			"instanceName": "serial_println_2",
+			"className": "serial_println",
+			"x": 370,
+			"y": 225,
+			"w": 160,
+			"h": 16,
+			"numOfInlets": 3,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "STRING",
+					"value": "\"12 ^ 10 =\""
+				}
+			],
+			"valid": true,
+			"boxText": "serial_println \"12 ^ 10 =\""
+		},
+		{
+			"instanceName": "<<_0",
+			"className": "<<",
+			"x": 540,
+			"y": 190,
+			"w": 64,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "2"
+				}
+			],
+			"valid": true,
+			"boxText": "<< 2"
+		},
+		{
+			"instanceName": "serial_println_3",
+			"className": "serial_println",
+			"x": 540,
+			"y": 225,
+			"w": 160,
+			"h": 16,
+			"numOfInlets": 3,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "STRING",
+					"value": "\"12 << 2 =\""
+				}
+			],
+			"valid": true,
+			"boxText": "serial_println \"12 << 2 =\""
+		},
+		{
+			"instanceName": ">>_0",
+			"className": ">>",
+			"x": 710,
+			"y": 190,
+			"w": 64,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "2"
+				}
+			],
+			"valid": true,
+			"boxText": ">> 2"
+		},
+		{
+			"instanceName": "serial_println_4",
+			"className": "serial_println",
+			"x": 710,
+			"y": 225,
+			"w": 160,
+			"h": 16,
+			"numOfInlets": 3,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "STRING",
+					"value": "\"12 >> 2 =\""
+				}
+			],
+			"valid": true,
+			"boxText": "serial_println \"12 >> 2 =\""
+		},
+		{
+			"instanceName": "serial_0",
+			"className": "serial",
+			"x": 30,
+			"y": 270,
+			"w": 120,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "9600"
+				}
+			],
+			"valid": true,
+			"boxText": "serial 9600"
+		}
+	],
+	"connections": [
+		{
+			"src": "loadbang_0",
+			"outletNo": 0,
+			"dest": "int_0",
+			"inletNo": 0
+		},
+		{
+			"src": "int_0",
+			"outletNo": 0,
+			"dest": "&_0",
+			"inletNo": 0
+		},
+		{
+			"src": "&_0",
+			"outletNo": 0,
+			"dest": "serial_println_0",
+			"inletNo": 0
+		},
+		{
+			"src": "int_0",
+			"outletNo": 0,
+			"dest": "|_0",
+			"inletNo": 0
+		},
+		{
+			"src": "|_0",
+			"outletNo": 0,
+			"dest": "serial_println_1",
+			"inletNo": 0
+		},
+		{
+			"src": "int_0",
+			"outletNo": 0,
+			"dest": "^_0",
+			"inletNo": 0
+		},
+		{
+			"src": "^_0",
+			"outletNo": 0,
+			"dest": "serial_println_2",
+			"inletNo": 0
+		},
+		{
+			"src": "int_0",
+			"outletNo": 0,
+			"dest": "<<_0",
+			"inletNo": 0
+		},
+		{
+			"src": "<<_0",
+			"outletNo": 0,
+			"dest": "serial_println_3",
+			"inletNo": 0
+		},
+		{
+			"src": "int_0",
+			"outletNo": 0,
+			"dest": ">>_0",
+			"inletNo": 0
+		},
+		{
+			"src": ">>_0",
+			"outletNo": 0,
+			"dest": "serial_println_4",
+			"inletNo": 0
+		}
+	],
+	"comments": [
+		{
+			"x": 2,
+			"y": 2,
+			"comment": "bitwise operators",
+			"fontName": "Courier",
+			"fontSize": 30.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 6,
+			"y": 46,
+			"comment": "The bitwise operator objects perform bit-by-bit operations on\n32-bit integers and output the integer result:\n\n    &   bitwise AND        12 & 10  = 8\n    |   bitwise OR         12 | 10  = 14\n    ^   bitwise XOR        12 ^ 10  = 6\n    <<  shift left         12 << 2  = 48\n    >>  shift right        12 >> 2  = 3\n\nAt startup this patch prints those five results to the serial\nmonitor. Masking and setting individual bits is the everyday\nuse: value & 1 tests bit 0, value | 8 sets bit 3, and\n(value >> 4) & 15 extracts bits 4-7 (handy with shift595).",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 30,
+			"y": 320,
+			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n    left operand. Only this inlet is hot: when a\n    value arrives here, the operation is performed\n    and the result is output.\n\nright inlet\n\n    right operand. A value arriving here is stored\n    silently and used from the next calculation on.\n    The optional argument is its initial value.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 430,
+			"y": 320,
+			"comment": "----------------\n    outlets\n----------------\nleft outlet\n\n    The integer result. Bitwise operations are\n    always integer operations: a float operand is\n    truncated toward zero (and clamped to the\n    32-bit integer range) before the operation.\n    The shift count of << and >> is clamped to\n    0-31; << wraps modulo 2^32 and >> is\n    arithmetic (sign-extending), so -8 >> 2 = -2.\n\n----------------\n    see also\n----------------\nbop (band bor bxor shl shr), shift595,\nlogical operators, arithmetic operators\n\nAI-generated built-in objects (2027-01-02).",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		}
+	]
+}

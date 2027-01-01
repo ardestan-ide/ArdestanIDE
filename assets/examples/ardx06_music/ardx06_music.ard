@@ -1,0 +1,473 @@
+{
+	"instances": [
+		{
+			"instanceName": "loadbang_0",
+			"className": "loadbang",
+			"x": 80,
+			"y": 336,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "loadbang"
+		},
+		{
+			"instanceName": "tone_0",
+			"className": "tone",
+			"x": 80,
+			"y": 966,
+			"w": 96,
+			"h": 16,
+			"numOfInlets": 3,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "8"
+				},
+				{
+					"type": "INT",
+					"value": "400"
+				}
+			],
+			"valid": true,
+			"boxText": "tone 8 400"
+		},
+		{
+			"instanceName": "int_0",
+			"className": "int",
+			"x": 80,
+			"y": 476,
+			"w": 72,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "262"
+				}
+			],
+			"valid": true,
+			"boxText": "int 262"
+		},
+		{
+			"instanceName": "int_1",
+			"className": "int",
+			"x": 210,
+			"y": 476,
+			"w": 72,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "262"
+				}
+			],
+			"valid": true,
+			"boxText": "int 262"
+		},
+		{
+			"instanceName": "delay_0",
+			"className": "delay",
+			"x": 210,
+			"y": 406,
+			"w": 88,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "500"
+				}
+			],
+			"valid": true,
+			"boxText": "delay 500"
+		},
+		{
+			"instanceName": "int_2",
+			"className": "int",
+			"x": 340,
+			"y": 476,
+			"w": 72,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "392"
+				}
+			],
+			"valid": true,
+			"boxText": "int 392"
+		},
+		{
+			"instanceName": "delay_1",
+			"className": "delay",
+			"x": 340,
+			"y": 406,
+			"w": 96,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "1000"
+				}
+			],
+			"valid": true,
+			"boxText": "delay 1000"
+		},
+		{
+			"instanceName": "int_3",
+			"className": "int",
+			"x": 470,
+			"y": 476,
+			"w": 72,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "392"
+				}
+			],
+			"valid": true,
+			"boxText": "int 392"
+		},
+		{
+			"instanceName": "delay_2",
+			"className": "delay",
+			"x": 470,
+			"y": 406,
+			"w": 96,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "1500"
+				}
+			],
+			"valid": true,
+			"boxText": "delay 1500"
+		},
+		{
+			"instanceName": "int_4",
+			"className": "int",
+			"x": 600,
+			"y": 476,
+			"w": 72,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "440"
+				}
+			],
+			"valid": true,
+			"boxText": "int 440"
+		},
+		{
+			"instanceName": "delay_3",
+			"className": "delay",
+			"x": 600,
+			"y": 406,
+			"w": 96,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "2000"
+				}
+			],
+			"valid": true,
+			"boxText": "delay 2000"
+		},
+		{
+			"instanceName": "int_5",
+			"className": "int",
+			"x": 730,
+			"y": 476,
+			"w": 72,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "440"
+				}
+			],
+			"valid": true,
+			"boxText": "int 440"
+		},
+		{
+			"instanceName": "delay_4",
+			"className": "delay",
+			"x": 730,
+			"y": 406,
+			"w": 96,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "2500"
+				}
+			],
+			"valid": true,
+			"boxText": "delay 2500"
+		},
+		{
+			"instanceName": "int_6",
+			"className": "int",
+			"x": 860,
+			"y": 476,
+			"w": 72,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "392"
+				}
+			],
+			"valid": true,
+			"boxText": "int 392"
+		},
+		{
+			"instanceName": "delay_5",
+			"className": "delay",
+			"x": 860,
+			"y": 406,
+			"w": 96,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "3000"
+				}
+			],
+			"valid": true,
+			"boxText": "delay 3000"
+		},
+		{
+			"instanceName": "int_7",
+			"className": "int",
+			"x": 990,
+			"y": 476,
+			"w": 56,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "0"
+				}
+			],
+			"valid": true,
+			"boxText": "int 0"
+		},
+		{
+			"instanceName": "delay_6",
+			"className": "delay",
+			"x": 990,
+			"y": 406,
+			"w": 96,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "3500"
+				}
+			],
+			"valid": true,
+			"boxText": "delay 3500"
+		}
+	],
+	"connections": [
+		{
+			"src": "int_0",
+			"outletNo": 0,
+			"dest": "tone_0",
+			"inletNo": 0
+		},
+		{
+			"src": "loadbang_0",
+			"outletNo": 0,
+			"dest": "int_0",
+			"inletNo": 0
+		},
+		{
+			"src": "int_1",
+			"outletNo": 0,
+			"dest": "tone_0",
+			"inletNo": 0
+		},
+		{
+			"src": "loadbang_0",
+			"outletNo": 0,
+			"dest": "delay_0",
+			"inletNo": 0
+		},
+		{
+			"src": "delay_0",
+			"outletNo": 0,
+			"dest": "int_1",
+			"inletNo": 0
+		},
+		{
+			"src": "int_2",
+			"outletNo": 0,
+			"dest": "tone_0",
+			"inletNo": 0
+		},
+		{
+			"src": "loadbang_0",
+			"outletNo": 0,
+			"dest": "delay_1",
+			"inletNo": 0
+		},
+		{
+			"src": "delay_1",
+			"outletNo": 0,
+			"dest": "int_2",
+			"inletNo": 0
+		},
+		{
+			"src": "int_3",
+			"outletNo": 0,
+			"dest": "tone_0",
+			"inletNo": 0
+		},
+		{
+			"src": "loadbang_0",
+			"outletNo": 0,
+			"dest": "delay_2",
+			"inletNo": 0
+		},
+		{
+			"src": "delay_2",
+			"outletNo": 0,
+			"dest": "int_3",
+			"inletNo": 0
+		},
+		{
+			"src": "int_4",
+			"outletNo": 0,
+			"dest": "tone_0",
+			"inletNo": 0
+		},
+		{
+			"src": "loadbang_0",
+			"outletNo": 0,
+			"dest": "delay_3",
+			"inletNo": 0
+		},
+		{
+			"src": "delay_3",
+			"outletNo": 0,
+			"dest": "int_4",
+			"inletNo": 0
+		},
+		{
+			"src": "int_5",
+			"outletNo": 0,
+			"dest": "tone_0",
+			"inletNo": 0
+		},
+		{
+			"src": "loadbang_0",
+			"outletNo": 0,
+			"dest": "delay_4",
+			"inletNo": 0
+		},
+		{
+			"src": "delay_4",
+			"outletNo": 0,
+			"dest": "int_5",
+			"inletNo": 0
+		},
+		{
+			"src": "int_6",
+			"outletNo": 0,
+			"dest": "tone_0",
+			"inletNo": 0
+		},
+		{
+			"src": "loadbang_0",
+			"outletNo": 0,
+			"dest": "delay_5",
+			"inletNo": 0
+		},
+		{
+			"src": "delay_5",
+			"outletNo": 0,
+			"dest": "int_6",
+			"inletNo": 0
+		},
+		{
+			"src": "int_7",
+			"outletNo": 0,
+			"dest": "tone_0",
+			"inletNo": 0
+		},
+		{
+			"src": "loadbang_0",
+			"outletNo": 0,
+			"dest": "delay_6",
+			"inletNo": 0
+		},
+		{
+			"src": "delay_6",
+			"outletNo": 0,
+			"dest": "int_7",
+			"inletNo": 0
+		}
+	],
+	"comments": [
+		{
+			"x": 40,
+			"y": 20,
+			"comment": "# Music (ARDX CIRC-06)",
+			"fontName": "Arial",
+			"fontSize": 14.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 40,
+			"y": 64,
+			"comment": "## Goal\nPlay the first phrase of Twinkle Twinkle on a piezo speaker.\n\n## Wiring\nPiezo speaker between pin 8 and GND.\n\n## How it works\nloadbang fires each int note; delay boxes schedule them 500 ms apart into tone\n8 400. The last int 0 stops the sound.\n\n## Try this\nAdd more int + delay pairs to finish the tune.\n\n(ARDX CIRC example, AI-generated patch; wiring follows the ARDX guide.)",
+			"fontName": "Arial",
+			"fontSize": 14.0,
+			"r": 47,
+			"g": 62,
+			"b": 70
+		}
+	],
+	"buttons": [],
+	"attachmentData": {}
+}

@@ -1,0 +1,264 @@
+{
+	"instances": [
+		{
+			"instanceName": "loadbang_0",
+			"className": "loadbang",
+			"x": 80,
+			"y": 369,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "loadbang"
+		},
+		{
+			"instanceName": "symbol_0",
+			"className": "symbol",
+			"x": 80,
+			"y": 439,
+			"w": 112,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "SYM_ID",
+					"value": "start"
+				}
+			],
+			"valid": true,
+			"boxText": "symbol start"
+		},
+		{
+			"instanceName": "metro_0",
+			"className": "metro",
+			"x": 80,
+			"y": 509,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "20"
+				}
+			],
+			"valid": true,
+			"boxText": "metro 20"
+		},
+		{
+			"instanceName": "range_counter_0",
+			"className": "range_counter",
+			"x": 80,
+			"y": 579,
+			"w": 168,
+			"h": 16,
+			"numOfInlets": 3,
+			"numOfOutlets": 2,
+			"args": [
+				{
+					"type": "INT",
+					"value": "0"
+				},
+				{
+					"type": "INT",
+					"value": "180"
+				}
+			],
+			"valid": true,
+			"boxText": "range_counter 0 180"
+		},
+		{
+			"instanceName": "servo_0",
+			"className": "servo",
+			"x": 80,
+			"y": 649,
+			"w": 72,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "9"
+				}
+			],
+			"valid": true,
+			"boxText": "servo 9"
+		},
+		{
+			"instanceName": "loadbang_1",
+			"className": "loadbang",
+			"x": 380,
+			"y": 369,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "loadbang"
+		},
+		{
+			"instanceName": "symbol_1",
+			"className": "symbol",
+			"x": 380,
+			"y": 439,
+			"w": 112,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "SYM_ID",
+					"value": "start"
+				}
+			],
+			"valid": true,
+			"boxText": "symbol start"
+		},
+		{
+			"instanceName": "metro_1",
+			"className": "metro",
+			"x": 380,
+			"y": 509,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "50"
+				}
+			],
+			"valid": true,
+			"boxText": "metro 50"
+		},
+		{
+			"instanceName": "ain_0",
+			"className": "ain",
+			"x": 380,
+			"y": 579,
+			"w": 64,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "SYM_ID",
+					"value": "A0"
+				}
+			],
+			"valid": true,
+			"boxText": "ain A0"
+		},
+		{
+			"instanceName": "map_0",
+			"className": "map",
+			"x": 380,
+			"y": 649,
+			"w": 144,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "0"
+				},
+				{
+					"type": "INT",
+					"value": "1023"
+				},
+				{
+					"type": "INT",
+					"value": "0"
+				},
+				{
+					"type": "INT",
+					"value": "180"
+				}
+			],
+			"valid": true,
+			"boxText": "map 0 1023 0 180"
+		}
+	],
+	"connections": [
+		{
+			"src": "loadbang_0",
+			"outletNo": 0,
+			"dest": "symbol_0",
+			"inletNo": 0
+		},
+		{
+			"src": "symbol_0",
+			"outletNo": 0,
+			"dest": "metro_0",
+			"inletNo": 0
+		},
+		{
+			"src": "metro_0",
+			"outletNo": 0,
+			"dest": "range_counter_0",
+			"inletNo": 0
+		},
+		{
+			"src": "range_counter_0",
+			"outletNo": 0,
+			"dest": "servo_0",
+			"inletNo": 0
+		},
+		{
+			"src": "loadbang_1",
+			"outletNo": 0,
+			"dest": "symbol_1",
+			"inletNo": 0
+		},
+		{
+			"src": "symbol_1",
+			"outletNo": 0,
+			"dest": "metro_1",
+			"inletNo": 0
+		},
+		{
+			"src": "metro_1",
+			"outletNo": 0,
+			"dest": "ain_0",
+			"inletNo": 0
+		},
+		{
+			"src": "ain_0",
+			"outletNo": 0,
+			"dest": "map_0",
+			"inletNo": 0
+		}
+	],
+	"comments": [
+		{
+			"x": 40,
+			"y": 20,
+			"comment": "# A Single Servo (ARDX CIRC-04)",
+			"fontName": "Arial",
+			"fontSize": 14.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 40,
+			"y": 64,
+			"comment": "## Goal\nSweep a servo back and forth (left chain).\n\n## Wiring\nServo signal on pin 9, power from 5V, common ground. Optional potentiometer on\nA0 for the right-hand chain.\n\n## How it works\nrange_counter 0 180 steps the angle 0..180 degrees. The right chain maps a\nknob on A0 to 0..180; connect its map output to servo 9 (and disconnect the\nleft chain) to steer by hand.\n\n## Try this\nChange metro 20 to metro 5 for a faster sweep.\n\n(ARDX CIRC example, AI-generated patch; wiring follows the ARDX guide.)",
+			"fontName": "Arial",
+			"fontSize": 14.0,
+			"r": 47,
+			"g": 62,
+			"b": 70
+		}
+	],
+	"buttons": [],
+	"attachmentData": {}
+}

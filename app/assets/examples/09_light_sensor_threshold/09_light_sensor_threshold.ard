@@ -4,7 +4,7 @@
 			"instanceName": "loadbang_0",
 			"className": "loadbang",
 			"x": 60,
-			"y": 279,
+			"y": 388,
 			"w": 80,
 			"h": 16,
 			"numOfInlets": 1,
@@ -17,7 +17,7 @@
 			"instanceName": "symbol_0",
 			"className": "symbol",
 			"x": 60,
-			"y": 339,
+			"y": 448,
 			"w": 112,
 			"h": 16,
 			"numOfInlets": 2,
@@ -35,7 +35,7 @@
 			"instanceName": "metro_0",
 			"className": "metro",
 			"x": 60,
-			"y": 399,
+			"y": 508,
 			"w": 88,
 			"h": 16,
 			"numOfInlets": 2,
@@ -53,7 +53,7 @@
 			"instanceName": "ain_0",
 			"className": "ain",
 			"x": 60,
-			"y": 459,
+			"y": 568,
 			"w": 64,
 			"h": 16,
 			"numOfInlets": 1,
@@ -71,7 +71,7 @@
 			"instanceName": "trigger_0",
 			"className": "trigger",
 			"x": 60,
-			"y": 529,
+			"y": 638,
 			"w": 104,
 			"h": 16,
 			"numOfInlets": 1,
@@ -93,7 +93,7 @@
 			"instanceName": "lt_0",
 			"className": "<",
 			"x": 60,
-			"y": 599,
+			"y": 708,
 			"w": 56,
 			"h": 16,
 			"numOfInlets": 2,
@@ -111,7 +111,7 @@
 			"instanceName": "dout_0",
 			"className": "dout",
 			"x": 60,
-			"y": 669,
+			"y": 778,
 			"w": 72,
 			"h": 16,
 			"numOfInlets": 1,
@@ -129,7 +129,7 @@
 			"instanceName": "serial_println_0",
 			"className": "serial_println",
 			"x": 300,
-			"y": 599,
+			"y": 708,
 			"w": 192,
 			"h": 16,
 			"numOfInlets": 3,
@@ -147,7 +147,7 @@
 			"instanceName": "serial_0",
 			"className": "serial",
 			"x": 320,
-			"y": 279,
+			"y": 388,
 			"w": 104,
 			"h": 16,
 			"numOfInlets": 2,
@@ -207,11 +207,11 @@
 			"points": [
 				[
 					182.0,
-					571
+					680
 				],
 				[
 					304.0,
-					571
+					680
 				]
 			]
 		}
@@ -220,8 +220,8 @@
 		{
 			"x": 40,
 			"y": 20,
-			"comment": "09_light_sensor_threshold  Light Sensor Switches an LED",
-			"fontName": "Courier",
+			"comment": "# Light Sensor Switches an LED",
+			"fontName": "Arial",
 			"fontSize": 14.0,
 			"r": 0,
 			"g": 0,
@@ -229,9 +229,9 @@
 		},
 		{
 			"x": 40,
-			"y": 46,
-			"comment": "Goal: A threshold turns a continuous sensor into a decision: dark -> LED\non.\nWiring: CdS light sensor between 5V and A1, 10k ohm resistor between A1\nand GND. LED on pin 13. (Swap sensor/resistor if your values go the other\nway.)\nHow it works: Every 100 ms ain A1 is read. trigger i i sends the value to\nthe Serial Monitor and to < 400, which outputs 1 when it is dark enough.\nTry this: Watch the printed values in your room, then choose a threshold\nthat fits your lighting instead of 400.",
-			"fontName": "Courier",
+			"y": 64,
+			"comment": "## Goal\nA threshold turns a continuous sensor into a decision: dark -> LED on.\n\n## Wiring\nCdS light sensor between 5V and A1, 10k ohm resistor between A1 and GND. LED\non pin 13. (Swap sensor/resistor if your values go the other way.)\n\n## How it works\nEvery 100 ms ain A1 is read. trigger i i sends the value to the Serial Monitor\nand to < 400, which outputs 1 when it is dark enough.\n\n## Try this\nWatch the printed values in your room, then choose a threshold that fits your\nlighting instead of 400.",
+			"fontName": "Arial",
 			"fontSize": 14.0,
 			"r": 47,
 			"g": 62,
@@ -242,7 +242,7 @@
 		{
 			"id": "btn_1",
 			"x": 40,
-			"y": 227,
+			"y": 336,
 			"w": 300,
 			"h": 32,
 			"label": "Show circuit diagram (PDF)",

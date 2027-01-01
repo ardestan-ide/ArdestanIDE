@@ -192,7 +192,14 @@ class PdfDocument {
       writeAscii('$pageObject 0 obj\n<< /Type /Page /Parent 2 0 R '
           '/MediaBox [0 0 ${pdfNumber(page.pageWidth, 2)} '
           '${pdfNumber(page.pageHeight, 2)}] '
-          '/Resources << /Font << /F1 5 0 R >>$xobjects >> '
+          // /F2 (Courier-Bold, comment headings) is an inline
+          // font dictionary so object numbering does not shift,
+          // and is only declared on pages whose content uses
+          // it, so a patch without headings exports
+          // byte-identically to before.
+          '/Resources << /Font << /F1 5 0 R '
+          '${page.contentStream.contains('/F2 ') ? '/F2 << /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >> ' : ''}'
+          '>>$xobjects >> '
           '/Contents ${contentObjectNumbers[i]} 0 R >>\nendobj\n');
 
       final content =

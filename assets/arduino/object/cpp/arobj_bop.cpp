@@ -35,7 +35,7 @@ void init_func_bop   (ARObject*       self        ,
     if (argc >= 1 && argt[0] == ARMessageType::INT){
         //the generator rewrites operator objects (+, ==, ...) to
         //bop with the operator id prepended as an int argument.
-        if (BINOP_ID_EQ <= argv[0].i && argv[0].i <= BINOP_ID_MOD){
+        if (BINOP_ID_EQ <= argv[0].i && argv[0].i <= BINOP_ID_SHR){
             fields->bop = (int8_t)(argv[0].i);
         }
     }
@@ -56,6 +56,13 @@ void init_func_bop   (ARObject*       self        ,
             case ID_MUL:  fields->bop = BINOP_ID_MUL;  break;
             case ID_DIV:  fields->bop = BINOP_ID_DIV;  break;
             case ID_MOD:  fields->bop = BINOP_ID_MOD;  break;
+            // Bitwise operators (AI-generated addition, 2027-01-02):
+            // bop band / bor / bxor / shl / shr.
+            case ID_BAND: fields->bop = BINOP_ID_BAND; break;
+            case ID_BOR:  fields->bop = BINOP_ID_BOR;  break;
+            case ID_BXOR: fields->bop = BINOP_ID_BXOR; break;
+            case ID_SHL:  fields->bop = BINOP_ID_SHL;  break;
+            case ID_SHR:  fields->bop = BINOP_ID_SHR;  break;
             default:      break;
         }
     }
@@ -138,7 +145,32 @@ void trigger_func_bop_int_int(ARObject*    self          ,
             v.i = (lhs == INT32_MIN && rhs == -1)
                       ? 0 : lhs % rhs;
             break;
-            
+
+        // Bitwise operators (AI-generated addition, 2027-01-02).
+        // Computed on the 32-bit two's-complement representation;
+        // the shift count is clamped to 0-31 (a C++ shift outside
+        // that range would be undefined), << wraps modulo 2^32,
+        // and >> is arithmetic (sign-extending).
+        case BINOP_ID_BAND:
+            v.i = lhs & rhs;
+            break;
+        case BINOP_ID_BOR:
+            v.i = lhs | rhs;
+            break;
+        case BINOP_ID_BXOR:
+            v.i = lhs ^ rhs;
+            break;
+        case BINOP_ID_SHL: {
+            int32_t n = rhs < 0 ? 0 : (rhs > 31 ? 31 : rhs);
+            v.i = (int32_t)((uint32_t)lhs << n);
+            break;
+        }
+        case BINOP_ID_SHR: {
+            int32_t n = rhs < 0 ? 0 : (rhs > 31 ? 31 : rhs);
+            v.i = lhs >> n;
+            break;
+        }
+
         default:
             return;
     }
@@ -146,6 +178,23 @@ void trigger_func_bop_int_int(ARObject*    self          ,
     self->output(0, ARMessageType::INT, v);
 
     return;
+}
+
+// Float -> int32 for the bitwise operators: truncate toward
+// zero, clamp to the int32 range, NaN becomes 0 (the same
+// conversion ARObject::getInputInt applies to a float inlet).
+static int32_t bop_float_to_int32(float f)
+{
+    if (f >= 2147483648.0f){
+        return INT32_MAX;
+    }
+    if (f <= -2147483649.0f){
+        return INT32_MIN;
+    }
+    if (!(f == f)){
+        return 0;
+    }
+    return (int32_t)f;
 }
 
 void trigger_func_bop_float_float(ARObject*    self          ,
@@ -215,6 +264,19 @@ void trigger_func_bop_float_float(ARObject*    self          ,
             }
             v.f =  fmodf(lhs, rhs);
             break;
+
+        // Bitwise operators are integer operations: float
+        // operands are truncated/clamped to int32 and the
+        // result is an integer (AI-generated, 2027-01-02).
+        case BINOP_ID_BAND:
+        case BINOP_ID_BOR:
+        case BINOP_ID_BXOR:
+        case BINOP_ID_SHL:
+        case BINOP_ID_SHR:
+            trigger_func_bop_int_int(self, __fields__,
+                                     bop_float_to_int32(lhs),
+                                     bop_float_to_int32(rhs));
+            return;
             
         default:
         	return;

@@ -27,6 +27,12 @@
 #define BINOP_ID_MUL  (10)
 #define BINOP_ID_DIV  (11)
 #define BINOP_ID_MOD  (12)
+// Bitwise operators (AI-generated addition, 2027-01-02).
+#define BINOP_ID_BAND (13)
+#define BINOP_ID_BOR  (14)
+#define BINOP_ID_BXOR (15)
+#define BINOP_ID_SHL  (16)
+#define BINOP_ID_SHR  (17)
 
 typedef struct {
     int8_t bop;

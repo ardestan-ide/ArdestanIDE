@@ -206,6 +206,7 @@ class _MainWindowState extends State<MainWindow> with WidgetsBindingObserver {
     if (!mounted) return;
     _initArduinoCliAndFirstRun();
     await _reopenLastProject();
+    if (!mounted) return;
   }
 
   Future<void> _loadClassDatabase() async {

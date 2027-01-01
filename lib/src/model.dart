@@ -471,9 +471,15 @@ class ArConnection {
 
 /// A comment box: `JsonCommentBox`.
 ///
-/// Defaults follow the Java GUI: `GUIFont.DefaultFontSize` is 14 and
-/// the default font name on macOS (the platform the help files were
-/// saved on) is `Courier`; new comment boxes are black.
+/// Defaults follow the Java GUI: `GUIFont.DefaultFontSize` is 14
+/// and new comment boxes are black. New comments use Arial, a
+/// proportional sans that reads better than the old Courier
+/// default for prose (object boxes stay Courier, like Max/Pd);
+/// comments stored by older versions keep their stored font
+/// name, and a missing/empty name still canonicalises to
+/// `Courier` (see [canonicalCommentFontName]). Lines starting
+/// with `# ` / `## ` / `### ` are headings -- see
+/// `comment_style.dart`.
 class ArComment {
   int x;
   int y;
@@ -493,7 +499,7 @@ class ArComment {
     this.x = 0,
     this.y = 0,
     this.comment = '',
-    this.fontName = 'Courier',
+    this.fontName = 'Arial',
     this.fontSize = 14,
     this.r = 0,
     this.g = 0,

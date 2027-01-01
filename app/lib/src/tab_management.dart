@@ -753,6 +753,12 @@ extension _TabManagement on _MainWindowState {
     '>=': 'relational operators',
     '&&': 'logical operators',
     '||': 'logical operators',
+    // Bitwise operators (AI-generated addition, 2027-01-02).
+    '&': 'bitwise operators',
+    '|': 'bitwise operators',
+    '^': 'bitwise operators',
+    '<<': 'bitwise operators',
+    '>>': 'bitwise operators',
   };
 
   Future<void> _openHelpPatch(String name) async {
@@ -803,7 +809,7 @@ extension _TabManagement on _MainWindowState {
   }
 
   /// Help > List All Objects: open the bundled
-  /// 'list all objects.arh' patch (all 45 built-in objects)
+  /// 'list all objects.arh' patch (all 53 built-in objects)
   /// as a help tab, like the original Java behaviour.
   Future<void> _listAllObjectsPatch() => _openHelpPatch('list all objects');
 

@@ -164,6 +164,13 @@ class _CommentBoxDialogState extends State<_CommentBoxDialog> {
                   border: OutlineInputBorder(),
                 ),
               ),
+              const SizedBox(height: 6),
+              const Text(
+                'Headings: start a line with "# " (title), '
+                '"## " or "### ". Headings draw bold and larger; '
+                'the marker itself is not drawn.',
+                style: TextStyle(fontSize: 12),
+              ),
               const SizedBox(height: 12),
               Row(
                 children: [

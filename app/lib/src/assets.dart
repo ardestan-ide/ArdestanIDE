@@ -162,29 +162,57 @@ class ArdestanAssets {
     return ArProgram.fromJsonString(text);
   }
 
-  /// Bundled example projects (Examples menu): name -> asset
-  /// directory under assets/examples/. Extracted to a fresh
-  /// temp directory on open, like help patches they are
-  /// read-only resources: the extracted copy is never the
-  /// user's to overwrite (Save routes to Save As).
-  static const Map<String, String> exampleProjects = {
-    '01 Hello Serial Monitor': '01_hello_serial',
-    '02 Turn an LED On': '02_led_on',
-    '03 Blink an LED with metro': '03_led_blink',
-    '04 Button Controls an LED': '04_button_led',
-    '05 Button Toggle with Debounce': '05_button_toggle_debounce',
-    '06 Hold the Button to Blink': '06_hold_to_blink_spigot',
-    '07 Read a Potentiometer': '07_potentiometer_serial',
-    '08 Knob Dims an LED': '08_pot_led_pwm',
-    '09 Light Sensor Switches an LED': '09_light_sensor_threshold',
-    '10 Hysteresis': '10_hysteresis',
-    '11 Knob Turns a Servo': '11_servo_pot',
-    '12 Servo Sweep': '12_servo_sweep',
-    '13 Play Notes with tone': '13_tone_melody',
-    '14 Random Blink': '14_random_blink',
-    '15 Three LEDs in Sequence': '15_three_leds_gate',
-    '16 Control from the Computer': '16_serial_control_led',
-    '17 Stepper Motor': '17_stepper_uln2003',
+  /// Bundled example projects (File > Examples menu), grouped
+  /// into submenu categories in menu order:
+  /// category -> (name -> asset directory under
+  /// assets/examples/). Extracted to a fresh temp directory on
+  /// open, like help patches they are read-only resources: the
+  /// extracted copy is never the user's to overwrite (Save
+  /// routes to Save As).
+  static const Map<String, Map<String, String>>
+  exampleProjectCategories = {
+    'Basic Tutorials': {
+      '01 Hello Serial Monitor': '01_hello_serial',
+      '02 Turn an LED On': '02_led_on',
+      '03 Blink an LED with metro': '03_led_blink',
+      '04 Button Controls an LED': '04_button_led',
+      '05 Button Toggle with Debounce': '05_button_toggle_debounce',
+      '06 Hold the Button to Blink': '06_hold_to_blink_spigot',
+      '07 Read a Potentiometer': '07_potentiometer_serial',
+      '08 Knob Dims an LED': '08_pot_led_pwm',
+      '09 Light Sensor Switches an LED': '09_light_sensor_threshold',
+      '10 Hysteresis': '10_hysteresis',
+      '11 Knob Turns a Servo': '11_servo_pot',
+      '12 Servo Sweep': '12_servo_sweep',
+      '13 Play Notes with tone': '13_tone_melody',
+      '14 Random Blink': '14_random_blink',
+      '15 Three LEDs in Sequence': '15_three_leds_gate',
+      '16 Control from the Computer': '16_serial_control_led',
+      '17 Stepper Motor': '17_stepper_uln2003',
+    },
+    'ARDX Compatible': {
+      'ARDX CIRC-01 Blinking LED': 'ardx01_blinking_led',
+      'ARDX CIRC-02 8 LED Fun': 'ardx02_eight_leds',
+      'ARDX CIRC-03 Spin Motor Spin': 'ardx03_spin_motor',
+      'ARDX CIRC-04 A Single Servo': 'ardx04_single_servo',
+      'ARDX CIRC-05 8 More LEDs (74HC595)': 'ardx05_shift_register',
+      'ARDX CIRC-06 Music': 'ardx06_music',
+      'ARDX CIRC-07 Button Pressing': 'ardx07_button_pressing',
+      'ARDX CIRC-08 Twisting': 'ardx08_twisting',
+      'ARDX CIRC-09 Light': 'ardx09_light',
+      'ARDX CIRC-10 Temperature': 'ardx10_temperature',
+      'ARDX CIRC-11 Larger Loads': 'ardx11_larger_loads',
+      'ARDX CIRC-12 Colorful Light': 'ardx12_colorful_light',
+      'ARDX CIRC-13 Vibration': 'ardx13_vibration',
+    },
+  };
+
+  /// All bundled example projects, flattened across the
+  /// [exampleProjectCategories] submenus in menu order:
+  /// name -> asset directory under assets/examples/.
+  static Map<String, String> get exampleProjects => {
+    for (final category in exampleProjectCategories.values)
+      ...category,
   };
 
   /// Extract example [name] to a new temp directory and return

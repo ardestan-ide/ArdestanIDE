@@ -1,0 +1,143 @@
+{
+	"instances": [
+		{
+			"instanceName": "loadbang_0",
+			"className": "loadbang",
+			"x": 80,
+			"y": 353,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "loadbang"
+		},
+		{
+			"instanceName": "symbol_0",
+			"className": "symbol",
+			"x": 80,
+			"y": 423,
+			"w": 112,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "SYM_ID",
+					"value": "start"
+				}
+			],
+			"valid": true,
+			"boxText": "symbol start"
+		},
+		{
+			"instanceName": "metro_0",
+			"className": "metro",
+			"x": 80,
+			"y": 493,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "20"
+				}
+			],
+			"valid": true,
+			"boxText": "metro 20"
+		},
+		{
+			"instanceName": "range_counter_0",
+			"className": "range_counter",
+			"x": 80,
+			"y": 563,
+			"w": 168,
+			"h": 16,
+			"numOfInlets": 3,
+			"numOfOutlets": 2,
+			"args": [
+				{
+					"type": "INT",
+					"value": "0"
+				},
+				{
+					"type": "INT",
+					"value": "255"
+				}
+			],
+			"valid": true,
+			"boxText": "range_counter 0 255"
+		},
+		{
+			"instanceName": "aout_0",
+			"className": "aout",
+			"x": 80,
+			"y": 633,
+			"w": 64,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "9"
+				}
+			],
+			"valid": true,
+			"boxText": "aout 9"
+		}
+	],
+	"connections": [
+		{
+			"src": "loadbang_0",
+			"outletNo": 0,
+			"dest": "symbol_0",
+			"inletNo": 0
+		},
+		{
+			"src": "symbol_0",
+			"outletNo": 0,
+			"dest": "metro_0",
+			"inletNo": 0
+		},
+		{
+			"src": "metro_0",
+			"outletNo": 0,
+			"dest": "range_counter_0",
+			"inletNo": 0
+		},
+		{
+			"src": "range_counter_0",
+			"outletNo": 0,
+			"dest": "aout_0",
+			"inletNo": 0
+		}
+	],
+	"comments": [
+		{
+			"x": 40,
+			"y": 20,
+			"comment": "# Spin Motor Spin (ARDX CIRC-03)",
+			"fontName": "Arial",
+			"fontSize": 14.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 40,
+			"y": 64,
+			"comment": "## Goal\nSpin a DC motor, speeding up again and again.\n\n## Wiring\nMotor via transistor + diode as in the ARDX guide; base resistor from pin 9\n(PWM). Never drive the motor directly from the pin.\n\n## How it works\nrange_counter 0 255 ramps the PWM duty on pin 9 from 0 to full, then wraps and\nramps again.\n\n## Try this\nUse range_counter 0 255 -1 to slow down instead.\n\n(ARDX CIRC example, AI-generated patch; wiring follows the ARDX guide.)",
+			"fontName": "Arial",
+			"fontSize": 14.0,
+			"r": 47,
+			"g": 62,
+			"b": 70
+		}
+	],
+	"buttons": [],
+	"attachmentData": {}
+}

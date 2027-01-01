@@ -170,6 +170,30 @@ void main() {
     expect(h.controller.project, isNull);
   });
 
+  testWidgets('Examples are grouped into category submenus', (tester) async {
+    await pumpWindow(tester);
+    await tester.tap(find.text('File'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Examples'));
+    await tester.pumpAndSettle();
+    // Only the two categories show at this level, not the
+    // 30 projects as one flat list.
+    expect(find.text('Basic Tutorials'), findsOneWidget);
+    expect(find.text('ARDX Compatible'), findsOneWidget);
+    expect(find.text('01 Hello Serial Monitor'), findsNothing);
+    expect(find.text('ARDX CIRC-01 Blinking LED'), findsNothing);
+
+    await tester.tap(find.text('Basic Tutorials'));
+    await tester.pumpAndSettle();
+    expect(find.text('01 Hello Serial Monitor'), findsOneWidget);
+    expect(find.text('17 Stepper Motor'), findsOneWidget);
+
+    await tester.tap(find.text('ARDX Compatible'));
+    await tester.pumpAndSettle();
+    expect(find.text('ARDX CIRC-01 Blinking LED'), findsOneWidget);
+    expect(find.text('ARDX CIRC-13 Vibration'), findsOneWidget);
+  });
+
   testWidgets('Close Project: Save writes the dirty patch and closes', (
     tester,
   ) async {

@@ -1,0 +1,209 @@
+{
+	"instances": [
+		{
+			"instanceName": "loadbang_0",
+			"className": "loadbang",
+			"x": 40,
+			"y": 110,
+			"w": 96,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "loadbang"
+		},
+		{
+			"instanceName": "symbol_0",
+			"className": "symbol",
+			"x": 40,
+			"y": 140,
+			"w": 128,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "SYM_ID",
+					"value": "start"
+				}
+			],
+			"valid": true,
+			"boxText": "symbol start"
+		},
+		{
+			"instanceName": "metro_0",
+			"className": "metro",
+			"x": 40,
+			"y": 170,
+			"w": 104,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "500"
+				}
+			],
+			"valid": true,
+			"boxText": "metro 500"
+		},
+		{
+			"instanceName": "range_counter_0",
+			"className": "range_counter",
+			"x": 40,
+			"y": 205,
+			"w": 208,
+			"h": 16,
+			"numOfInlets": 3,
+			"numOfOutlets": 2,
+			"args": [
+				{
+					"type": "INT",
+					"value": "0"
+				},
+				{
+					"type": "INT",
+					"value": "7"
+				}
+			],
+			"valid": true,
+			"boxText": "range_counter 0 7"
+		},
+		{
+			"instanceName": "serial_println_0",
+			"className": "serial_println",
+			"x": 40,
+			"y": 240,
+			"w": 144,
+			"h": 16,
+			"numOfInlets": 3,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "serial_println"
+		},
+		{
+			"instanceName": "toggle_0",
+			"className": "toggle",
+			"x": 300,
+			"y": 205,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "toggle"
+		},
+		{
+			"instanceName": "dout_0",
+			"className": "dout",
+			"x": 300,
+			"y": 240,
+			"w": 88,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "13"
+				}
+			],
+			"valid": true,
+			"boxText": "dout 13"
+		}
+	],
+	"connections": [
+		{
+			"src": "loadbang_0",
+			"outletNo": 0,
+			"dest": "symbol_0",
+			"inletNo": 0
+		},
+		{
+			"src": "symbol_0",
+			"outletNo": 0,
+			"dest": "metro_0",
+			"inletNo": 0
+		},
+		{
+			"src": "metro_0",
+			"outletNo": 0,
+			"dest": "range_counter_0",
+			"inletNo": 0
+		},
+		{
+			"src": "range_counter_0",
+			"outletNo": 0,
+			"dest": "serial_println_0",
+			"inletNo": 0
+		},
+		{
+			"src": "range_counter_0",
+			"outletNo": 1,
+			"dest": "toggle_0",
+			"inletNo": 0
+		},
+		{
+			"src": "toggle_0",
+			"outletNo": 0,
+			"dest": "dout_0",
+			"inletNo": 0
+		}
+	],
+	"comments": [
+		{
+			"x": 6,
+			"y": 7,
+			"comment": "range_counter",
+			"fontName": "Courier",
+			"fontSize": 30,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 10,
+			"y": 47,
+			"comment": "The range_counter object is a counter with a minimum/maximum\nrange, in the Max style. A bang outputs the current value\nand then advances it, wrapping around at the ends of the\nrange. Here it counts 0 to 7 and the carry bang flips the\nLED on pin 13 each time it wraps.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 40,
+			"y": 290,
+			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n  bang: output the current value, then add the step\n        (default 1), wrapping inside [min, max].\n  integer/float: set the current value, clamped to\n        the range, without output.\n\nmiddle inlet: set min without output.\nright inlet: set max without output.\n  If min > max the two are swapped.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 460,
+			"y": 290,
+			"comment": "----------------\n    outlets\n----------------\nleft outlet: the current count, as an integer.\nright outlet: bang (carry) when the count wraps,\n  together with the wrapped value.\n\n----------------\n   arguments\n----------------\narguments (optional):\n\n    max, or min max, or min max step.\n    No argument counts 0 to 255.\n    range_counter 7 counts 0 to 7.\n    range_counter 0 255 -1 counts down from 255.\n    Counting starts at min, or at max when the\n    step is negative. A step of 0 holds the value.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 40,
+			"y": 560,
+			"comment": "----------------\n    see also\n----------------\ncounter, int, metro\n\nAI-generated built-in object (2027-01-01).",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		}
+	]
+}

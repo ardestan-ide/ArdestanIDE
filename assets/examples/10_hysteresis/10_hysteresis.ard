@@ -4,7 +4,7 @@
 			"instanceName": "loadbang_0",
 			"className": "loadbang",
 			"x": 60,
-			"y": 260,
+			"y": 405,
 			"w": 80,
 			"h": 16,
 			"numOfInlets": 1,
@@ -17,7 +17,7 @@
 			"instanceName": "symbol_0",
 			"className": "symbol",
 			"x": 60,
-			"y": 320,
+			"y": 465,
 			"w": 112,
 			"h": 16,
 			"numOfInlets": 2,
@@ -35,7 +35,7 @@
 			"instanceName": "metro_0",
 			"className": "metro",
 			"x": 60,
-			"y": 380,
+			"y": 525,
 			"w": 88,
 			"h": 16,
 			"numOfInlets": 2,
@@ -53,7 +53,7 @@
 			"instanceName": "ain_0",
 			"className": "ain",
 			"x": 60,
-			"y": 440,
+			"y": 585,
 			"w": 64,
 			"h": 16,
 			"numOfInlets": 1,
@@ -71,7 +71,7 @@
 			"instanceName": "trigger_0",
 			"className": "trigger",
 			"x": 60,
-			"y": 510,
+			"y": 655,
 			"w": 104,
 			"h": 16,
 			"numOfInlets": 1,
@@ -93,7 +93,7 @@
 			"instanceName": "lt_0",
 			"className": "<",
 			"x": 40,
-			"y": 590,
+			"y": 735,
 			"w": 56,
 			"h": 16,
 			"numOfInlets": 2,
@@ -111,7 +111,7 @@
 			"instanceName": "select_0",
 			"className": "select",
 			"x": 40,
-			"y": 660,
+			"y": 805,
 			"w": 80,
 			"h": 16,
 			"numOfInlets": 2,
@@ -129,7 +129,7 @@
 			"instanceName": "int_0",
 			"className": "int",
 			"x": 40,
-			"y": 730,
+			"y": 875,
 			"w": 56,
 			"h": 16,
 			"numOfInlets": 2,
@@ -147,7 +147,7 @@
 			"instanceName": "gt_0",
 			"className": ">",
 			"x": 300,
-			"y": 590,
+			"y": 735,
 			"w": 56,
 			"h": 16,
 			"numOfInlets": 2,
@@ -165,7 +165,7 @@
 			"instanceName": "select_1",
 			"className": "select",
 			"x": 300,
-			"y": 660,
+			"y": 805,
 			"w": 80,
 			"h": 16,
 			"numOfInlets": 2,
@@ -183,7 +183,7 @@
 			"instanceName": "int_1",
 			"className": "int",
 			"x": 300,
-			"y": 730,
+			"y": 875,
 			"w": 56,
 			"h": 16,
 			"numOfInlets": 2,
@@ -201,7 +201,7 @@
 			"instanceName": "dout_0",
 			"className": "dout",
 			"x": 170,
-			"y": 810,
+			"y": 955,
 			"w": 72,
 			"h": 16,
 			"numOfInlets": 1,
@@ -249,11 +249,11 @@
 			"points": [
 				[
 					64.0,
-					554
+					699
 				],
 				[
 					44.0,
-					554
+					699
 				]
 			]
 		},
@@ -277,11 +277,11 @@
 			"points": [
 				[
 					44,
-					778.0
+					923.0
 				],
 				[
 					174,
-					778.0
+					923.0
 				]
 			]
 		},
@@ -293,11 +293,11 @@
 			"points": [
 				[
 					182.0,
-					554
+					699
 				],
 				[
 					304.0,
-					554
+					699
 				]
 			]
 		},
@@ -321,11 +321,11 @@
 			"points": [
 				[
 					304,
-					800.0
+					945.0
 				],
 				[
 					174,
-					800.0
+					945.0
 				]
 			]
 		}
@@ -334,8 +334,8 @@
 		{
 			"x": 40,
 			"y": 20,
-			"comment": "10_hysteresis  Hysteresis: No Flicker at the Threshold",
-			"fontName": "Courier",
+			"comment": "# Hysteresis: No Flicker at the Threshold",
+			"fontName": "Arial",
 			"fontSize": 14.0,
 			"r": 0,
 			"g": 0,
@@ -343,9 +343,9 @@
 		},
 		{
 			"x": 40,
-			"y": 46,
-			"comment": "Goal: Two thresholds (on below 400, off above 650) stop the LED flickering\nwhen the light hovers near one threshold.\nWiring: Same CdS circuit as sample 09, LED on pin 13.\nHow it works: The sensor value goes to two comparisons. Crossing the low\nthreshold sends int 1 to the LED; crossing the high one sends int 0.\nBetween them, nothing changes: the patch remembers its state.\nTry this: Bring the thresholds closer (500 and 520) and wave your hand\nslowly. Flicker comes back. This is why real products use hysteresis.",
-			"fontName": "Courier",
+			"y": 64,
+			"comment": "## Goal\nTwo thresholds (on below 400, off above 650) stop the LED flickering when the\nlight hovers near one threshold.\n\n## Wiring\nSame CdS circuit as sample 09, LED on pin 13.\n\n## How it works\nThe sensor value goes to two comparisons. Crossing the low threshold sends int\n1 to the LED; crossing the high one sends int 0. Between them, nothing\nchanges: the patch remembers its state.\n\n## Try this\nBring the thresholds closer (500 and 520) and wave your hand slowly. Flicker\ncomes back. This is why real products use hysteresis.",
+			"fontName": "Arial",
 			"fontSize": 14.0,
 			"r": 47,
 			"g": 62,
@@ -356,7 +356,7 @@
 		{
 			"id": "btn_1",
 			"x": 40,
-			"y": 208,
+			"y": 353,
 			"w": 300,
 			"h": 32,
 			"label": "Show circuit diagram (PDF)",

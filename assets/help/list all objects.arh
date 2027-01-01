@@ -692,6 +692,132 @@
 			],
 			"valid": true,
 			"boxText": "outlet 1"
+		},
+		{
+			"instanceName": "shift595_0",
+			"className": "shift595",
+			"x": 455,
+			"y": 511,
+			"w": 184,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "11"
+				},
+				{
+					"type": "INT",
+					"value": "8"
+				},
+				{
+					"type": "INT",
+					"value": "12"
+				}
+			],
+			"valid": true,
+			"boxText": "shift595 11 8 12"
+		},
+		{
+			"instanceName": "counter_0",
+			"className": "counter",
+			"x": 615,
+			"y": 615,
+			"w": 96,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "counter"
+		},
+		{
+			"instanceName": "range_counter_0",
+			"className": "range_counter",
+			"x": 727,
+			"y": 615,
+			"w": 208,
+			"h": 16,
+			"numOfInlets": 3,
+			"numOfOutlets": 2,
+			"args": [
+				{
+					"type": "INT",
+					"value": "0"
+				},
+				{
+					"type": "INT",
+					"value": "255"
+				}
+			],
+			"valid": true,
+			"boxText": "range_counter 0 255"
+		},
+		{
+			"instanceName": "&_0",
+			"className": "&",
+			"x": 10,
+			"y": 700,
+			"w": 40,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "&"
+		},
+		{
+			"instanceName": "|_0",
+			"className": "|",
+			"x": 63,
+			"y": 700,
+			"w": 40,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "|"
+		},
+		{
+			"instanceName": "^_0",
+			"className": "^",
+			"x": 115,
+			"y": 700,
+			"w": 40,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "^"
+		},
+		{
+			"instanceName": "<<_0",
+			"className": "<<",
+			"x": 167,
+			"y": 700,
+			"w": 48,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "<<"
+		},
+		{
+			"instanceName": ">>_0",
+			"className": ">>",
+			"x": 228,
+			"y": 700,
+			"w": 48,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": ">>"
 		}
 	],
 	"connections": [],
@@ -738,8 +864,8 @@
 		},
 		{
 			"x": 18,
-			"y": 740,
-			"comment": "Also note that the operations in this patch are performed entirely with integer values. If you want to perform an arithmetic operation in floating point,\nthen just give a floating-point value for at least one of the two operands (use the float object to convert an integer value to a float value).",
+			"y": 735,
+			"comment": "Also note that the operations in this patch are performed entirely with integer values. If you want to perform an arithmetic operation in floating point,\nthen just give a floating-point value for at least one of the two operands (use the float object to convert an integer value to a float value).\nThe bitwise operators (& | ^ << >>) are always integer operations: float operands are truncated to integers.",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,
@@ -850,6 +976,16 @@
 			"x": 7,
 			"y": 560,
 			"comment": "--------------------------------------------------------------\n          control / structure\n--------------------------------------------------------------",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 10,
+			"y": 648,
+			"comment": "------------------------------------\n        bitwise operators\n------------------------------------",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,

@@ -4,7 +4,7 @@
 			"instanceName": "din_change_0",
 			"className": "din_change",
 			"x": 60,
-			"y": 298,
+			"y": 437,
 			"w": 112,
 			"h": 16,
 			"numOfInlets": 0,
@@ -22,7 +22,7 @@
 			"instanceName": "select_0",
 			"className": "select",
 			"x": 60,
-			"y": 368,
+			"y": 507,
 			"w": 80,
 			"h": 16,
 			"numOfInlets": 2,
@@ -40,7 +40,7 @@
 			"instanceName": "spigot_0",
 			"className": "spigot",
 			"x": 60,
-			"y": 438,
+			"y": 577,
 			"w": 80,
 			"h": 16,
 			"numOfInlets": 2,
@@ -58,7 +58,7 @@
 			"instanceName": "trigger_0",
 			"className": "trigger",
 			"x": 60,
-			"y": 508,
+			"y": 647,
 			"w": 104,
 			"h": 16,
 			"numOfInlets": 1,
@@ -80,7 +80,7 @@
 			"instanceName": "toggle_0",
 			"className": "toggle",
 			"x": 60,
-			"y": 588,
+			"y": 727,
 			"w": 64,
 			"h": 16,
 			"numOfInlets": 1,
@@ -93,7 +93,7 @@
 			"instanceName": "dout_0",
 			"className": "dout",
 			"x": 60,
-			"y": 658,
+			"y": 797,
 			"w": 72,
 			"h": 16,
 			"numOfInlets": 1,
@@ -111,7 +111,7 @@
 			"instanceName": "int_0",
 			"className": "int",
 			"x": 260,
-			"y": 588,
+			"y": 727,
 			"w": 56,
 			"h": 16,
 			"numOfInlets": 2,
@@ -129,7 +129,7 @@
 			"instanceName": "delay_0",
 			"className": "delay",
 			"x": 260,
-			"y": 658,
+			"y": 797,
 			"w": 88,
 			"h": 16,
 			"numOfInlets": 2,
@@ -147,7 +147,7 @@
 			"instanceName": "int_1",
 			"className": "int",
 			"x": 260,
-			"y": 728,
+			"y": 867,
 			"w": 56,
 			"h": 16,
 			"numOfInlets": 2,
@@ -201,11 +201,11 @@
 			"points": [
 				[
 					182.0,
-					532.0
+					671.0
 				],
 				[
 					264.0,
-					532.0
+					671.0
 				]
 			],
 			"jump": true
@@ -218,19 +218,19 @@
 			"points": [
 				[
 					264,
-					609.0
+					748.0
 				],
 				[
 					351.6,
-					609.0
+					748.0
 				],
 				[
 					351.6,
-					424.0
+					563.0
 				],
 				[
 					156.8,
-					424.0
+					563.0
 				]
 			]
 		},
@@ -242,19 +242,19 @@
 			"points": [
 				[
 					64.0,
-					534.0
+					673.0
 				],
 				[
 					168.4,
-					534.0
+					673.0
 				],
 				[
 					168.4,
-					648.0
+					787.0
 				],
 				[
 					264.0,
-					648.0
+					787.0
 				]
 			],
 			"jump": true
@@ -273,19 +273,19 @@
 			"points": [
 				[
 					264,
-					749.0
+					888.0
 				],
 				[
 					202.0,
-					749.0
+					888.0
 				],
 				[
 					202.0,
-					433.0
+					572.0
 				],
 				[
 					156.8,
-					433.0
+					572.0
 				]
 			]
 		}
@@ -294,8 +294,8 @@
 		{
 			"x": 40,
 			"y": 20,
-			"comment": "05_button_toggle_debounce  Button Toggle with Debounce",
-			"fontName": "Courier",
+			"comment": "# Button Toggle with Debounce",
+			"fontName": "Arial",
 			"fontSize": 14.0,
 			"r": 0,
 			"g": 0,
@@ -303,9 +303,9 @@
 		},
 		{
 			"x": 40,
-			"y": 46,
-			"comment": "Goal: Press once: LED on. Press again: LED off. Mechanical buttons bounce,\nso the patch ignores extra presses for 250 ms.\nWiring: Button between pin 2 and GND (internal pull-up, as in sample 04).\nLED on pin 13.\nHow it works: select 0 bangs only when the button is pressed. The bang\npasses spigot, then trigger closes the spigot (int 0 into its right\ninlet), flips toggle, and reopens the spigot after delay 250. Bounces\ninside that window never get through.\nTry this: Remove the spigot part and press slowly, then quickly. Sometimes\none press toggles twice: that is contact bounce.",
-			"fontName": "Courier",
+			"y": 64,
+			"comment": "## Goal\nPress once: LED on. Press again: LED off. Mechanical buttons bounce, so the\npatch ignores extra presses for 250 ms.\n\n## Wiring\nButton between pin 2 and GND (internal pull-up, as in sample 04). LED on pin\n13.\n\n## How it works\nselect 0 bangs only when the button is pressed. The bang passes spigot, then\ntrigger closes the spigot (int 0 into its right inlet), flips toggle, and\nreopens the spigot after delay 250. Bounces inside that window never get\nthrough.\n\n## Try this\nRemove the spigot part and press slowly, then quickly. Sometimes one press\ntoggles twice: that is contact bounce.",
+			"fontName": "Arial",
 			"fontSize": 14.0,
 			"r": 47,
 			"g": 62,
@@ -316,7 +316,7 @@
 		{
 			"id": "btn_1",
 			"x": 40,
-			"y": 246,
+			"y": 385,
 			"w": 300,
 			"h": 32,
 			"label": "Show circuit diagram (PDF)",

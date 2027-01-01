@@ -26,6 +26,7 @@ import 'dart:typed_data';
 /// for the process: fonts installed while the app runs appear
 /// after a restart, as with Java's one-shot enumeration.
 const List<String> fallbackCommentFonts = [
+  'Arial',
   'Courier',
   'Courier New',
   'SansSerif',

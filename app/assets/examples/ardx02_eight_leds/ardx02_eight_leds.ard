@@ -1,0 +1,503 @@
+{
+	"instances": [
+		{
+			"instanceName": "loadbang_0",
+			"className": "loadbang",
+			"x": 80,
+			"y": 336,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "loadbang"
+		},
+		{
+			"instanceName": "symbol_0",
+			"className": "symbol",
+			"x": 80,
+			"y": 406,
+			"w": 112,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "SYM_ID",
+					"value": "start"
+				}
+			],
+			"valid": true,
+			"boxText": "symbol start"
+		},
+		{
+			"instanceName": "metro_0",
+			"className": "metro",
+			"x": 80,
+			"y": 476,
+			"w": 88,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "200"
+				}
+			],
+			"valid": true,
+			"boxText": "metro 200"
+		},
+		{
+			"instanceName": "range_counter_0",
+			"className": "range_counter",
+			"x": 80,
+			"y": 546,
+			"w": 152,
+			"h": 16,
+			"numOfInlets": 3,
+			"numOfOutlets": 2,
+			"args": [
+				{
+					"type": "INT",
+					"value": "0"
+				},
+				{
+					"type": "INT",
+					"value": "7"
+				}
+			],
+			"valid": true,
+			"boxText": "range_counter 0 7"
+		},
+		{
+			"instanceName": "==_0",
+			"className": "==",
+			"x": 80,
+			"y": 616,
+			"w": 48,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "0"
+				}
+			],
+			"valid": true,
+			"boxText": "== 0"
+		},
+		{
+			"instanceName": "dout_0",
+			"className": "dout",
+			"x": 80,
+			"y": 686,
+			"w": 64,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "2"
+				}
+			],
+			"valid": true,
+			"boxText": "dout 2"
+		},
+		{
+			"instanceName": "==_1",
+			"className": "==",
+			"x": 190,
+			"y": 616,
+			"w": 48,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "1"
+				}
+			],
+			"valid": true,
+			"boxText": "== 1"
+		},
+		{
+			"instanceName": "dout_1",
+			"className": "dout",
+			"x": 190,
+			"y": 686,
+			"w": 64,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "3"
+				}
+			],
+			"valid": true,
+			"boxText": "dout 3"
+		},
+		{
+			"instanceName": "==_2",
+			"className": "==",
+			"x": 300,
+			"y": 616,
+			"w": 48,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "2"
+				}
+			],
+			"valid": true,
+			"boxText": "== 2"
+		},
+		{
+			"instanceName": "dout_2",
+			"className": "dout",
+			"x": 300,
+			"y": 686,
+			"w": 64,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "4"
+				}
+			],
+			"valid": true,
+			"boxText": "dout 4"
+		},
+		{
+			"instanceName": "==_3",
+			"className": "==",
+			"x": 410,
+			"y": 616,
+			"w": 48,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "3"
+				}
+			],
+			"valid": true,
+			"boxText": "== 3"
+		},
+		{
+			"instanceName": "dout_3",
+			"className": "dout",
+			"x": 410,
+			"y": 686,
+			"w": 64,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "5"
+				}
+			],
+			"valid": true,
+			"boxText": "dout 5"
+		},
+		{
+			"instanceName": "==_4",
+			"className": "==",
+			"x": 520,
+			"y": 616,
+			"w": 48,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "4"
+				}
+			],
+			"valid": true,
+			"boxText": "== 4"
+		},
+		{
+			"instanceName": "dout_4",
+			"className": "dout",
+			"x": 520,
+			"y": 686,
+			"w": 64,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "6"
+				}
+			],
+			"valid": true,
+			"boxText": "dout 6"
+		},
+		{
+			"instanceName": "==_5",
+			"className": "==",
+			"x": 630,
+			"y": 616,
+			"w": 48,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "5"
+				}
+			],
+			"valid": true,
+			"boxText": "== 5"
+		},
+		{
+			"instanceName": "dout_5",
+			"className": "dout",
+			"x": 630,
+			"y": 686,
+			"w": 64,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "7"
+				}
+			],
+			"valid": true,
+			"boxText": "dout 7"
+		},
+		{
+			"instanceName": "==_6",
+			"className": "==",
+			"x": 740,
+			"y": 616,
+			"w": 48,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "6"
+				}
+			],
+			"valid": true,
+			"boxText": "== 6"
+		},
+		{
+			"instanceName": "dout_6",
+			"className": "dout",
+			"x": 740,
+			"y": 686,
+			"w": 64,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "8"
+				}
+			],
+			"valid": true,
+			"boxText": "dout 8"
+		},
+		{
+			"instanceName": "==_7",
+			"className": "==",
+			"x": 850,
+			"y": 616,
+			"w": 48,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "7"
+				}
+			],
+			"valid": true,
+			"boxText": "== 7"
+		},
+		{
+			"instanceName": "dout_7",
+			"className": "dout",
+			"x": 850,
+			"y": 686,
+			"w": 64,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "9"
+				}
+			],
+			"valid": true,
+			"boxText": "dout 9"
+		}
+	],
+	"connections": [
+		{
+			"src": "loadbang_0",
+			"outletNo": 0,
+			"dest": "symbol_0",
+			"inletNo": 0
+		},
+		{
+			"src": "symbol_0",
+			"outletNo": 0,
+			"dest": "metro_0",
+			"inletNo": 0
+		},
+		{
+			"src": "metro_0",
+			"outletNo": 0,
+			"dest": "range_counter_0",
+			"inletNo": 0
+		},
+		{
+			"src": "range_counter_0",
+			"outletNo": 0,
+			"dest": "==_0",
+			"inletNo": 0
+		},
+		{
+			"src": "==_0",
+			"outletNo": 0,
+			"dest": "dout_0",
+			"inletNo": 0
+		},
+		{
+			"src": "range_counter_0",
+			"outletNo": 0,
+			"dest": "==_1",
+			"inletNo": 0
+		},
+		{
+			"src": "==_1",
+			"outletNo": 0,
+			"dest": "dout_1",
+			"inletNo": 0
+		},
+		{
+			"src": "range_counter_0",
+			"outletNo": 0,
+			"dest": "==_2",
+			"inletNo": 0
+		},
+		{
+			"src": "==_2",
+			"outletNo": 0,
+			"dest": "dout_2",
+			"inletNo": 0
+		},
+		{
+			"src": "range_counter_0",
+			"outletNo": 0,
+			"dest": "==_3",
+			"inletNo": 0
+		},
+		{
+			"src": "==_3",
+			"outletNo": 0,
+			"dest": "dout_3",
+			"inletNo": 0
+		},
+		{
+			"src": "range_counter_0",
+			"outletNo": 0,
+			"dest": "==_4",
+			"inletNo": 0
+		},
+		{
+			"src": "==_4",
+			"outletNo": 0,
+			"dest": "dout_4",
+			"inletNo": 0
+		},
+		{
+			"src": "range_counter_0",
+			"outletNo": 0,
+			"dest": "==_5",
+			"inletNo": 0
+		},
+		{
+			"src": "==_5",
+			"outletNo": 0,
+			"dest": "dout_5",
+			"inletNo": 0
+		},
+		{
+			"src": "range_counter_0",
+			"outletNo": 0,
+			"dest": "==_6",
+			"inletNo": 0
+		},
+		{
+			"src": "==_6",
+			"outletNo": 0,
+			"dest": "dout_6",
+			"inletNo": 0
+		},
+		{
+			"src": "range_counter_0",
+			"outletNo": 0,
+			"dest": "==_7",
+			"inletNo": 0
+		},
+		{
+			"src": "==_7",
+			"outletNo": 0,
+			"dest": "dout_7",
+			"inletNo": 0
+		}
+	],
+	"comments": [
+		{
+			"x": 40,
+			"y": 20,
+			"comment": "# 8 LED Fun (ARDX CIRC-02)",
+			"fontName": "Arial",
+			"fontSize": 14.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 40,
+			"y": 64,
+			"comment": "## Goal\nLight eight LEDs one at a time, in sequence.\n\n## Wiring\nLEDs + 220 ohm resistors on pins 2-9.\n\n## How it works\nrange_counter 0 7 cycles 0..7. Each == box outputs 1 only for its own number,\nlighting exactly one LED.\n\n## Try this\nChange metro 200 to metro 50 for a faster chase.\n\n(ARDX CIRC example, AI-generated patch; wiring follows the ARDX guide.)",
+			"fontName": "Arial",
+			"fontSize": 14.0,
+			"r": 47,
+			"g": 62,
+			"b": 70
+		}
+	],
+	"buttons": [],
+	"attachmentData": {}
+}

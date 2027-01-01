@@ -1,0 +1,127 @@
+{
+	"instances": [
+		{
+			"instanceName": "loadbang_0",
+			"className": "loadbang",
+			"x": 40,
+			"y": 150,
+			"w": 96,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "loadbang"
+		},
+		{
+			"instanceName": "int_0",
+			"className": "int",
+			"x": 40,
+			"y": 190,
+			"w": 88,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "170"
+				}
+			],
+			"valid": true,
+			"boxText": "int 170"
+		},
+		{
+			"instanceName": "shift595_0",
+			"className": "shift595",
+			"x": 40,
+			"y": 230,
+			"w": 184,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "11"
+				},
+				{
+					"type": "INT",
+					"value": "8"
+				},
+				{
+					"type": "INT",
+					"value": "12"
+				}
+			],
+			"valid": true,
+			"boxText": "shift595 11 8 12"
+		}
+	],
+	"connections": [
+		{
+			"src": "loadbang_0",
+			"outletNo": 0,
+			"dest": "int_0",
+			"inletNo": 0
+		},
+		{
+			"src": "int_0",
+			"outletNo": 0,
+			"dest": "shift595_0",
+			"inletNo": 0
+		}
+	],
+	"comments": [
+		{
+			"x": 6,
+			"y": 7,
+			"comment": "shift595",
+			"fontName": "Courier",
+			"fontSize": 30,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 10,
+			"y": 47,
+			"comment": "The shift595 object controls one 74HC595 shift register.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 40,
+			"y": 280,
+			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n  An integer from 0 to 255 sets the eight outputs.\n  Each bit controls one output: 1 = on, 0 = off.\n  Values outside 0-255 are clamped. Floats are truncated.\n  Bit 7 is shifted first (MSBFIRST).",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 420,
+			"y": 280,
+			"comment": "----------------\n    outlets\n----------------\nThe shift595 object has no outlet.\n\n----------------\n   arguments\n----------------\narguments (required):\n\n    data pin, latch pin, clock pin.\n    Example: shift595 11 8 12\n    A pin name D0-D69 or A0-A15 may be written\n    instead of a pin number.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 40,
+			"y": 470,
+			"comment": "----------------\n    see also\n----------------\ndout, pin_mode\n\nAI-generated built-in object (2027-01-01).",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		}
+	]
+}

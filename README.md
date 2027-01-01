@@ -20,15 +20,19 @@ in the separate `ArdestanIDE-Java` repository.
 
 ## Features
 
-- 45 built-in objects (timing, arithmetic/comparison/logic, GPIO and
-  analog I/O, serial, servo, ULN2003 stepper, tone, …), each with a
+- 53 built-in objects (timing, arithmetic/comparison/logic/bitwise, GPIO and
+  analog I/O, serial, servo, ULN2003 stepper, 74HC595 shift register, tone, …), each with a
   help patch (right-click an object → Help; Help > List All Objects
-  shows all 45 on one patch).
+  shows all 53 on one patch).
 - Subpatches and user-defined objects (UDOs written in C++).
-- Bundled Examples (File > Examples): 17 per-tutorial example
+- Bundled Examples (File > Examples), grouped into two submenus:
+  Basic Tutorials has 17 per-tutorial example
   projects (01 Hello Serial Monitor … 17 Stepper Motor), each a
   single patch with a "Show circuit diagram (PDF)" button embedding
-  its circuit diagram, opened read-only like a help file; opening
+  its circuit diagram; ARDX Compatible has 13 ARDX examples
+  (ARDX CIRC-01 Blinking
+  LED … ARDX CIRC-13 Vibration, AI-generated patches following the
+  ARDX guide wiring), opened read-only like a help file; opening
   one closes the current project (Save / Don't Save / Cancel when
   dirty) and Save routes to Save As. Recent projects live under
   File > Recent Projects.
@@ -36,6 +40,13 @@ in the separate `ArdestanIDE-Java` repository.
   built-in Serial Monitor.
 - Vector PDF export of patches, generated from the program data
   (not a screen capture).
+- Comment headings and readable comment fonts: new comments
+  default to Arial (object boxes stay Courier), and a comment
+  line starting with `# ` / `## ` / `### ` draws as a bold
+  heading at 1.7x / 1.35x / 1.15x the comment size, marker
+  hidden (`\#` for a literal `#`), on the canvas and in PDF
+  export. The Examples use this for their title and their
+  Goal / Wiring / How it works / Try this sections.
 - Orthogonal (bent) wires and per-wire jump symbols, drag snapping,
   inline object-name completion.
 - Patch images (PNG/JPEG/GIF/WebP, embedded in the `.ard`),
@@ -93,7 +104,7 @@ is not required.
 - `lib/`, `bin/` — core Dart package `ardestan` (patch model,
   generator, PDF export, arduino-cli integration, CLI)
 - `app/` — Flutter GUI
-- `assets/` — canonical class database, 36 help patches, Arduino
+- `assets/` — canonical class database, 40 help patches, Arduino
   framework/object templates. `app/assets/{classinfo,help,arduino}`
   are generated copies: edit `assets/` only, then run
   `dart tool/sync_assets.dart` from the root.
@@ -112,10 +123,16 @@ cd app && flutter analyze && flutter test
 Verified on real hardware: compile/upload to an Arduino UNO and
 Serial Monitor reception, in both this and the Java version.
 
+`shift595 dataPin latchPin clockPin` (AI-generated built-in object) controls one 74HC595: send an integer 0-255 to set its eight outputs.
+
+Bitwise operators `& | ^ << >>` (AI-generated built-in objects, 2027-01-02) work on 32-bit integers (float operands are truncated; the shift count is clamped to 0-31, `>>` is arithmetic); they are also available as `bop band/bor/bxor/shl/shr`.
+
+`counter [initialValue [step]]` (AI-generated built-in object) is a simple Pure Data style counter: a bang outputs the current value and then advances it by the step (default 1); an integer in the left inlet resets it, the right inlet sets the step. `range_counter [max | min max [step]]` (AI-generated built-in object) is the Max style version: it wraps inside [min, max] (default 0-255) and bangs its right outlet on wrap (carry); the middle/right inlets set min/max.
+
 ## Pin names
 
 Pin arguments (`ain`, `din`, `din_change`, `dout`, `aout`,
-`pin_mode`, `servo`, `tone`, `uln2003`) accept pin names
+`pin_mode`, `servo`, `tone`, `uln2003`, `shift595`) accept pin names
 `D0`-`D69` and `A0`-`A15` as well as plain pin numbers
 (e.g. `dout D13`, `pin_mode D13 output`, `ain A1`). `D13` / `A1`
 resolve through the board core's macro/constant of the

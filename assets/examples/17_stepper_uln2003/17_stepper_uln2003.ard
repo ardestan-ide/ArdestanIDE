@@ -4,7 +4,7 @@
 			"instanceName": "loadbang_0",
 			"className": "loadbang",
 			"x": 60,
-			"y": 317,
+			"y": 421,
 			"w": 80,
 			"h": 16,
 			"numOfInlets": 1,
@@ -17,7 +17,7 @@
 			"instanceName": "symbol_0",
 			"className": "symbol",
 			"x": 60,
-			"y": 397,
+			"y": 501,
 			"w": 104,
 			"h": 16,
 			"numOfInlets": 2,
@@ -35,7 +35,7 @@
 			"instanceName": "symbol_1",
 			"className": "symbol",
 			"x": 60,
-			"y": 477,
+			"y": 581,
 			"w": 112,
 			"h": 16,
 			"numOfInlets": 2,
@@ -53,7 +53,7 @@
 			"instanceName": "metro_0",
 			"className": "metro",
 			"x": 60,
-			"y": 557,
+			"y": 661,
 			"w": 80,
 			"h": 16,
 			"numOfInlets": 2,
@@ -71,7 +71,7 @@
 			"instanceName": "uln2003_0",
 			"className": "uln2003",
 			"x": 60,
-			"y": 647,
+			"y": 751,
 			"w": 152,
 			"h": 16,
 			"numOfInlets": 1,
@@ -113,19 +113,19 @@
 			"points": [
 				[
 					64,
-					423.0
+					527.0
 				],
 				[
 					202.0,
-					423.0
+					527.0
 				],
 				[
 					202.0,
-					637.0
+					741.0
 				],
 				[
 					64,
-					637.0
+					741.0
 				]
 			]
 		},
@@ -137,19 +137,19 @@
 			"points": [
 				[
 					64,
-					343.0
+					447.0
 				],
 				[
 					44,
-					343.0
+					447.0
 				],
 				[
 					44,
-					467.0
+					571.0
 				],
 				[
 					64.0,
-					467.0
+					571.0
 				]
 			]
 		},
@@ -170,8 +170,8 @@
 		{
 			"x": 40,
 			"y": 20,
-			"comment": "17_stepper_uln2003  Stepper Motor (ULN2003)",
-			"fontName": "Courier",
+			"comment": "# Stepper Motor (ULN2003)",
+			"fontName": "Arial",
 			"fontSize": 14.0,
 			"r": 0,
 			"g": 0,
@@ -179,9 +179,9 @@
 		},
 		{
 			"x": 40,
-			"y": 46,
-			"comment": "Goal: Rotate a 28BYJ-48 stepper motor through its ULN2003 driver board:\nprecise, slow, mechanical motion.\nWiring: ULN2003 board IN1-IN4 to pins 11, 10, 9, 8. Motor plugged into the\ndriver board; driver powered from 5V (external 5V recommended) with common\nGND.\nHow it works: symbol left sets the direction; metro 10 steps the motor\nevery 10 ms. Send symbol right to reverse, symbol stop to the metro to\nhalt.\nTry this: Count steps for one full turn of your motor (about 2048 half-\nsteps for a 28BYJ-48) and stop after exactly one revolution using a\ncounter like sample 12.",
-			"fontName": "Courier",
+			"y": 64,
+			"comment": "## Goal\nRotate a 28BYJ-48 stepper motor through its ULN2003 driver board: precise,\nslow, mechanical motion.\n\n## Wiring\nULN2003 board IN1-IN4 to pins 11, 10, 9, 8. Motor plugged into the driver\nboard; driver powered from 5V (external 5V recommended) with common GND.\n\n## How it works\nsymbol left sets the direction; metro 10 steps the motor every 10 ms. Send\nsymbol right to reverse, symbol stop to the metro to halt.\n\n## Try this\nCount steps for one full turn of your motor (about 2048 half- steps for a\n28BYJ-48) and stop after exactly one revolution using a counter like sample\n12.",
+			"fontName": "Arial",
 			"fontSize": 14.0,
 			"r": 47,
 			"g": 62,
@@ -192,7 +192,7 @@
 		{
 			"id": "btn_1",
 			"x": 40,
-			"y": 265,
+			"y": 369,
 			"w": 300,
 			"h": 32,
 			"label": "Show circuit diagram (PDF)",

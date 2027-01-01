@@ -1,0 +1,157 @@
+{
+	"instances": [
+		{
+			"instanceName": "loadbang_0",
+			"className": "loadbang",
+			"x": 40,
+			"y": 110,
+			"w": 96,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "loadbang"
+		},
+		{
+			"instanceName": "symbol_0",
+			"className": "symbol",
+			"x": 40,
+			"y": 140,
+			"w": 128,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "SYM_ID",
+					"value": "start"
+				}
+			],
+			"valid": true,
+			"boxText": "symbol start"
+		},
+		{
+			"instanceName": "metro_0",
+			"className": "metro",
+			"x": 40,
+			"y": 170,
+			"w": 104,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "500"
+				}
+			],
+			"valid": true,
+			"boxText": "metro 500"
+		},
+		{
+			"instanceName": "counter_0",
+			"className": "counter",
+			"x": 40,
+			"y": 205,
+			"w": 96,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "counter"
+		},
+		{
+			"instanceName": "serial_println_0",
+			"className": "serial_println",
+			"x": 40,
+			"y": 240,
+			"w": 144,
+			"h": 16,
+			"numOfInlets": 3,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "serial_println"
+		}
+	],
+	"connections": [
+		{
+			"src": "loadbang_0",
+			"outletNo": 0,
+			"dest": "symbol_0",
+			"inletNo": 0
+		},
+		{
+			"src": "symbol_0",
+			"outletNo": 0,
+			"dest": "metro_0",
+			"inletNo": 0
+		},
+		{
+			"src": "metro_0",
+			"outletNo": 0,
+			"dest": "counter_0",
+			"inletNo": 0
+		},
+		{
+			"src": "counter_0",
+			"outletNo": 0,
+			"dest": "serial_println_0",
+			"inletNo": 0
+		}
+	],
+	"comments": [
+		{
+			"x": 6,
+			"y": 7,
+			"comment": "counter",
+			"fontName": "Courier",
+			"fontSize": 30,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 10,
+			"y": 47,
+			"comment": "The counter object is a simple counter, in the Pure Data style.\nA bang outputs the current value and then advances it.\nFor a counter that wraps inside a range, see range_counter.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 40,
+			"y": 290,
+			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n  bang: output the current value, then add the step\n        (default 1) for the next bang.\n  integer/float: set the current value without output\n        (use 0 to reset).\n\nright inlet\n\n  integer/float: set the step without output. The step\n        may be negative; 0 holds the value.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 460,
+			"y": 290,
+			"comment": "----------------\n    outlets\n----------------\nThe current count, as an integer. It saturates at the\nint32 limits instead of overflowing.\n\n----------------\n   arguments\n----------------\narguments (optional):\n\n    initial value, step.\n    Example: counter 10 -1 counts down from 10.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 40,
+			"y": 520,
+			"comment": "----------------\n    see also\n----------------\nrange_counter, int, metro\n\nAI-generated built-in object (2027-01-01).",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		}
+	]
+}

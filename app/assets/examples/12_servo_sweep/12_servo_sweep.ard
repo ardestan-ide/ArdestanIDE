@@ -4,7 +4,7 @@
 			"instanceName": "loadbang_0",
 			"className": "loadbang",
 			"x": 60,
-			"y": 279,
+			"y": 405,
 			"w": 80,
 			"h": 16,
 			"numOfInlets": 1,
@@ -17,7 +17,7 @@
 			"instanceName": "symbol_0",
 			"className": "symbol",
 			"x": 60,
-			"y": 339,
+			"y": 465,
 			"w": 112,
 			"h": 16,
 			"numOfInlets": 2,
@@ -35,7 +35,7 @@
 			"instanceName": "metro_0",
 			"className": "metro",
 			"x": 60,
-			"y": 399,
+			"y": 525,
 			"w": 80,
 			"h": 16,
 			"numOfInlets": 2,
@@ -53,7 +53,7 @@
 			"instanceName": "int_0",
 			"className": "int",
 			"x": 60,
-			"y": 469,
+			"y": 595,
 			"w": 56,
 			"h": 16,
 			"numOfInlets": 2,
@@ -71,7 +71,7 @@
 			"instanceName": "trigger_0",
 			"className": "trigger",
 			"x": 60,
-			"y": 539,
+			"y": 665,
 			"w": 104,
 			"h": 16,
 			"numOfInlets": 1,
@@ -93,7 +93,7 @@
 			"instanceName": "servo_0",
 			"className": "servo",
 			"x": 60,
-			"y": 619,
+			"y": 745,
 			"w": 72,
 			"h": 16,
 			"numOfInlets": 1,
@@ -111,7 +111,7 @@
 			"instanceName": "ge_0",
 			"className": ">=",
 			"x": 60,
-			"y": 689,
+			"y": 815,
 			"w": 64,
 			"h": 16,
 			"numOfInlets": 2,
@@ -129,7 +129,7 @@
 			"instanceName": "select_0",
 			"className": "select",
 			"x": 60,
-			"y": 759,
+			"y": 885,
 			"w": 80,
 			"h": 16,
 			"numOfInlets": 2,
@@ -147,7 +147,7 @@
 			"instanceName": "int_1",
 			"className": "int",
 			"x": 60,
-			"y": 829,
+			"y": 955,
 			"w": 56,
 			"h": 16,
 			"numOfInlets": 2,
@@ -165,7 +165,7 @@
 			"instanceName": "plus_0",
 			"className": "+",
 			"x": 320,
-			"y": 539,
+			"y": 665,
 			"w": 40,
 			"h": 16,
 			"numOfInlets": 2,
@@ -213,19 +213,19 @@
 			"points": [
 				[
 					182.0,
-					560.0
+					686.0
 				],
 				[
 					192.8,
-					560.0
+					686.0
 				],
 				[
 					192.8,
-					534.0
+					660.0
 				],
 				[
 					324.0,
-					534.0
+					660.0
 				]
 			]
 		},
@@ -237,19 +237,19 @@
 			"points": [
 				[
 					324,
-					560.0
+					686.0
 				],
 				[
 					394.8,
-					560.0
+					686.0
 				],
 				[
 					394.8,
-					464.0
+					590.0
 				],
 				[
 					131.6,
-					464.0
+					590.0
 				]
 			]
 		},
@@ -267,19 +267,19 @@
 			"points": [
 				[
 					64.0,
-					565.0
+					691.0
 				],
 				[
 					44,
-					565.0
+					691.0
 				],
 				[
 					44,
-					679.0
+					805.0
 				],
 				[
 					64.0,
-					679.0
+					805.0
 				]
 			]
 		},
@@ -303,19 +303,19 @@
 			"points": [
 				[
 					64,
-					850.0
+					976.0
 				],
 				[
 					28,
-					850.0
+					976.0
 				],
 				[
 					28,
-					461.0
+					587.0
 				],
 				[
 					131.6,
-					461.0
+					587.0
 				]
 			],
 			"jump": true
@@ -325,8 +325,8 @@
 		{
 			"x": 40,
 			"y": 20,
-			"comment": "12_servo_sweep  Servo Sweep (Counter Loop)",
-			"fontName": "Courier",
+			"comment": "# Servo Sweep (Counter Loop)",
+			"fontName": "Arial",
 			"fontSize": 14.0,
 			"r": 0,
 			"g": 0,
@@ -334,9 +334,9 @@
 		},
 		{
 			"x": 40,
-			"y": 46,
-			"comment": "Goal: A counter that counts up and resets itself: the basic pattern for\nanimation and sequencing.\nWiring: Servo signal to pin 9, red to 5V, brown/black to GND.\nHow it works: metro bangs int, which outputs its stored angle. trigger i i\nfirst adds 2 and stores it back (right inlet = store silently), then sends\nthe angle to the servo. At 180 or more, select resets the counter to 0.\nTry this: Change + 2 to + 1 for a slower sweep, or metro 20 to metro 50.\nMake it sweep back and forth instead of jumping back (hint: toggle the\nsign).",
-			"fontName": "Courier",
+			"y": 64,
+			"comment": "## Goal\nA counter that counts up and resets itself: the basic pattern for animation\nand sequencing.\n\n## Wiring\nServo signal to pin 9, red to 5V, brown/black to GND.\n\n## How it works\nmetro bangs int, which outputs its stored angle. trigger i i first adds 2 and\nstores it back (right inlet = store silently), then sends the angle to the\nservo. At 180 or more, select resets the counter to 0.\n\n## Try this\nChange + 2 to + 1 for a slower sweep, or metro 20 to metro 50. Make it sweep\nback and forth instead of jumping back (hint: toggle the sign).",
+			"fontName": "Arial",
 			"fontSize": 14.0,
 			"r": 47,
 			"g": 62,
@@ -347,7 +347,7 @@
 		{
 			"id": "btn_1",
 			"x": 40,
-			"y": 227,
+			"y": 353,
 			"w": 300,
 			"h": 32,
 			"label": "Show circuit diagram (PDF)",

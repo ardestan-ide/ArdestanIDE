@@ -323,6 +323,96 @@
 	}	
 	,	
 	{
+		"className":"&",
+		"headerFilename":null,
+		"cppFilename":null,
+		"funcNameInit":null,
+		"funcNameTrigger":null,
+		"structName":null,
+		"numOfInlets":2,
+		"numOfOutlets":1,
+		"behaviorType":"normal",
+		"alwaysIncludeInBuild":false,
+		"minArgNum":0,
+		"maxArgNum":1,
+        "onlyLeftmostInletIsHot":true,
+        "argTypes":["if"],
+        "requiredSymbolIDs":["eq", "neq", "lt", "lteq", "gt", "gteq", "land", "lor", "add", "sub", "mul", "div", "mod", "band", "bor", "bxor", "shl", "shr"]
+	}	
+	,	
+	{
+		"className":"|",
+		"headerFilename":null,
+		"cppFilename":null,
+		"funcNameInit":null,
+		"funcNameTrigger":null,
+		"structName":null,
+		"numOfInlets":2,
+		"numOfOutlets":1,
+		"behaviorType":"normal",
+		"alwaysIncludeInBuild":false,
+		"minArgNum":0,
+		"maxArgNum":1,
+        "onlyLeftmostInletIsHot":true,
+        "argTypes":["if"],
+        "requiredSymbolIDs":["eq", "neq", "lt", "lteq", "gt", "gteq", "land", "lor", "add", "sub", "mul", "div", "mod", "band", "bor", "bxor", "shl", "shr"]
+	}	
+	,	
+	{
+		"className":"^",
+		"headerFilename":null,
+		"cppFilename":null,
+		"funcNameInit":null,
+		"funcNameTrigger":null,
+		"structName":null,
+		"numOfInlets":2,
+		"numOfOutlets":1,
+		"behaviorType":"normal",
+		"alwaysIncludeInBuild":false,
+		"minArgNum":0,
+		"maxArgNum":1,
+        "onlyLeftmostInletIsHot":true,
+        "argTypes":["if"],
+        "requiredSymbolIDs":["eq", "neq", "lt", "lteq", "gt", "gteq", "land", "lor", "add", "sub", "mul", "div", "mod", "band", "bor", "bxor", "shl", "shr"]
+	}	
+	,	
+	{
+		"className":"<<",
+		"headerFilename":null,
+		"cppFilename":null,
+		"funcNameInit":null,
+		"funcNameTrigger":null,
+		"structName":null,
+		"numOfInlets":2,
+		"numOfOutlets":1,
+		"behaviorType":"normal",
+		"alwaysIncludeInBuild":false,
+		"minArgNum":0,
+		"maxArgNum":1,
+        "onlyLeftmostInletIsHot":true,
+        "argTypes":["if"],
+        "requiredSymbolIDs":["eq", "neq", "lt", "lteq", "gt", "gteq", "land", "lor", "add", "sub", "mul", "div", "mod", "band", "bor", "bxor", "shl", "shr"]
+	}	
+	,	
+	{
+		"className":">>",
+		"headerFilename":null,
+		"cppFilename":null,
+		"funcNameInit":null,
+		"funcNameTrigger":null,
+		"structName":null,
+		"numOfInlets":2,
+		"numOfOutlets":1,
+		"behaviorType":"normal",
+		"alwaysIncludeInBuild":false,
+		"minArgNum":0,
+		"maxArgNum":1,
+        "onlyLeftmostInletIsHot":true,
+        "argTypes":["if"],
+        "requiredSymbolIDs":["eq", "neq", "lt", "lteq", "gt", "gteq", "land", "lor", "add", "sub", "mul", "div", "mod", "band", "bor", "bxor", "shl", "shr"]
+	}	
+	,	
+	{
 		"className":"bop",
 		"headerFilename":"arobj_bop.h",
 		"cppFilename": "arobj_bop.cpp",
@@ -337,7 +427,7 @@
 		"maxArgNum":2,
         "onlyLeftmostInletIsHot":true,
         "argTypes":["s", "if"],
-        "requiredSymbolIDs":["eq", "neq", "lt", "lteq", "gt", "gteq", "land", "lor", "add", "sub", "mul", "div", "mod"]
+        "requiredSymbolIDs":["eq", "neq", "lt", "lteq", "gt", "gteq", "land", "lor", "add", "sub", "mul", "div", "mod", "band", "bor", "bxor", "shl", "shr"]
 	}
 	,	
 	{
@@ -771,7 +861,61 @@
 		"argTypes":["is", "is", "is", "is"],
 		"requiredSymbolIDs":["left", "right", "d0", "d1", "d2", "d3", "d4", "d5", "d6", "d7", "d8", "d9", "d10", "d11", "d12", "d13", "d14", "d15", "d16", "d17", "d18", "d19", "d20", "d21", "d22", "d23", "d24", "d25", "d26", "d27", "d28", "d29", "d30", "d31", "d32", "d33", "d34", "d35", "d36", "d37", "d38", "d39", "d40", "d41", "d42", "d43", "d44", "d45", "d46", "d47", "d48", "d49", "d50", "d51", "d52", "d53", "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11", "a12", "a13", "a14", "a15", "d54", "d55", "d56", "d57", "d58", "d59", "d60", "d61", "d62", "d63", "d64", "d65", "d66", "d67", "d68", "d69"]
 	}
-	,
+		,
+	{
+		"className": "shift595",
+		"headerFilename": "arobj_shift595.hpp",
+		"cppFilename": "arobj_shift595.cpp",
+		"funcNameInit": "init_func_shift595",
+		"funcNameTrigger": "trigger_func_shift595",
+		"structName": "ARObjShift595",
+		"numOfInlets": "1",
+		"numOfOutlets": "0",
+		"behaviorType": "normal",
+		"alwaysIncludeInBuild": false,
+		"minArgNum": 3,
+		"maxArgNum": 3,
+		"onlyLeftmostInletIsHot": true,
+		"argTypes":["is", "is", "is"],
+		"requiredSymbolIDs":["left", "right", "d0", "d1", "d2", "d3", "d4", "d5", "d6", "d7", "d8", "d9", "d10", "d11", "d12", "d13", "d14", "d15", "d16", "d17", "d18", "d19", "d20", "d21", "d22", "d23", "d24", "d25", "d26", "d27", "d28", "d29", "d30", "d31", "d32", "d33", "d34", "d35", "d36", "d37", "d38", "d39", "d40", "d41", "d42", "d43", "d44", "d45", "d46", "d47", "d48", "d49", "d50", "d51", "d52", "d53", "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11", "a12", "a13", "a14", "a15", "d54", "d55", "d56", "d57", "d58", "d59", "d60", "d61", "d62", "d63", "d64", "d65", "d66", "d67", "d68", "d69"]
+	}
+,
+	{
+		"className": "counter",
+		"headerFilename": "arobj_counter.hpp",
+		"cppFilename": "arobj_counter.cpp",
+		"funcNameInit": "init_func_counter",
+		"funcNameTrigger": "trigger_func_counter",
+		"structName": "ARObjCounter",
+		"numOfInlets": "2",
+		"numOfOutlets": "1",
+		"behaviorType": "normal",
+		"alwaysIncludeInBuild": false,
+		"minArgNum": 0,
+		"maxArgNum": 2,
+		"onlyLeftmostInletIsHot": true,
+		"argTypes":["i", "i"],
+		"requiredSymbolIDs":["bang"]
+	}
+,
+	{
+		"className": "range_counter",
+		"headerFilename": "arobj_range_counter.hpp",
+		"cppFilename": "arobj_range_counter.cpp",
+		"funcNameInit": "init_func_range_counter",
+		"funcNameTrigger": "trigger_func_range_counter",
+		"structName": "ARObjRangeCounter",
+		"numOfInlets": "3",
+		"numOfOutlets": "2",
+		"behaviorType": "normal",
+		"alwaysIncludeInBuild": false,
+		"minArgNum": 0,
+		"maxArgNum": 3,
+		"onlyLeftmostInletIsHot": true,
+		"argTypes":["i", "i", "i"],
+		"requiredSymbolIDs":["bang"]
+	}
+,
 	{
 		"className": "tone",
 		"headerFilename": "arobj_tone.hpp",

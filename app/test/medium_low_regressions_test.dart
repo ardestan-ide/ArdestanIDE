@@ -630,7 +630,7 @@ void formatCompatAppTests() {
     }
     await tester.pumpAndSettle();
     expect(controller.displayName, 'list all objects.arh (help)');
-    expect(controller.program.instances, hasLength(45));
+    expect(controller.program.instances, hasLength(53));
     // Opens at the basic 1x magnification, not fit-to-window.
     expect(controller.zoom, 1.0);
   });

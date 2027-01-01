@@ -4,7 +4,7 @@
 			"instanceName": "loadbang_0",
 			"className": "loadbang",
 			"x": 60,
-			"y": 279,
+			"y": 405,
 			"w": 80,
 			"h": 16,
 			"numOfInlets": 1,
@@ -17,7 +17,7 @@
 			"instanceName": "symbol_0",
 			"className": "symbol",
 			"x": 60,
-			"y": 339,
+			"y": 465,
 			"w": 112,
 			"h": 16,
 			"numOfInlets": 2,
@@ -35,7 +35,7 @@
 			"instanceName": "metro_0",
 			"className": "metro",
 			"x": 60,
-			"y": 399,
+			"y": 525,
 			"w": 88,
 			"h": 16,
 			"numOfInlets": 2,
@@ -53,7 +53,7 @@
 			"instanceName": "int_0",
 			"className": "int",
 			"x": 60,
-			"y": 469,
+			"y": 595,
 			"w": 56,
 			"h": 16,
 			"numOfInlets": 2,
@@ -71,7 +71,7 @@
 			"instanceName": "trigger_0",
 			"className": "trigger",
 			"x": 60,
-			"y": 539,
+			"y": 665,
 			"w": 104,
 			"h": 16,
 			"numOfInlets": 1,
@@ -93,7 +93,7 @@
 			"instanceName": "gate_0",
 			"className": "gate",
 			"x": 60,
-			"y": 619,
+			"y": 745,
 			"w": 64,
 			"h": 16,
 			"numOfInlets": 2,
@@ -111,7 +111,7 @@
 			"instanceName": "plus_0",
 			"className": "+",
 			"x": 320,
-			"y": 469,
+			"y": 595,
 			"w": 40,
 			"h": 16,
 			"numOfInlets": 2,
@@ -129,7 +129,7 @@
 			"instanceName": "mod_0",
 			"className": "%",
 			"x": 320,
-			"y": 539,
+			"y": 665,
 			"w": 40,
 			"h": 16,
 			"numOfInlets": 2,
@@ -147,7 +147,7 @@
 			"instanceName": "trigger_1",
 			"className": "trigger",
 			"x": 40,
-			"y": 709,
+			"y": 835,
 			"w": 104,
 			"h": 16,
 			"numOfInlets": 1,
@@ -169,7 +169,7 @@
 			"instanceName": "int_1",
 			"className": "int",
 			"x": 40,
-			"y": 779,
+			"y": 905,
 			"w": 56,
 			"h": 16,
 			"numOfInlets": 2,
@@ -187,7 +187,7 @@
 			"instanceName": "dout_0",
 			"className": "dout",
 			"x": 40,
-			"y": 934,
+			"y": 1060,
 			"w": 64,
 			"h": 16,
 			"numOfInlets": 1,
@@ -205,7 +205,7 @@
 			"instanceName": "delay_0",
 			"className": "delay",
 			"x": 40,
-			"y": 859,
+			"y": 985,
 			"w": 88,
 			"h": 16,
 			"numOfInlets": 2,
@@ -223,7 +223,7 @@
 			"instanceName": "int_2",
 			"className": "int",
 			"x": 175,
-			"y": 859,
+			"y": 985,
 			"w": 56,
 			"h": 16,
 			"numOfInlets": 2,
@@ -241,7 +241,7 @@
 			"instanceName": "trigger_2",
 			"className": "trigger",
 			"x": 345,
-			"y": 709,
+			"y": 835,
 			"w": 104,
 			"h": 16,
 			"numOfInlets": 1,
@@ -263,7 +263,7 @@
 			"instanceName": "int_3",
 			"className": "int",
 			"x": 345,
-			"y": 779,
+			"y": 905,
 			"w": 56,
 			"h": 16,
 			"numOfInlets": 2,
@@ -281,7 +281,7 @@
 			"instanceName": "dout_1",
 			"className": "dout",
 			"x": 345,
-			"y": 934,
+			"y": 1060,
 			"w": 64,
 			"h": 16,
 			"numOfInlets": 1,
@@ -299,7 +299,7 @@
 			"instanceName": "delay_1",
 			"className": "delay",
 			"x": 345,
-			"y": 859,
+			"y": 985,
 			"w": 88,
 			"h": 16,
 			"numOfInlets": 2,
@@ -317,7 +317,7 @@
 			"instanceName": "int_4",
 			"className": "int",
 			"x": 480,
-			"y": 859,
+			"y": 985,
 			"w": 56,
 			"h": 16,
 			"numOfInlets": 2,
@@ -335,7 +335,7 @@
 			"instanceName": "trigger_3",
 			"className": "trigger",
 			"x": 650,
-			"y": 709,
+			"y": 835,
 			"w": 104,
 			"h": 16,
 			"numOfInlets": 1,
@@ -357,7 +357,7 @@
 			"instanceName": "int_5",
 			"className": "int",
 			"x": 650,
-			"y": 779,
+			"y": 905,
 			"w": 56,
 			"h": 16,
 			"numOfInlets": 2,
@@ -375,7 +375,7 @@
 			"instanceName": "dout_2",
 			"className": "dout",
 			"x": 650,
-			"y": 934,
+			"y": 1060,
 			"w": 72,
 			"h": 16,
 			"numOfInlets": 1,
@@ -393,7 +393,7 @@
 			"instanceName": "delay_2",
 			"className": "delay",
 			"x": 650,
-			"y": 859,
+			"y": 985,
 			"w": 88,
 			"h": 16,
 			"numOfInlets": 2,
@@ -411,7 +411,7 @@
 			"instanceName": "int_6",
 			"className": "int",
 			"x": 785,
-			"y": 859,
+			"y": 985,
 			"w": 56,
 			"h": 16,
 			"numOfInlets": 2,
@@ -459,19 +459,19 @@
 			"points": [
 				[
 					64,
-					490.0
+					616.0
 				],
 				[
 					313,
-					490.0
+					616.0
 				],
 				[
 					313,
-					464.0
+					590.0
 				],
 				[
 					324.0,
-					464.0
+					590.0
 				]
 			],
 			"jump": true
@@ -490,19 +490,19 @@
 			"points": [
 				[
 					324,
-					560.0
+					686.0
 				],
 				[
 					288,
-					560.0
+					686.0
 				],
 				[
 					288,
-					464.0
+					590.0
 				],
 				[
 					131.6,
-					464.0
+					590.0
 				]
 			]
 		},
@@ -514,11 +514,11 @@
 			"points": [
 				[
 					182.0,
-					605
+					731
 				],
 				[
 					140.0,
-					605
+					731
 				]
 			]
 		},
@@ -536,11 +536,11 @@
 			"points": [
 				[
 					64.0,
-					667
+					793
 				],
 				[
 					44,
-					667
+					793
 				]
 			]
 		},
@@ -552,11 +552,11 @@
 			"points": [
 				[
 					162.0,
-					765
+					891
 				],
 				[
 					44.0,
-					765
+					891
 				]
 			]
 		},
@@ -568,19 +568,19 @@
 			"points": [
 				[
 					44,
-					805.0
+					931.0
 				],
 				[
 					8,
-					805.0
+					931.0
 				],
 				[
 					8,
-					924.0
+					1050.0
 				],
 				[
 					44,
-					924.0
+					1050.0
 				]
 			],
 			"jump": true
@@ -593,19 +593,19 @@
 			"points": [
 				[
 					44.0,
-					735.0
+					861.0
 				],
 				[
 					28,
-					735.0
+					861.0
 				],
 				[
 					28,
-					849.0
+					975.0
 				],
 				[
 					44.0,
-					849.0
+					975.0
 				]
 			]
 		},
@@ -617,19 +617,19 @@
 			"points": [
 				[
 					44,
-					880.0
+					1006.0
 				],
 				[
 					167.6,
-					880.0
+					1006.0
 				],
 				[
 					167.6,
-					854.0
+					980.0
 				],
 				[
 					179.0,
-					854.0
+					980.0
 				]
 			]
 		},
@@ -641,11 +641,11 @@
 			"points": [
 				[
 					179,
-					925.0
+					1051.0
 				],
 				[
 					44,
-					925.0
+					1051.0
 				]
 			]
 		},
@@ -657,11 +657,11 @@
 			"points": [
 				[
 					102.0,
-					667
+					793
 				],
 				[
 					349,
-					667
+					793
 				]
 			]
 		},
@@ -673,11 +673,11 @@
 			"points": [
 				[
 					467.0,
-					765
+					891
 				],
 				[
 					349.0,
-					765
+					891
 				]
 			]
 		},
@@ -689,19 +689,19 @@
 			"points": [
 				[
 					349,
-					805.0
+					931.0
 				],
 				[
 					313,
-					805.0
+					931.0
 				],
 				[
 					313,
-					924.0
+					1050.0
 				],
 				[
 					349,
-					924.0
+					1050.0
 				]
 			],
 			"jump": true
@@ -714,19 +714,19 @@
 			"points": [
 				[
 					349.0,
-					735.0
+					861.0
 				],
 				[
 					329,
-					735.0
+					861.0
 				],
 				[
 					329,
-					849.0
+					975.0
 				],
 				[
 					349.0,
-					849.0
+					975.0
 				]
 			]
 		},
@@ -738,19 +738,19 @@
 			"points": [
 				[
 					349,
-					880.0
+					1006.0
 				],
 				[
 					470.2,
-					880.0
+					1006.0
 				],
 				[
 					470.2,
-					854.0
+					980.0
 				],
 				[
 					484.0,
-					854.0
+					980.0
 				]
 			]
 		},
@@ -762,11 +762,11 @@
 			"points": [
 				[
 					484,
-					925.0
+					1051.0
 				],
 				[
 					349,
-					925.0
+					1051.0
 				]
 			]
 		},
@@ -778,11 +778,11 @@
 			"points": [
 				[
 					140.0,
-					643.0
+					769.0
 				],
 				[
 					654,
-					643.0
+					769.0
 				]
 			]
 		},
@@ -794,11 +794,11 @@
 			"points": [
 				[
 					772.0,
-					765
+					891
 				],
 				[
 					654.0,
-					765
+					891
 				]
 			]
 		},
@@ -810,19 +810,19 @@
 			"points": [
 				[
 					654,
-					805.0
+					931.0
 				],
 				[
 					618,
-					805.0
+					931.0
 				],
 				[
 					618,
-					924.0
+					1050.0
 				],
 				[
 					654,
-					924.0
+					1050.0
 				]
 			],
 			"jump": true
@@ -835,19 +835,19 @@
 			"points": [
 				[
 					654.0,
-					735.0
+					861.0
 				],
 				[
 					634,
-					735.0
+					861.0
 				],
 				[
 					634,
-					849.0
+					975.0
 				],
 				[
 					654.0,
-					849.0
+					975.0
 				]
 			]
 		},
@@ -859,19 +859,19 @@
 			"points": [
 				[
 					654,
-					880.0
+					1006.0
 				],
 				[
 					775.2,
-					880.0
+					1006.0
 				],
 				[
 					775.2,
-					854.0
+					980.0
 				],
 				[
 					789.0,
-					854.0
+					980.0
 				]
 			]
 		},
@@ -883,11 +883,11 @@
 			"points": [
 				[
 					789,
-					925.0
+					1051.0
 				],
 				[
 					654,
-					925.0
+					1051.0
 				]
 			]
 		}
@@ -896,8 +896,8 @@
 		{
 			"x": 40,
 			"y": 20,
-			"comment": "15_three_leds_gate  Three LEDs in Sequence (gate)",
-			"fontName": "Courier",
+			"comment": "# Three LEDs in Sequence (gate)",
+			"fontName": "Arial",
 			"fontSize": 14.0,
 			"r": 0,
 			"g": 0,
@@ -905,9 +905,9 @@
 		},
 		{
 			"x": 40,
-			"y": 46,
-			"comment": "Goal: Route one stream of bangs to three outputs in turn: chasing lights,\nindicators, step sequencers.\nWiring: LEDs + 220 ohm resistors on pins 8, 9, 10 (anode toward the pin,\ncathode to GND).\nHow it works: A counter cycles 0,1,2 (the % 3 keeps it in range). trigger\nb i first sets gate's selected outlet (right inlet), then bangs through\nit. Each outlet lights its LED for 300 ms via delay.\nTry this: Add a fourth LED: gate 4, % 4, one more column. Then speed metro\nup to 120 ms.",
-			"fontName": "Courier",
+			"y": 64,
+			"comment": "## Goal\nRoute one stream of bangs to three outputs in turn: chasing lights,\nindicators, step sequencers.\n\n## Wiring\nLEDs + 220 ohm resistors on pins 8, 9, 10 (anode toward the pin, cathode to\nGND).\n\n## How it works\nA counter cycles 0,1,2 (the % 3 keeps it in range). trigger b i first sets\ngate's selected outlet (right inlet), then bangs through it. Each outlet\nlights its LED for 300 ms via delay.\n\n## Try this\nAdd a fourth LED: gate 4, % 4, one more column. Then speed metro up to 120 ms.",
+			"fontName": "Arial",
 			"fontSize": 14.0,
 			"r": 47,
 			"g": 62,
@@ -918,7 +918,7 @@
 		{
 			"id": "btn_1",
 			"x": 40,
-			"y": 227,
+			"y": 353,
 			"w": 300,
 			"h": 32,
 			"label": "Show circuit diagram (PDF)",

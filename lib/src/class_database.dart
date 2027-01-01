@@ -358,6 +358,12 @@ class ArClassInfo {
     '*',
     '/',
     '%',
+    // Bitwise operators (AI-generated addition, 2027-01-02).
+    '&',
+    '|',
+    '^',
+    '<<',
+    '>>',
   };
 
   static const Set<String> behaviorTypes = {
@@ -385,7 +391,10 @@ class ArClassInfo {
   static bool isValidSymbolId(String symbol) =>
       symbol.toLowerCase() != 'invalid_symbol' &&
       (_symbolRe.hasMatch(symbol) ||
-          const {'==', '!=', '<', '<=', '>', '>=', '&&', '||'}
+          const {
+            '==', '!=', '<', '<=', '>', '>=', '&&', '||',
+            '&', '|', '^', '<<', '>>', // bitwise (2027-01-02)
+          }
               .contains(symbol));
 
   factory ArClassInfo.fromJson(JsonObject json) {
@@ -642,6 +651,7 @@ class ArClassInfo {
     'servo': [0],
     'tone': [0],
     'uln2003': [0, 1, 2, 3],
+    'shift595': [0, 1, 2],
   };
 
   static final RegExp _pinNameRe = RegExp(r'^([DA])(0|[1-9][0-9]*)$');

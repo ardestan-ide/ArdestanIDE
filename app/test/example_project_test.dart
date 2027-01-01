@@ -9,12 +9,31 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('Examples menu lists the 17 per-tutorial projects, bundled', () {
+  test('Examples menu lists the 17 tutorial + 13 ARDX projects, bundled', () {
+    final categories = ArdestanAssets.exampleProjectCategories;
+    expect(categories.keys, ['Basic Tutorials', 'ARDX Compatible']);
+    expect(categories['Basic Tutorials'], hasLength(17));
+    expect(
+      categories['Basic Tutorials']!.keys.first,
+      '01 Hello Serial Monitor',
+    );
+    expect(categories['Basic Tutorials']!.keys.last, '17 Stepper Motor');
+    expect(categories['ARDX Compatible'], hasLength(13));
+    expect(
+      categories['ARDX Compatible']!.keys.first,
+      'ARDX CIRC-01 Blinking LED',
+    );
+    expect(categories['ARDX Compatible']!.keys.last, 'ARDX CIRC-13 Vibration');
     final examples = ArdestanAssets.exampleProjects;
-    expect(examples, hasLength(17));
+    expect(examples, hasLength(30));
     expect(examples.keys.first, '01 Hello Serial Monitor');
-    expect(examples.keys.last, '17 Stepper Motor');
-    expect(examples.values.toSet(), hasLength(17));
+    expect(examples.keys.last, 'ARDX CIRC-13 Vibration');
+    // The flattened list is exactly the categories in order.
+    expect(examples.keys, [
+      ...categories['Basic Tutorials']!.keys,
+      ...categories['ARDX Compatible']!.keys,
+    ]);
+    expect(examples.values.toSet(), hasLength(30));
     for (final dir in examples.values) {
       expect(
         bundledAssetKeys,

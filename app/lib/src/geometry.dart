@@ -32,6 +32,35 @@ class PatchGeometry {
   static const String boxFontFamily = 'Courier New';
   static const List<String> fontFallback = ['Courier', 'monospace'];
 
+  /// Fallbacks for a comment font: a sans name (the Arial
+  /// default, Helvetica, SansSerif, ...) falls back to other
+  /// sans faces, not to Courier, so prose stays proportional
+  /// on a machine without Arial (Linux: Liberation Sans /
+  /// DejaVu Sans). Monospace names keep the Courier chain.
+  static List<String> fontFallbackFor(String? fontName) {
+    final name = (fontName ?? '').toLowerCase();
+    const sansNames = [
+      'arial',
+      'helvetica',
+      'sans',
+      'liberation sans',
+      'dejavu sans',
+      'noto sans',
+      'segoe',
+      'roboto',
+      'dialog',
+    ];
+    if (sansNames.any(name.contains)) {
+      return const [
+        'Helvetica',
+        'Liberation Sans',
+        'DejaVu Sans',
+        'sans-serif',
+      ];
+    }
+    return fontFallback;
+  }
+
   /// Comment padding: 4px on each side horizontally (the painter
   /// draws at +4), 2px top/bottom. Java pads by twice the font
   /// leading instead, which is 0 for Courier; the small fixed
@@ -43,15 +72,20 @@ class PatchGeometry {
   // per port and per connection on every paint and hit-test, and
   // TextPainter layout is the expensive part. Bounded by
   // clearing when full (a patch has far fewer distinct texts).
-  static final Map<(String, double, String), double> _widthCache = {};
+  static final Map<(String, double, String, bool), double> _widthCache = {};
   static final Map<(double, String), double> _lineHeightCache = {};
 
-  static TextStyle _style(double size, String? fontName) => TextStyle(
+  static TextStyle _style(
+    double size,
+    String? fontName, {
+    bool bold = false,
+  }) => TextStyle(
     fontFamily: (fontName == null || fontName.isEmpty)
         ? boxFontFamily
         : fontName,
-    fontFamilyFallback: fontFallback,
+    fontFamilyFallback: fontFallbackFor(fontName),
     fontSize: size,
+    fontWeight: bold ? FontWeight.bold : FontWeight.normal,
   );
 
   /// Width of [text] in [fontName] at [size], from the platform
@@ -66,20 +100,21 @@ class PatchGeometry {
     String text, [
     double size = fontSize,
     String? fontName,
+    bool bold = false,
   ]) {
     if (text.isEmpty) return 0;
     final effectiveSize = (size.isFinite && size > 0) ? size : fontSize;
     final family = (fontName == null || fontName.isEmpty)
         ? boxFontFamily
         : fontName;
-    final key = (text, effectiveSize, family);
+    final key = (text, effectiveSize, family, bold);
     final cached = _widthCache[key];
     if (cached != null) return cached;
     final measureSize = effectiveSize > 256 ? 256.0 : effectiveSize;
     double width;
     try {
       final painter = TextPainter(
-        text: TextSpan(text: text, style: _style(measureSize, family)),
+        text: TextSpan(text: text, style: _style(measureSize, family, bold: bold)),
         textDirection: TextDirection.ltr,
         maxLines: 1,
       )..layout();
@@ -206,7 +241,6 @@ class PatchGeometry {
     double size = fontSize,
     String? fontName,
   }) {
-    final lines = text.split('\n');
     // Java accepts any positive comment font size (<= 0 becomes
     // the default 14 in the dialog); geometry follows the stored
     // size as-is. Only a non-finite / non-positive stored size
@@ -215,15 +249,19 @@ class PatchGeometry {
     // size (see textWidth). The PDF exporter's own clamp is
     // separate (lib/src/pdf.dart).
     final effectiveSize = (size.isFinite && size > 0) ? size : fontSize;
+    // Heading lines (`#` / `##` / `###`, see comment_style.dart)
+    // measure at their scaled, bold size; the marker itself is
+    // not drawn and takes no width.
     var longestWidth = 0.0;
-    for (final line in lines) {
-      final lineWidth = textWidth(line, effectiveSize, fontName);
+    var textHeight = 0.0;
+    for (final line in parseCommentLines(text)) {
+      final lineSize = line.fontSize(effectiveSize);
+      final lineWidth = textWidth(line.text, lineSize, fontName, line.bold);
       if (lineWidth > longestWidth) longestWidth = lineWidth;
+      textHeight += lineHeight(lineSize, fontName);
     }
     final w = longestWidth + commentPaddingX * 2;
-    final h =
-        lines.length * lineHeight(effectiveSize, fontName) +
-        commentPaddingY * 2;
+    final h = textHeight + commentPaddingY * 2;
     return Size((w < 24 ? 24 : w).ceilToDouble(), h.ceilToDouble());
   }
 

@@ -4,7 +4,7 @@
 			"instanceName": "loadbang_0",
 			"className": "loadbang",
 			"x": 60,
-			"y": 260,
+			"y": 421,
 			"w": 80,
 			"h": 16,
 			"numOfInlets": 1,
@@ -17,7 +17,7 @@
 			"instanceName": "symbol_0",
 			"className": "symbol",
 			"x": 60,
-			"y": 320,
+			"y": 481,
 			"w": 112,
 			"h": 16,
 			"numOfInlets": 2,
@@ -35,7 +35,7 @@
 			"instanceName": "metro_0",
 			"className": "metro",
 			"x": 60,
-			"y": 380,
+			"y": 541,
 			"w": 88,
 			"h": 16,
 			"numOfInlets": 2,
@@ -53,7 +53,7 @@
 			"instanceName": "toggle_0",
 			"className": "toggle",
 			"x": 60,
-			"y": 440,
+			"y": 601,
 			"w": 64,
 			"h": 16,
 			"numOfInlets": 1,
@@ -66,7 +66,7 @@
 			"instanceName": "spigot_0",
 			"className": "spigot",
 			"x": 60,
-			"y": 500,
+			"y": 661,
 			"w": 80,
 			"h": 16,
 			"numOfInlets": 2,
@@ -84,7 +84,7 @@
 			"instanceName": "dout_0",
 			"className": "dout",
 			"x": 60,
-			"y": 570,
+			"y": 731,
 			"w": 72,
 			"h": 16,
 			"numOfInlets": 1,
@@ -102,7 +102,7 @@
 			"instanceName": "din_change_0",
 			"className": "din_change",
 			"x": 320,
-			"y": 260,
+			"y": 421,
 			"w": 112,
 			"h": 16,
 			"numOfInlets": 0,
@@ -120,7 +120,7 @@
 			"instanceName": "eq_0",
 			"className": "==",
 			"x": 320,
-			"y": 330,
+			"y": 491,
 			"w": 48,
 			"h": 16,
 			"numOfInlets": 2,
@@ -138,7 +138,7 @@
 			"instanceName": "select_0",
 			"className": "select",
 			"x": 320,
-			"y": 420,
+			"y": 581,
 			"w": 80,
 			"h": 16,
 			"numOfInlets": 2,
@@ -156,7 +156,7 @@
 			"instanceName": "int_0",
 			"className": "int",
 			"x": 320,
-			"y": 490,
+			"y": 651,
 			"w": 56,
 			"h": 16,
 			"numOfInlets": 2,
@@ -216,11 +216,11 @@
 			"points": [
 				[
 					324,
-					406
+					567
 				],
 				[
 					156.8,
-					406
+					567
 				]
 			]
 		},
@@ -232,19 +232,19 @@
 			"points": [
 				[
 					324,
-					286.0
+					447.0
 				],
 				[
 					403.2,
-					286.0
+					447.0
 				],
 				[
 					403.2,
-					410.0
+					571.0
 				],
 				[
 					324.0,
-					410.0
+					571.0
 				]
 			]
 		},
@@ -262,11 +262,11 @@
 			"points": [
 				[
 					324,
-					560.0
+					721.0
 				],
 				[
 					64,
-					560.0
+					721.0
 				]
 			]
 		}
@@ -275,8 +275,8 @@
 		{
 			"x": 40,
 			"y": 20,
-			"comment": "06_hold_to_blink_spigot  Hold the Button to Blink (spigot)",
-			"fontName": "Courier",
+			"comment": "# Hold the Button to Blink (spigot)",
+			"fontName": "Arial",
 			"fontSize": 14.0,
 			"r": 0,
 			"g": 0,
@@ -284,9 +284,9 @@
 		},
 		{
 			"x": 40,
-			"y": 46,
-			"comment": "Goal: Use spigot as a gate for a stream of messages: blinking only happens\nwhile the button is held.\nWiring: Button between pin 2 and GND. LED on pin 13.\nHow it works: metro and toggle produce 0/1 twice a second, but spigot 0\nstarts closed. Holding the button sends 1 into spigot's right inlet and\nopens it. Releasing closes it and select 1 forces the LED off.\nTry this: Swap the roles: make the LED blink until you press the button.\n(Hint: remove == 0.)",
-			"fontName": "Courier",
+			"y": 64,
+			"comment": "## Goal\nUse spigot as a gate for a stream of messages: blinking only happens while the\nbutton is held.\n\n## Wiring\nButton between pin 2 and GND. LED on pin 13.\n\n## How it works\nmetro and toggle produce 0/1 twice a second, but spigot 0 starts closed.\nHolding the button sends 1 into spigot's right inlet and opens it. Releasing\ncloses it and select 1 forces the LED off.\n\n## Try this\nSwap the roles: make the LED blink until you press the button.\n\n(Hint: remove == 0.)",
+			"fontName": "Arial",
 			"fontSize": 14.0,
 			"r": 47,
 			"g": 62,
@@ -297,7 +297,7 @@
 		{
 			"id": "btn_1",
 			"x": 40,
-			"y": 208,
+			"y": 369,
 			"w": 300,
 			"h": 32,
 			"label": "Show circuit diagram (PDF)",

@@ -175,14 +175,14 @@ void main() {
   });
 
   group('C9/C10/C11 sketch, assets, PDF title', () {
-    test('help patches (36) load and round-trip canonically', () async {
+    test('help patches (40) load and round-trip canonically', () async {
       final dir = Directory('assets/help');
       final files = dir
           .listSync()
           .whereType<File>()
           .where((f) => f.path.endsWith('.arh'))
           .toList();
-      expect(files.length, 36);
+      expect(files.length, 40);
       for (final f in files) {
         final program = ArProgram.fromJsonString(await f.readAsString());
         final text = encodeJsonLikeGson(program.toJson());

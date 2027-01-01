@@ -166,6 +166,17 @@ class ArgType {
         return 'ID_LAND';
       case '||':
         return 'ID_LOR';
+      // Bitwise operators (AI-generated addition, 2027-01-02).
+      case '&':
+        return 'ID_BAND';
+      case '|':
+        return 'ID_BOR';
+      case '^':
+        return 'ID_BXOR';
+      case '<<':
+        return 'ID_SHL';
+      case '>>':
+        return 'ID_SHR';
     }
     if (RegExp(r'^[A-Za-z0-9_]+$').hasMatch(s)) {
       return 'ID_${s.toUpperCase()}';
@@ -309,6 +320,12 @@ class ArBinOpID {
   static const int mul = 10;
   static const int div = 11;
   static const int mod = 12;
+  // Bitwise operators (AI-generated addition, 2027-01-02).
+  static const int band = 13;
+  static const int bor = 14;
+  static const int bxor = 15;
+  static const int shl = 16;
+  static const int shr = 17;
 
   /// Operator class name -> binary operator id (Java
   /// `modifyIfOperatorObject`).
@@ -326,6 +343,11 @@ class ArBinOpID {
     '*': mul,
     '/': div,
     '%': mod,
+    '&': band,
+    '|': bor,
+    '^': bxor,
+    '<<': shl,
+    '>>': shr,
   };
 }
 

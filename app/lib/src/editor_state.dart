@@ -46,6 +46,7 @@ class PatchDocument {
   final int? attachmentSourceDocumentId;
 
   bool get isAttachment => attachmentButton != null;
+
   String text;
   String savedText = '';
 
@@ -501,7 +502,11 @@ class EditorController extends ChangeNotifier {
   /// Open [newProgram] in a tab. If a tab for [path] is already
   /// open, switch to it instead of duplicating. A pristine untitled
   /// active tab is replaced rather than left behind.
-  void loadProgram(ArProgram newProgram, String? path, {bool readOnly = false}) {
+  void loadProgram(
+    ArProgram newProgram,
+    String? path, {
+    bool readOnly = false,
+  }) {
     if (path != null) {
       final existing = indexOfPath(path);
       if (existing >= 0) {
@@ -509,7 +514,11 @@ class EditorController extends ChangeNotifier {
         return;
       }
     }
-    final doc = PatchDocument(program: newProgram, patchPath: path, readOnly: readOnly);
+    final doc = PatchDocument(
+      program: newProgram,
+      patchPath: path,
+      readOnly: readOnly,
+    );
     doc.savedSnapshot = newProgram.toJsonString();
     if (path != null) doc.diskContentHash = _hashFileIfPresent(path);
     if (documents.isNotEmpty && active.isPristineUntitled) {

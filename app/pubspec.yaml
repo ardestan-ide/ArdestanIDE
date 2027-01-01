@@ -59,6 +59,19 @@ flutter:
     - assets/examples/15_three_leds_gate/
     - assets/examples/16_serial_control_led/
     - assets/examples/17_stepper_uln2003/
+    - assets/examples/ardx01_blinking_led/
+    - assets/examples/ardx02_eight_leds/
+    - assets/examples/ardx03_spin_motor/
+    - assets/examples/ardx04_single_servo/
+    - assets/examples/ardx05_shift_register/
+    - assets/examples/ardx06_music/
+    - assets/examples/ardx07_button_pressing/
+    - assets/examples/ardx08_twisting/
+    - assets/examples/ardx09_light/
+    - assets/examples/ardx10_temperature/
+    - assets/examples/ardx11_larger_loads/
+    - assets/examples/ardx12_colorful_light/
+    - assets/examples/ardx13_vibration/
     - assets/arduino/ardestan/
     - assets/arduino/object/cpp/
     - assets/arduino/object/header/

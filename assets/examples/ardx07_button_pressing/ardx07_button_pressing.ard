@@ -1,0 +1,162 @@
+{
+	"instances": [
+		{
+			"instanceName": "din_change_0",
+			"className": "din_change",
+			"x": 80,
+			"y": 336,
+			"w": 112,
+			"h": 16,
+			"numOfInlets": 0,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "2"
+				}
+			],
+			"valid": true,
+			"boxText": "din_change 2"
+		},
+		{
+			"instanceName": "==_0",
+			"className": "==",
+			"x": 80,
+			"y": 406,
+			"w": 48,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "0"
+				}
+			],
+			"valid": true,
+			"boxText": "== 0"
+		},
+		{
+			"instanceName": "dout_0",
+			"className": "dout",
+			"x": 80,
+			"y": 476,
+			"w": 72,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "13"
+				}
+			],
+			"valid": true,
+			"boxText": "dout 13"
+		},
+		{
+			"instanceName": "din_change_1",
+			"className": "din_change",
+			"x": 360,
+			"y": 336,
+			"w": 112,
+			"h": 16,
+			"numOfInlets": 0,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "3"
+				}
+			],
+			"valid": true,
+			"boxText": "din_change 3"
+		},
+		{
+			"instanceName": "==_1",
+			"className": "==",
+			"x": 360,
+			"y": 406,
+			"w": 48,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "0"
+				}
+			],
+			"valid": true,
+			"boxText": "== 0"
+		},
+		{
+			"instanceName": "dout_1",
+			"className": "dout",
+			"x": 360,
+			"y": 476,
+			"w": 72,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "12"
+				}
+			],
+			"valid": true,
+			"boxText": "dout 12"
+		}
+	],
+	"connections": [
+		{
+			"src": "din_change_0",
+			"outletNo": 0,
+			"dest": "==_0",
+			"inletNo": 0
+		},
+		{
+			"src": "==_0",
+			"outletNo": 0,
+			"dest": "dout_0",
+			"inletNo": 0
+		},
+		{
+			"src": "din_change_1",
+			"outletNo": 0,
+			"dest": "==_1",
+			"inletNo": 0
+		},
+		{
+			"src": "==_1",
+			"outletNo": 0,
+			"dest": "dout_1",
+			"inletNo": 0
+		}
+	],
+	"comments": [
+		{
+			"x": 40,
+			"y": 20,
+			"comment": "# Button Pressing (ARDX CIRC-07)",
+			"fontName": "Arial",
+			"fontSize": 14.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 40,
+			"y": 64,
+			"comment": "## Goal\nTwo buttons, two LEDs: press a button, its LED lights.\n\n## Wiring\nButtons on pins 2 and 3 to GND (internal pull-up, no resistor); LEDs +\nresistors on pins 13 and 12.\n\n## How it works\ndin_change outputs 0 while pressed; == 0 turns that into 1 for dout.\n\n## Try this\nInsert a toggle after == 0 so each press flips the LED.\n\n(ARDX CIRC example, AI-generated patch; wiring follows the ARDX guide.)",
+			"fontName": "Arial",
+			"fontSize": 14.0,
+			"r": 47,
+			"g": 62,
+			"b": 70
+		}
+	],
+	"buttons": [],
+	"attachmentData": {}
+}

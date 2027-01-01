@@ -4,7 +4,7 @@
 			"instanceName": "loadbang_0",
 			"className": "loadbang",
 			"x": 60,
-			"y": 279,
+			"y": 405,
 			"w": 80,
 			"h": 16,
 			"numOfInlets": 1,
@@ -17,7 +17,7 @@
 			"instanceName": "int_0",
 			"className": "int",
 			"x": 40,
-			"y": 384,
+			"y": 510,
 			"w": 72,
 			"h": 16,
 			"numOfInlets": 2,
@@ -35,7 +35,7 @@
 			"instanceName": "delay_0",
 			"className": "delay",
 			"x": 200,
-			"y": 369,
+			"y": 495,
 			"w": 88,
 			"h": 16,
 			"numOfInlets": 2,
@@ -53,7 +53,7 @@
 			"instanceName": "int_1",
 			"className": "int",
 			"x": 200,
-			"y": 454,
+			"y": 580,
 			"w": 72,
 			"h": 16,
 			"numOfInlets": 2,
@@ -71,7 +71,7 @@
 			"instanceName": "delay_1",
 			"className": "delay",
 			"x": 360,
-			"y": 369,
+			"y": 495,
 			"w": 96,
 			"h": 16,
 			"numOfInlets": 2,
@@ -89,7 +89,7 @@
 			"instanceName": "int_2",
 			"className": "int",
 			"x": 360,
-			"y": 454,
+			"y": 580,
 			"w": 72,
 			"h": 16,
 			"numOfInlets": 2,
@@ -107,7 +107,7 @@
 			"instanceName": "delay_2",
 			"className": "delay",
 			"x": 520,
-			"y": 369,
+			"y": 495,
 			"w": 96,
 			"h": 16,
 			"numOfInlets": 2,
@@ -125,7 +125,7 @@
 			"instanceName": "int_3",
 			"className": "int",
 			"x": 520,
-			"y": 454,
+			"y": 580,
 			"w": 80,
 			"h": 16,
 			"numOfInlets": 2,
@@ -143,7 +143,7 @@
 			"instanceName": "delay_3",
 			"className": "delay",
 			"x": 680,
-			"y": 369,
+			"y": 495,
 			"w": 96,
 			"h": 16,
 			"numOfInlets": 2,
@@ -161,7 +161,7 @@
 			"instanceName": "int_4",
 			"className": "int",
 			"x": 680,
-			"y": 454,
+			"y": 580,
 			"w": 56,
 			"h": 16,
 			"numOfInlets": 2,
@@ -179,7 +179,7 @@
 			"instanceName": "tone_0",
 			"className": "tone",
 			"x": 300,
-			"y": 604,
+			"y": 730,
 			"w": 96,
 			"h": 16,
 			"numOfInlets": 3,
@@ -207,19 +207,19 @@
 			"points": [
 				[
 					64,
-					305.0
+					431.0
 				],
 				[
 					28,
-					305.0
+					431.0
 				],
 				[
 					28,
-					374.0
+					500.0
 				],
 				[
 					44.0,
-					374.0
+					500.0
 				]
 			]
 		},
@@ -231,11 +231,11 @@
 			"points": [
 				[
 					44,
-					594.0
+					720.0
 				],
 				[
 					304.0,
-					594.0
+					720.0
 				]
 			]
 		},
@@ -247,19 +247,19 @@
 			"points": [
 				[
 					64,
-					305.0
+					431.0
 				],
 				[
 					44,
-					305.0
+					431.0
 				],
 				[
 					44,
-					359.0
+					485.0
 				],
 				[
 					204.0,
-					359.0
+					485.0
 				]
 			]
 		},
@@ -277,11 +277,11 @@
 			"points": [
 				[
 					204,
-					562
+					688
 				],
 				[
 					304.0,
-					562
+					688
 				]
 			]
 		},
@@ -293,11 +293,11 @@
 			"points": [
 				[
 					64,
-					341
+					467
 				],
 				[
 					364.0,
-					341
+					467
 				]
 			]
 		},
@@ -315,19 +315,19 @@
 			"points": [
 				[
 					364,
-					480.0
+					606.0
 				],
 				[
 					324.4,
-					480.0
+					606.0
 				],
 				[
 					324.4,
-					578.0
+					704.0
 				],
 				[
 					304.0,
-					578.0
+					704.0
 				]
 			]
 		},
@@ -339,11 +339,11 @@
 			"points": [
 				[
 					64,
-					317.0
+					443.0
 				],
 				[
 					524.0,
-					317.0
+					443.0
 				]
 			]
 		},
@@ -361,19 +361,19 @@
 			"points": [
 				[
 					524,
-					576
+					702
 				],
 				[
 					325.2,
-					576
+					702
 				],
 				[
 					325.2,
-					594.0
+					720.0
 				],
 				[
 					304.0,
-					594.0
+					720.0
 				]
 			]
 		},
@@ -385,11 +385,11 @@
 			"points": [
 				[
 					64,
-					303.0
+					429.0
 				],
 				[
 					684.0,
-					303.0
+					429.0
 				]
 			]
 		},
@@ -407,11 +407,11 @@
 			"points": [
 				[
 					684,
-					594.0
+					720.0
 				],
 				[
 					304.0,
-					594.0
+					720.0
 				]
 			]
 		}
@@ -420,8 +420,8 @@
 		{
 			"x": 40,
 			"y": 20,
-			"comment": "13_tone_melody  Play Notes with tone",
-			"fontName": "Courier",
+			"comment": "# Play Notes with tone",
+			"fontName": "Arial",
 			"fontSize": 14.0,
 			"r": 0,
 			"g": 0,
@@ -429,9 +429,9 @@
 		},
 		{
 			"x": 40,
-			"y": 46,
-			"comment": "Goal: Schedule four notes with delay: sound as a material for interaction\nfeedback.\nWiring: Small speaker or piezo buzzer between pin 8 and GND. A 100 ohm\nresistor in series keeps it gentle.\nHow it works: loadbang plays 523 Hz (C5) immediately; three delay objects\nfire the following notes at 500/1000/1500 ms. tone 8 450 means pin 8, 450\nms per note. int 0 stops the sound.\nTry this: Compose your own four notes. Frequencies: C5 523, D5 587, E5\n659, F5 698, G5 784, A5 880, B5 988, C6 1047.",
-			"fontName": "Courier",
+			"y": 64,
+			"comment": "## Goal\nSchedule four notes with delay: sound as a material for interaction feedback.\n\n## Wiring\nSmall speaker or piezo buzzer between pin 8 and GND. A 100 ohm resistor in\nseries keeps it gentle.\n\n## How it works\nloadbang plays 523 Hz (C5) immediately; three delay objects fire the following\nnotes at 500/1000/1500 ms. tone 8 450 means pin 8, 450 ms per note. int 0\nstops the sound.\n\n## Try this\nCompose your own four notes. Frequencies: C5 523, D5 587, E5 659, F5 698, G5\n784, A5 880, B5 988, C6 1047.",
+			"fontName": "Arial",
 			"fontSize": 14.0,
 			"r": 47,
 			"g": 62,
@@ -442,7 +442,7 @@
 		{
 			"id": "btn_1",
 			"x": 40,
-			"y": 227,
+			"y": 353,
 			"w": 300,
 			"h": 32,
 			"label": "Show circuit diagram (PDF)",

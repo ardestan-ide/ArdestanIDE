@@ -44,6 +44,7 @@ void main() {
       'servo': ['D9'],
       'tone': ['D8'],
       'uln2003': ['D11', 'D10', 'D9', 'D8'],
+      'shift595': ['D11', 'D8', 'D12'],
     };
     ok.forEach((cls, args) {
       expect(classDb[cls]!.checkArguments(args), isTrue, reason: '$cls $args');
@@ -62,6 +63,7 @@ void main() {
     }
     expect(classDb['uln2003']!.checkArguments(['D11', 'D10', 'D9', 'x']),
         isFalse);
+    expect(classDb['shift595']!.checkArguments(['D11', 'D8', 'x']), isFalse);
     expect(classDb['pin_mode']!.checkArguments(['D13', 'outpu']), isFalse);
   });
 

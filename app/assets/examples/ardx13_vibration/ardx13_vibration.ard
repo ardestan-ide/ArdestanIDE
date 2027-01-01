@@ -1,0 +1,267 @@
+{
+	"instances": [
+		{
+			"instanceName": "loadbang_0",
+			"className": "loadbang",
+			"x": 80,
+			"y": 336,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "loadbang"
+		},
+		{
+			"instanceName": "symbol_0",
+			"className": "symbol",
+			"x": 80,
+			"y": 406,
+			"w": 112,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "SYM_ID",
+					"value": "start"
+				}
+			],
+			"valid": true,
+			"boxText": "symbol start"
+		},
+		{
+			"instanceName": "metro_0",
+			"className": "metro",
+			"x": 80,
+			"y": 476,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "10"
+				}
+			],
+			"valid": true,
+			"boxText": "metro 10"
+		},
+		{
+			"instanceName": "ain_0",
+			"className": "ain",
+			"x": 80,
+			"y": 546,
+			"w": 64,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "SYM_ID",
+					"value": "A0"
+				}
+			],
+			"valid": true,
+			"boxText": "ain A0"
+		},
+		{
+			"instanceName": ">_0",
+			"className": ">",
+			"x": 80,
+			"y": 616,
+			"w": 56,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "100"
+				}
+			],
+			"valid": true,
+			"boxText": "> 100"
+		},
+		{
+			"instanceName": "select_0",
+			"className": "select",
+			"x": 80,
+			"y": 686,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 2,
+			"args": [
+				{
+					"type": "INT",
+					"value": "1"
+				}
+			],
+			"valid": true,
+			"boxText": "select 1"
+		},
+		{
+			"instanceName": "toggle_0",
+			"className": "toggle",
+			"x": 80,
+			"y": 756,
+			"w": 64,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "toggle"
+		},
+		{
+			"instanceName": "dout_0",
+			"className": "dout",
+			"x": 80,
+			"y": 826,
+			"w": 72,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "13"
+				}
+			],
+			"valid": true,
+			"boxText": "dout 13"
+		},
+		{
+			"instanceName": "string_0",
+			"className": "string",
+			"x": 360,
+			"y": 686,
+			"w": 136,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "STRING",
+					"value": "\"Knock!\""
+				}
+			],
+			"valid": true,
+			"boxText": "string \"Knock!\""
+		},
+		{
+			"instanceName": "serial_println_0",
+			"className": "serial_println",
+			"x": 360,
+			"y": 756,
+			"w": 128,
+			"h": 16,
+			"numOfInlets": 3,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "serial_println"
+		},
+		{
+			"instanceName": "serial_0",
+			"className": "serial",
+			"x": 360,
+			"y": 336,
+			"w": 104,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "9600"
+				}
+			],
+			"valid": true,
+			"boxText": "serial 9600"
+		}
+	],
+	"connections": [
+		{
+			"src": "loadbang_0",
+			"outletNo": 0,
+			"dest": "symbol_0",
+			"inletNo": 0
+		},
+		{
+			"src": "symbol_0",
+			"outletNo": 0,
+			"dest": "metro_0",
+			"inletNo": 0
+		},
+		{
+			"src": "metro_0",
+			"outletNo": 0,
+			"dest": "ain_0",
+			"inletNo": 0
+		},
+		{
+			"src": "ain_0",
+			"outletNo": 0,
+			"dest": ">_0",
+			"inletNo": 0
+		},
+		{
+			"src": ">_0",
+			"outletNo": 0,
+			"dest": "select_0",
+			"inletNo": 0
+		},
+		{
+			"src": "select_0",
+			"outletNo": 0,
+			"dest": "toggle_0",
+			"inletNo": 0
+		},
+		{
+			"src": "toggle_0",
+			"outletNo": 0,
+			"dest": "dout_0",
+			"inletNo": 0
+		},
+		{
+			"src": "select_0",
+			"outletNo": 0,
+			"dest": "string_0",
+			"inletNo": 0
+		},
+		{
+			"src": "string_0",
+			"outletNo": 0,
+			"dest": "serial_println_0",
+			"inletNo": 0
+		}
+	],
+	"comments": [
+		{
+			"x": 40,
+			"y": 20,
+			"comment": "# Vibration (ARDX CIRC-13)",
+			"fontName": "Arial",
+			"fontSize": 14.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 40,
+			"y": 64,
+			"comment": "## Goal\nKnock on a piezo sensor: the LED flips and Knock! is printed.\n\n## Wiring\nPiezo disc on A0 with 1M ohm resistor to GND; LED on pin 13.\n\n## How it works\nain A0 is sampled every 10 ms; > 100 detects a knock, select 1 turns it into a\nbang for toggle and the Knock! message.\n\n## Try this\nRaise > 100 to > 300 if it triggers too easily.\n\n(ARDX CIRC example, AI-generated patch; wiring follows the ARDX guide.)",
+			"fontName": "Arial",
+			"fontSize": 14.0,
+			"r": 47,
+			"g": 62,
+			"b": 70
+		}
+	],
+	"buttons": [],
+	"attachmentData": {}
+}

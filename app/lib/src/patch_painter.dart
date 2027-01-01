@@ -608,27 +608,41 @@ class PatchPainter extends CustomPainter {
     final size = (comment.fontSize.isFinite && comment.fontSize > 0)
         ? comment.fontSize
         : 14.0;
+    final color = selected
+        ? selectedColor
+        : Color.fromARGB(
+            255,
+            comment.r.clamp(0, 255),
+            comment.g.clamp(0, 255),
+            comment.b.clamp(0, 255),
+          );
+    // Heading lines (`#` / `##` / `###`, see comment_style.dart)
+    // draw bold at their scaled size with the marker removed;
+    // body lines draw as stored. No forced height multiplier:
+    // natural line height per line, matching
+    // PatchGeometry.commentSizeForText.
+    final lines = parseCommentLines(comment.comment);
     final textPainter = TextPainter(
       text: TextSpan(
-        text: comment.comment,
-        style: TextStyle(
-          color: selected
-              ? selectedColor
-              : Color.fromARGB(
-                  255,
-                  comment.r.clamp(0, 255),
-                  comment.g.clamp(0, 255),
-                  comment.b.clamp(0, 255),
-                ),
-          fontFamily: comment.fontName.isEmpty
-              ? PatchGeometry.boxFontFamily
-              : comment.fontName,
-          fontFamilyFallback: PatchGeometry.fontFallback,
-          fontSize: size,
-          // No forced height multiplier: natural line height,
-          // matching PatchGeometry.lineHeight (Java FontMetrics
-          // height + leading).
-        ),
+        children: [
+          for (var i = 0; i < lines.length; i++) ...[
+            if (i > 0) const TextSpan(text: '\n'),
+            TextSpan(
+              text: lines[i].text,
+              style: TextStyle(
+                color: color,
+                fontFamily: comment.fontName.isEmpty
+                    ? PatchGeometry.boxFontFamily
+                    : comment.fontName,
+                fontFamilyFallback:
+                    PatchGeometry.fontFallbackFor(comment.fontName),
+                fontSize: lines[i].fontSize(size),
+                fontWeight:
+                    lines[i].bold ? FontWeight.bold : FontWeight.normal,
+              ),
+            ),
+          ],
+        ],
       ),
       textDirection: TextDirection.ltr,
       // No soft wrap: Java draws each stored line as-is, and
