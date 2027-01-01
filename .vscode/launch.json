@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Ardestan App",
+      "type": "dart",
+      "request": "launch",
+      "program": "app/lib/main.dart",
+      "cwd": "app"
+    },
+    {
+      "name": "Ardestan App (Windows)",
+      "type": "dart",
+      "request": "launch",
+      "program": "app/lib/main.dart",
+      "cwd": "app",
+      "deviceId": "windows"
+    },
+    {
+      "name": "Ardestan CLI",
+      "type": "dart",
+      "request": "launch",
+      "program": "bin/ardestan.dart",
+      "args": [
+        "objects"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+.pub-cache/
+build/
+app/build/
+app/.dart_tool/
+**/doc/api/
+coverage/
+
+# Local toolchains and PC-transfer bundles (not part of the release)
+tooling/
+transfer/
+
+# Internal development reports / status notes
+BUG-AUDIT-*.md
+JAVA-PARITY-*.md
+REFACTOR-*.md
+SPEC-DIVERGENCES-*.md
+SPELLCHECK-*.md
+ERROR-HANDLING.md
+PC-BUILD-STATUS.md
+STATUS.md
+audit-*.md
+PROGRESS.log
+
+# arduino-cli binary: distributed with Release zips, not in git
+# (see app/assets/arduino-cli/README.md)
+app/assets/arduino-cli/*.exe
+app/assets/arduino-cli/arduino-cli
+
+# Misc
+*.log
+.DS_Store
+.idea/
+*.iml

@@ -1,0 +1,175 @@
+{
+	"instances": [
+		{
+			"instanceName": "loadbang_0",
+			"className": "loadbang",
+			"x": 30,
+			"y": 108,
+			"w": 96,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "loadbang"
+		},
+		{
+			"instanceName": "int_0",
+			"className": "int",
+			"x": 30,
+			"y": 141,
+			"w": 72,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "6"
+				}
+			],
+			"valid": true,
+			"boxText": "int 6"
+		},
+		{
+			"instanceName": "bop_0",
+			"className": "bop",
+			"x": 30,
+			"y": 174,
+			"w": 104,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "SYM_ID",
+					"value": "add"
+				},
+				{
+					"type": "INT",
+					"value": "3"
+				}
+			],
+			"valid": true,
+			"boxText": "bop add 3"
+		},
+		{
+			"instanceName": "serial_println_0",
+			"className": "serial_println",
+			"x": 30,
+			"y": 207,
+			"w": 224,
+			"h": 16,
+			"numOfInlets": 3,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "STRING",
+					"value": "\"6 + 3 =\""
+				}
+			],
+			"valid": true,
+			"boxText": "serial_println \"6 + 3 =\""
+		},
+		{
+			"instanceName": "serial_0",
+			"className": "serial",
+			"x": 330,
+			"y": 108,
+			"w": 120,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "9600"
+				}
+			],
+			"valid": true,
+			"boxText": "serial 9600"
+		}
+	],
+	"connections": [
+		{
+			"src": "loadbang_0",
+			"outletNo": 0,
+			"dest": "int_0",
+			"inletNo": 0
+		},
+		{
+			"src": "int_0",
+			"outletNo": 0,
+			"dest": "bop_0",
+			"inletNo": 0
+		},
+		{
+			"src": "bop_0",
+			"outletNo": 0,
+			"dest": "serial_println_0",
+			"inletNo": 0
+		}
+	],
+	"comments": [
+		{
+			"x": 2,
+			"y": 2,
+			"comment": "bop",
+			"fontName": "Courier",
+			"fontSize": 30.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 6,
+			"y": 46,
+			"comment": "The bop object is the generic binary operator: it applies an operation\nto two operands. bop add 3 does the same thing as + 3.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 330,
+			"y": 141,
+			"comment": "In everyday patching, prefer the operator objects\nthemselves (+, -, <, ==, &&, ...). The bop object\nis the machinery behind them, but it can also be\nused directly when the operation name is clearer.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 30,
+			"y": 245,
+			"comment": "At startup this patch prints \"6 + 3 =9\" to the serial monitor.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 3,
+			"y": 325,
+			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n    The left operand. Only this inlet is hot: when a\n    value arrives here, the operation is performed\n    and the result is output.\n\nright inlet\n\n    The right operand. A value arriving here is\n    stored silently and used from the next\n    calculation on.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 451,
+			"y": 325,
+			"comment": "----------------\n    outlets\n----------------\nleft outlet\n    The result of the operation. Integer and integer\n    give an integer; if either operand is a float,\n    the result is a float. Comparison and logical\n    operations output 1 (true) or 0 (false).\n\n----------------\n   arguments\n----------------\nfirst argument\n\n    The name of the operation: add, sub, mul, div,\n    mod, eq, neq, lt, lteq, gt, gteq, land or lor.\n\nsecond argument (optional)\n\n    The initial value of the right operand.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		}
+	]
+}

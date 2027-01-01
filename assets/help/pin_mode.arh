@@ -1,0 +1,195 @@
+{
+	"instances": [
+		{
+			"instanceName": "loadbang_0",
+			"className": "loadbang",
+			"x": 30,
+			"y": 108,
+			"w": 96,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "loadbang"
+		},
+		{
+			"instanceName": "trigger_0",
+			"className": "trigger",
+			"x": 30,
+			"y": 141,
+			"w": 120,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 2,
+			"args": [
+				{
+					"type": "SYM_ID",
+					"value": "b"
+				},
+				{
+					"type": "SYM_ID",
+					"value": "b"
+				}
+			],
+			"valid": true,
+			"boxText": "trigger b b"
+		},
+		{
+			"instanceName": "symbol_0",
+			"className": "symbol",
+			"x": 30,
+			"y": 174,
+			"w": 136,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "SYM_ID",
+					"value": "output"
+				}
+			],
+			"valid": true,
+			"boxText": "symbol output"
+		},
+		{
+			"instanceName": "int_0",
+			"className": "int",
+			"x": 300,
+			"y": 174,
+			"w": 72,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "1"
+				}
+			],
+			"valid": true,
+			"boxText": "int 1"
+		},
+		{
+			"instanceName": "pin_mode_0",
+			"className": "pin_mode",
+			"x": 30,
+			"y": 207,
+			"w": 120,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "13"
+				}
+			],
+			"valid": true,
+			"boxText": "pin_mode 13"
+		},
+		{
+			"instanceName": "dout_0",
+			"className": "dout",
+			"x": 300,
+			"y": 207,
+			"w": 88,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "13"
+				}
+			],
+			"valid": true,
+			"boxText": "dout 13"
+		}
+	],
+	"connections": [
+		{
+			"src": "loadbang_0",
+			"outletNo": 0,
+			"dest": "trigger_0",
+			"inletNo": 0
+		},
+		{
+			"src": "trigger_0",
+			"outletNo": 1,
+			"dest": "symbol_0",
+			"inletNo": 0
+		},
+		{
+			"src": "trigger_0",
+			"outletNo": 0,
+			"dest": "int_0",
+			"inletNo": 0
+		},
+		{
+			"src": "symbol_0",
+			"outletNo": 0,
+			"dest": "pin_mode_0",
+			"inletNo": 0
+		},
+		{
+			"src": "int_0",
+			"outletNo": 0,
+			"dest": "dout_0",
+			"inletNo": 0
+		}
+	],
+	"comments": [
+		{
+			"x": 2,
+			"y": 2,
+			"comment": "pin_mode",
+			"fontName": "Courier",
+			"fontSize": 30.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 6,
+			"y": 46,
+			"comment": "The pin_mode object sets the mode of a digital pin: input, input_pullup\nor output.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 30,
+			"y": 245,
+			"comment": "At startup this patch first sets pin 13 to output mode (trigger fires\nfrom right to left), then lights the LED on pin 13.\n\nMost objects set up their own pins: din and din_change use\nINPUT_PULLUP, dout and aout use OUTPUT. Use pin_mode only for\nspecial cases, for example to change a pin's mode while running.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 3,
+			"y": 363,
+			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n    A symbol naming the new mode: input,\n    input_pullup or output. The mode of the pin\n    is changed immediately.\n\nright inlet\n\n    An integer value used as the pin number\n    from then on.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 451,
+			"y": 363,
+			"comment": "----------------\n    outlets\n----------------\nThe pin_mode object has no outlet.\n\n----------------\n   arguments\n----------------\nfirst argument\n\n    The pin number.\n\nsecond argument (optional)\n\n    The initial mode: input, input_pullup or\n    output, applied at startup. For example,\n    pin_mode 13 output sets pin 13 to output\n    mode as soon as the Arduino starts.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		}
+	]
+}

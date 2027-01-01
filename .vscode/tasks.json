@@ -1,0 +1,71 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Ardestan: pub get (core)",
+      "type": "shell",
+      "command": "dart pub get",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Ardestan: pub get (app)",
+      "type": "shell",
+      "command": "flutter pub get",
+      "options": {
+        "cwd": "${workspaceFolder}/app"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Ardestan: analyze",
+      "type": "shell",
+      "command": "dart analyze lib bin test tool",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Ardestan: test (core)",
+      "type": "shell",
+      "command": "dart test",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Ardestan: test (app)",
+      "type": "shell",
+      "command": "flutter test",
+      "options": {
+        "cwd": "${workspaceFolder}/app"
+      },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Ardestan: sync assets",
+      "type": "shell",
+      "command": "dart tool/sync_assets.dart",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Ardestan: build Windows release",
+      "type": "shell",
+      "command": "flutter build windows --release",
+      "options": {
+        "cwd": "${workspaceFolder}/app"
+      },
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}

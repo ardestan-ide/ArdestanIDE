@@ -1,0 +1,148 @@
+{
+	"instances": [
+		{
+			"instanceName": "inlet_0",
+			"className": "inlet",
+			"x": 30,
+			"y": 75,
+			"w": 88,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "1"
+				}
+			],
+			"valid": true,
+			"boxText": "inlet 1"
+		},
+		{
+			"instanceName": "plus_0",
+			"className": "+",
+			"x": 30,
+			"y": 141,
+			"w": 56,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "1"
+				}
+			],
+			"valid": true,
+			"boxText": "+ 1"
+		},
+		{
+			"instanceName": "outlet_0",
+			"className": "outlet",
+			"x": 30,
+			"y": 207,
+			"w": 96,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "1"
+				}
+			],
+			"valid": true,
+			"boxText": "outlet 1"
+		},
+		{
+			"instanceName": "outlet_1",
+			"className": "outlet",
+			"x": 300,
+			"y": 141,
+			"w": 96,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "2"
+				}
+			],
+			"valid": true,
+			"boxText": "outlet 2"
+		}
+	],
+	"connections": [
+		{
+			"src": "inlet_0",
+			"outletNo": 0,
+			"dest": "plus_0",
+			"inletNo": 0
+		},
+		{
+			"src": "plus_0",
+			"outletNo": 0,
+			"dest": "outlet_0",
+			"inletNo": 0
+		},
+		{
+			"src": "inlet_0",
+			"outletNo": 0,
+			"dest": "outlet_1",
+			"inletNo": 0
+		}
+	],
+	"comments": [
+		{
+			"x": 2,
+			"y": 2,
+			"comment": "outlet",
+			"fontName": "Courier",
+			"fontSize": 30.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 6,
+			"y": 42,
+			"comment": "The outlet object declares an outlet of a subpatch.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 30,
+			"y": 240,
+			"comment": "This is the inside of a subpatch file. When the subpatch is used as\nan object in another patch, outlet 1 and outlet 2 become its left\nand right outlets. This subpatch sends the input value plus 1 out\nof its left outlet, and the original value out of its right outlet.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 3,
+			"y": 360,
+			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n    The value to send out to the parent patch,\n    through the corresponding outlet of the\n    subpatch object.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 451,
+			"y": 360,
+			"comment": "----------------\n    outlets\n----------------\nWhatever is sent into the outlet object inside\nthe subpatch comes out of the corresponding\noutlet of the subpatch object in the parent\npatch. (The small outlet at the bottom of the\nbox is not connected inside the subpatch.)\n\n----------------\n   arguments\n----------------\nfirst argument\n\n    The outlet number: 1, 2, 3, ... Numbers start\n    at 1 and decide the left-to-right order of\n    the outlets on the subpatch object. Use each\n    number once per subpatch.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		}
+	]
+}

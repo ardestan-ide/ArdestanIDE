@@ -1,0 +1,860 @@
+{
+	"instances": [
+		{
+			"instanceName": "float_0",
+			"className": "float",
+			"x": 85,
+			"y": 133,
+			"w": 72,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "float"
+		},
+		{
+			"instanceName": "int_0",
+			"className": "int",
+			"x": 15,
+			"y": 133,
+			"w": 56,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "int"
+		},
+		{
+			"instanceName": "symbol_0",
+			"className": "symbol",
+			"x": 171,
+			"y": 133,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "symbol"
+		},
+		{
+			"instanceName": "string_0",
+			"className": "string",
+			"x": 265,
+			"y": 133,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "string"
+		},
+		{
+			"instanceName": "ain_0",
+			"className": "ain",
+			"x": 747,
+			"y": 133,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "SYM_ID",
+					"value": "A1"
+				}
+			],
+			"valid": true,
+			"boxText": "ain A1"
+		},
+		{
+			"instanceName": "din_change_0",
+			"className": "din_change",
+			"x": 589,
+			"y": 133,
+			"w": 136,
+			"h": 16,
+			"numOfInlets": 0,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "10"
+				}
+			],
+			"valid": true,
+			"boxText": "din_change 10"
+		},
+		{
+			"instanceName": "dout_0",
+			"className": "dout",
+			"x": 473,
+			"y": 133,
+			"w": 88,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "10"
+				}
+			],
+			"valid": true,
+			"boxText": "dout 10"
+		},
+		{
+			"instanceName": "din_0",
+			"className": "din",
+			"x": 372,
+			"y": 133,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "10"
+				}
+			],
+			"valid": true,
+			"boxText": "din 10"
+		},
+		{
+			"instanceName": "aout_0",
+			"className": "aout",
+			"x": 846,
+			"y": 133,
+			"w": 88,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "10"
+				}
+			],
+			"valid": true,
+			"boxText": "aout 10"
+		},
+		{
+			"instanceName": "bang_0",
+			"className": "bang",
+			"x": 20,
+			"y": 228,
+			"w": 64,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "bang"
+		},
+		{
+			"instanceName": "loadbang_0",
+			"className": "loadbang",
+			"x": 103,
+			"y": 228,
+			"w": 96,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "loadbang"
+		},
+		{
+			"instanceName": "metro_0",
+			"className": "metro",
+			"x": 96,
+			"y": 426,
+			"w": 72,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "metro"
+		},
+		{
+			"instanceName": "delay_0",
+			"className": "delay",
+			"x": 11,
+			"y": 426,
+			"w": 72,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "delay"
+		},
+		{
+			"instanceName": "serial_print_0",
+			"className": "serial_print",
+			"x": 629,
+			"y": 228,
+			"w": 128,
+			"h": 16,
+			"numOfInlets": 3,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "serial_print"
+		},
+		{
+			"instanceName": "serial_in_0",
+			"className": "serial_in",
+			"x": 479,
+			"y": 228,
+			"w": 120,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "SYM_ID",
+					"value": "i"
+				}
+			],
+			"valid": true,
+			"boxText": "serial_in i"
+		},
+		{
+			"instanceName": "serial_0",
+			"className": "serial",
+			"x": 369,
+			"y": 228,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 0,
+			"args": [],
+			"valid": true,
+			"boxText": "serial"
+		},
+		{
+			"instanceName": "serial_println_0",
+			"className": "serial_println",
+			"x": 784,
+			"y": 228,
+			"w": 144,
+			"h": 16,
+			"numOfInlets": 3,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "serial_println"
+		},
+		{
+			"instanceName": "servo_0",
+			"className": "servo",
+			"x": 13,
+			"y": 511,
+			"w": 88,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "9"
+				}
+			],
+			"valid": true,
+			"boxText": "servo 9"
+		},
+		{
+			"instanceName": "+_0",
+			"className": "+",
+			"x": 10,
+			"y": 324,
+			"w": 40,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "+"
+		},
+		{
+			"instanceName": "*_0",
+			"className": "*",
+			"x": 115,
+			"y": 324,
+			"w": 40,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "*"
+		},
+		{
+			"instanceName": "/_0",
+			"className": "/",
+			"x": 167,
+			"y": 324,
+			"w": 40,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "/"
+		},
+		{
+			"instanceName": "-_0",
+			"className": "-",
+			"x": 63,
+			"y": 324,
+			"w": 40,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "-"
+		},
+		{
+			"instanceName": "%_0",
+			"className": "%",
+			"x": 219,
+			"y": 324,
+			"w": 40,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "%"
+		},
+		{
+			"instanceName": "==_0",
+			"className": "==",
+			"x": 316,
+			"y": 325,
+			"w": 48,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "=="
+		},
+		{
+			"instanceName": "!=_0",
+			"className": "!=",
+			"x": 374,
+			"y": 325,
+			"w": 48,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "!="
+		},
+		{
+			"instanceName": "<_0",
+			"className": "<",
+			"x": 432,
+			"y": 325,
+			"w": 40,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "<"
+		},
+		{
+			"instanceName": "<=_0",
+			"className": "<=",
+			"x": 482,
+			"y": 325,
+			"w": 48,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "<="
+		},
+		{
+			"instanceName": ">_0",
+			"className": ">",
+			"x": 540,
+			"y": 325,
+			"w": 40,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": ">"
+		},
+		{
+			"instanceName": ">=_0",
+			"className": ">=",
+			"x": 590,
+			"y": 325,
+			"w": 48,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": ">="
+		},
+		{
+			"instanceName": "&&_0",
+			"className": "&&",
+			"x": 755,
+			"y": 325,
+			"w": 48,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "&&"
+		},
+		{
+			"instanceName": "||_0",
+			"className": "||",
+			"x": 856,
+			"y": 325,
+			"w": 48,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "||"
+		},
+		{
+			"instanceName": "spigot_0",
+			"className": "spigot",
+			"x": 200,
+			"y": 425,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "spigot"
+		},
+		{
+			"instanceName": "select_0",
+			"className": "select",
+			"x": 304,
+			"y": 425,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 2,
+			"args": [],
+			"valid": true,
+			"boxText": "select"
+		},
+		{
+			"instanceName": "trigger_0",
+			"className": "trigger",
+			"x": 411,
+			"y": 425,
+			"w": 104,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "SYM_ID",
+					"value": "a"
+				}
+			],
+			"valid": true,
+			"boxText": "trigger a"
+		},
+		{
+			"instanceName": "map_0",
+			"className": "map",
+			"x": 773,
+			"y": 426,
+			"w": 160,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "0"
+				},
+				{
+					"type": "INT",
+					"value": "255"
+				},
+				{
+					"type": "INT",
+					"value": "0"
+				},
+				{
+					"type": "INT",
+					"value": "1023"
+				}
+			],
+			"valid": true,
+			"boxText": "map 0 255 0 1023"
+		},
+		{
+			"instanceName": "random_0",
+			"className": "random",
+			"x": 670,
+			"y": 426,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "random"
+		},
+		{
+			"instanceName": "poll_0",
+			"className": "poll",
+			"x": 221,
+			"y": 228,
+			"w": 64,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "poll"
+		},
+		{
+			"instanceName": "uln2003_0",
+			"className": "uln2003",
+			"x": 139,
+			"y": 512,
+			"w": 168,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "11"
+				},
+				{
+					"type": "INT",
+					"value": "10"
+				},
+				{
+					"type": "INT",
+					"value": "9"
+				},
+				{
+					"type": "INT",
+					"value": "8"
+				}
+			],
+			"valid": true,
+			"boxText": "uln2003 11 10 9 8"
+		},
+		{
+			"instanceName": "gate_0",
+			"className": "gate",
+			"x": 543,
+			"y": 426,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 3,
+			"args": [
+				{
+					"type": "INT",
+					"value": "3"
+				}
+			],
+			"valid": true,
+			"boxText": "gate 3"
+		},
+		{
+			"instanceName": "tone_0",
+			"className": "tone",
+			"x": 357,
+			"y": 511,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 3,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "9"
+				}
+			],
+			"valid": true,
+			"boxText": "tone 9"
+		},
+		{
+			"instanceName": "toggle_0",
+			"className": "toggle",
+			"x": 13,
+			"y": 615,
+			"w": 64,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [],
+			"valid": true,
+			"boxText": "toggle"
+		},
+		{
+			"instanceName": "bop_0",
+			"className": "bop",
+			"x": 105,
+			"y": 615,
+			"w": 72,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "SYM_ID",
+					"value": "add"
+				}
+			],
+			"valid": true,
+			"boxText": "bop add"
+		},
+		{
+			"instanceName": "pin_mode_0",
+			"className": "pin_mode",
+			"x": 205,
+			"y": 615,
+			"w": 160,
+			"h": 16,
+			"numOfInlets": 2,
+			"numOfOutlets": 0,
+			"args": [
+				{
+					"type": "INT",
+					"value": "13"
+				},
+				{
+					"type": "SYM_ID",
+					"value": "output"
+				}
+			],
+			"valid": true,
+			"boxText": "pin_mode 13 output"
+		},
+		{
+			"instanceName": "inlet_0",
+			"className": "inlet",
+			"x": 393,
+			"y": 615,
+			"w": 72,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "1"
+				}
+			],
+			"valid": true,
+			"boxText": "inlet 1"
+		},
+		{
+			"instanceName": "outlet_0",
+			"className": "outlet",
+			"x": 493,
+			"y": 615,
+			"w": 80,
+			"h": 16,
+			"numOfInlets": 1,
+			"numOfOutlets": 1,
+			"args": [
+				{
+					"type": "INT",
+					"value": "1"
+				}
+			],
+			"valid": true,
+			"boxText": "outlet 1"
+		}
+	],
+	"connections": [],
+	"comments": [
+		{
+			"x": 2,
+			"y": 5,
+			"comment": "The list of built-in Ardestan objects",
+			"fontName": "Courier",
+			"fontSize": 30.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 42,
+			"y": 49,
+			"comment": "Here is a list of the built-in Ardestan objects provided in this release.",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 14,
+			"y": 79,
+			"comment": "------------------------------------------------\n                 store values\n------------------------------------------------",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 13,
+			"y": 178,
+			"comment": "----------------------------------------\n                 bang \n----------------------------------------",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 18,
+			"y": 740,
+			"comment": "Also note that the operations in this patch are performed entirely with integer values. If you want to perform an arithmetic operation in floating point,\nthen just give a floating-point value for at least one of the two operands (use the float object to convert an integer value to a float value).",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 375,
+			"y": 79,
+			"comment": "--------------------------------------------------------------------------------\n                             digital I/O and analog I/O \n--------------------------------------------------------------------------------",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 361,
+			"y": 178,
+			"comment": "----------------------------------------------------------------------------------\n                               serial input/output\n----------------------------------------------------------------------------------",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 7,
+			"y": 374,
+			"comment": "------------------------\n          time \n------------------------",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 7,
+			"y": 463,
+			"comment": "--------------------------------------------\n                   motors \n--------------------------------------------",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 10,
+			"y": 272,
+			"comment": "------------------------------------\n        arithmetic operators\n------------------------------------",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 311,
+			"y": 272,
+			"comment": "------------------------------------------------\n              relational operators\n------------------------------------------------",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 723,
+			"y": 272,
+			"comment": "------------------------------\n      logical operators\n------------------------------",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 197,
+			"y": 374,
+			"comment": "--------------------------------------------------------------\n                         flow control\n--------------------------------------------------------------",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 668,
+			"y": 374,
+			"comment": "--------------------------------------\n                value \n--------------------------------------",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 332,
+			"y": 463,
+			"comment": "--------------------\n       sound        \n--------------------",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		},
+		{
+			"x": 7,
+			"y": 560,
+			"comment": "--------------------------------------------------------------\n          control / structure\n--------------------------------------------------------------",
+			"fontName": "Courier",
+			"fontSize": 12.0,
+			"r": 0,
+			"g": 0,
+			"b": 0
+		}
+	]
+}

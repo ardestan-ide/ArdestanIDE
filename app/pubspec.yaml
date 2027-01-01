@@ -1,0 +1,43 @@
+name: ardestan_app
+description: "Ardestan IDE: Flutter port of the Java Swing patching IDE for Arduino/ESP32."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.4
+
+# ffi is used for native Windows file dialogs (comdlg32), no plugin
+# (plugins would require Developer Mode symlink support on Windows).
+dependencies:
+  flutter:
+    sdk: flutter
+  ardestan:
+    path: ../
+  ffi: ^2.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  # GENERATED copies of ../assets, the canonical tree (assets outside
+  # the app dir cannot be bundled directly). Do not edit
+  # assets/{classinfo,help,arduino} here or lib/src/bundled_assets.dart
+  # by hand: edit ../assets, then run `dart tool/sync_assets.dart`
+  # from the repository root (`--check` reports drift;
+  # test/assets_sync_test.dart fails on it). The exception is
+  # assets/arduino-cli/ (bundled signed arduino-cli.exe), which is
+  # app-only and never synced. On desktop the app prefers ../assets
+  # on the filesystem when present; these bundled copies are the
+  # fallback (class DB via rootBundle, Arduino templates extracted to
+  # a temp dir for the generator, help patches via rootBundle).
+  # A new subdirectory under ../assets also needs an entry below.
+  assets:
+    - assets/classinfo/
+    - assets/help/
+    - assets/arduino/ardestan/
+    - assets/arduino/object/cpp/
+    - assets/arduino/object/header/
+    - assets/arduino-cli/

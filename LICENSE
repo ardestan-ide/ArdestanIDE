@@ -1,0 +1,13 @@
+Ardestan IDE
+Copyright (c) 2020-2027 Hiroki Nishino. All Rights Reserved.
+
+Ardestan IDE, including its source code, documentation, help patches,
+sample patches, and the Ardestan Arduino framework, is proprietary
+software owned by Hiroki Nishino. No permission is granted to use,
+copy, modify, merge, publish, distribute, sublicense, or sell copies
+of this software, except as expressly permitted in writing by the
+copyright holder, or as permitted by applicable law for private study
+of a lawfully obtained copy.
+
+Third-party components included or used by Ardestan IDE remain under
+their own licenses. See THIRD-PARTY-NOTICES.md.

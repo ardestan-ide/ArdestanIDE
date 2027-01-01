@@ -1,0 +1,13 @@
+name: ardestan
+description: Dart port of Ardestan, a Pd/Max-style patching IDE for Arduino/ESP32 (faithful port of the Java version).
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.0.0
+
+executables:
+  ardestan: ardestan
+
+dev_dependencies:
+  test: ^1.24.0
