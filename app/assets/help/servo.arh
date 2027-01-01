@@ -19,8 +19,8 @@
 			"boxText": "int 0"
 		},
 		{
-			"instanceName": "\u003e\u003d_0",
-			"className": "\u003e\u003d",
+			"instanceName": ">=_0",
+			"className": ">=",
 			"x": 118,
 			"y": 236,
 			"w": 80,
@@ -34,7 +34,7 @@
 				}
 			],
 			"valid": true,
-			"boxText": "\u003e\u003d 180"
+			"boxText": ">= 180"
 		},
 		{
 			"instanceName": "+_0",
@@ -191,7 +191,17 @@
 			"src": "metro_0",
 			"outletNo": 0,
 			"dest": "int_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					121,
+					159.0
+				],
+				[
+					122.0,
+					159.0
+				]
+			]
 		},
 		{
 			"src": "symbol_0",
@@ -203,16 +213,45 @@
 			"src": "int_1",
 			"outletNo": 0,
 			"dest": "int_0",
-			"inletNo": 1
+			"inletNo": 1,
+			"points": [
+				[
+					122,
+					319.0
+				],
+				[
+					102,
+					319.0
+				],
+				[
+					102,
+					162.0
+				],
+				[
+					189.6,
+					162.0
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "trigger_0",
 			"outletNo": 1,
 			"dest": "servo_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					240.0,
+					222
+				],
+				[
+					311,
+					222
+				]
+			]
 		},
 		{
-			"src": "\u003e\u003d_0",
+			"src": ">=_0",
 			"outletNo": 0,
 			"dest": "select_0",
 			"inletNo": 0
@@ -221,13 +260,42 @@
 			"src": "trigger_0",
 			"outletNo": 1,
 			"dest": "+_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					240.0,
+					232
+				],
+				[
+					234.0,
+					232
+				]
+			]
 		},
 		{
 			"src": "+_0",
 			"outletNo": 0,
 			"dest": "int_0",
-			"inletNo": 1
+			"inletNo": 1,
+			"points": [
+				[
+					234,
+					284
+				],
+				[
+					86,
+					284
+				],
+				[
+					86,
+					156
+				],
+				[
+					189.6,
+					156
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "select_0",
@@ -244,7 +312,7 @@
 		{
 			"src": "trigger_0",
 			"outletNo": 0,
-			"dest": "\u003e\u003d_0",
+			"dest": ">=_0",
 			"inletNo": 0
 		}
 	],
@@ -272,7 +340,7 @@
 		{
 			"x": 442,
 			"y": 346,
-			"comment": "----------------\n    outlets\n----------------\nThe stored float value will be sent out when a bang symbol or an integer/float value is\nreceived at the left inlet.\n\n----------------\n   arguments\n----------------\nfirst argument (required):\n\n    The first argument is the number of the pin to which the\n    servo motor is attached.\n\nsecond and third arguments (optional):\n    \n    The second argument is used for the pulse width (in msec) that corresponds to the minimum \n    (0-degree) angle on the servo (defaults to 544) and the third argument is used for the pulse\n    width (in msec) that corresponds to the maximum (180-degree) angle on the servo (defaults to\n    2400). These two arguments must be given together.\n",
+			"comment": "----------------\n    outlets\n----------------\nThe stored float value will be sent out when a bang symbol or an integer/float value is\nreceived at the left inlet.\n\n----------------\n   arguments\n----------------\nfirst argument (required):\n\n    The first argument is the number of the pin to which the\n    servo motor is attached.\n    A pin name D0-D69 or A0-A15 (e.g. D13, A1) may be\n    written instead of the pin number.\n\nsecond and third arguments (optional):\n    \n    The second argument is used for the pulse width (in msec) that corresponds to the minimum \n    (0-degree) angle on the servo (defaults to 544) and the third argument is used for the pulse\n    width (in msec) that corresponds to the maximum (180-degree) angle on the servo (defaults to\n    2400). These two arguments must be given together.\n",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,

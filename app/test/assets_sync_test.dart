@@ -10,10 +10,20 @@ import 'package:flutter_test/flutter_test.dart';
 /// silently shipping a stale class database, help patch, or Arduino
 /// template. The one exception is the app-only
 /// `app/assets/arduino-cli/` (bundled signed arduino-cli.exe), which
-/// has no canonical counterpart and is excluded throughout.
+/// has no canonical counterpart and is excluded throughout. The retired
+/// `examples/ArdestanTutorialProject/` subtree (superseded by the 17
+/// per-tutorial examples, kept on disk unbundled; see
+/// `tool/sync_assets.dart`) is excluded from both trees likewise.
 ///
 /// Fix drift by editing `assets/` only, then running from the
 /// repository root: `dart tool/sync_assets.dart`
+/// Retired, unbundled subtree excluded from both trees (kept in
+/// step with `_unbundledDirs` in `tool/sync_assets.dart`).
+const String _unbundledPrefix = 'examples/ArdestanTutorialProject';
+
+bool _isUnbundled(String rel) =>
+    rel == _unbundledPrefix || rel.startsWith('$_unbundledPrefix/');
+
 void main() {
   late Directory root;
   late Map<String, File> canonicalFiles;
@@ -27,6 +37,7 @@ void main() {
       if (entity is! File) continue;
       final rel = _relative(entity.path, base.path);
       if (excludeCli && rel.startsWith('arduino-cli/')) continue;
+      if (_isUnbundled(rel)) continue;
       result[rel] = entity;
     }
     return result;
@@ -41,6 +52,7 @@ void main() {
           (rel == 'arduino-cli' || rel.startsWith('arduino-cli/'))) {
         continue;
       }
+      if (_isUnbundled(rel)) continue;
       result.add(rel);
     }
     return result;

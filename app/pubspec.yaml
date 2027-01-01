@@ -8,12 +8,17 @@ environment:
 
 # ffi is used for native Windows file dialogs (comdlg32), no plugin
 # (plugins would require Developer Mode symlink support on Windows).
+# pdfrx_engine renders embedded PDFs in their tab; it is pure Dart
+# (not the pdfrx plugin), and its pdfium_dart dependency downloads
+# PDFium at build time through a Dart native-assets hook, so the
+# first build needs network access (cached under .dart_tool after).
 dependencies:
   flutter:
     sdk: flutter
   ardestan:
     path: ../
   ffi: ^2.1.0
+  pdfrx_engine: ^0.4.7
 
 dev_dependencies:
   flutter_test:
@@ -37,6 +42,23 @@ flutter:
   assets:
     - assets/classinfo/
     - assets/help/
+    - assets/examples/01_hello_serial/
+    - assets/examples/02_led_on/
+    - assets/examples/03_led_blink/
+    - assets/examples/04_button_led/
+    - assets/examples/05_button_toggle_debounce/
+    - assets/examples/06_hold_to_blink_spigot/
+    - assets/examples/07_potentiometer_serial/
+    - assets/examples/08_pot_led_pwm/
+    - assets/examples/09_light_sensor_threshold/
+    - assets/examples/10_hysteresis/
+    - assets/examples/11_servo_pot/
+    - assets/examples/12_servo_sweep/
+    - assets/examples/13_tone_melody/
+    - assets/examples/14_random_blink/
+    - assets/examples/15_three_leds_gate/
+    - assets/examples/16_serial_control_led/
+    - assets/examples/17_stepper_uln2003/
     - assets/arduino/ardestan/
     - assets/arduino/object/cpp/
     - assets/arduino/object/header/

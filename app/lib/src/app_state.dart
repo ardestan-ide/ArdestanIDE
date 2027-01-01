@@ -106,9 +106,21 @@ class AppState extends ChangeNotifier {
   double _explorerWidth;
   double _infoHeight;
   int _infoTab = 0;
+  int _sidebarTab = 0;
 
   double get explorerWidth => _explorerWidth;
   double get infoHeight => _infoHeight;
+
+  /// 0 = Project Explorer, 1 = Layers. Session-only (not
+  /// persisted): the window always opens on the project tree,
+  /// as before the Layers tab existed.
+  int get sidebarTab => _sidebarTab;
+
+  set sidebarTab(int index) {
+    if (_sidebarTab == index) return;
+    _sidebarTab = index;
+    notifyListeners();
+  }
 
   /// 0 = Console, 1 = Serial Monitor.
   int get infoTab => _infoTab;

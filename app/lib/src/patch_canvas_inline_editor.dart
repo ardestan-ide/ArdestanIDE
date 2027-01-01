@@ -12,7 +12,6 @@ extension _PatchCanvasInlineEditor on PatchCanvasState {
     Offset patchPos,
     String initial, {
     String? instanceName,
-    int? commentIndex,
     bool selectAll = false,
   }) {
     commitEditing();
@@ -22,14 +21,7 @@ extension _PatchCanvasInlineEditor on PatchCanvasState {
       _editKind = kind;
       _editPatchPos = patchPos;
       _editInstanceName = instanceName;
-      _editCommentIndex = commentIndex;
       _editDocumentId = c.active.id;
-      _editCommentRef =
-          commentIndex != null &&
-              commentIndex >= 0 &&
-              commentIndex < c.program.comments.length
-          ? c.program.comments[commentIndex]
-          : null;
       _editText.text = initial;
       _editText.selection = selectAll
           ? TextSelection(baseOffset: 0, extentOffset: initial.length)
@@ -47,16 +39,13 @@ extension _PatchCanvasInlineEditor on PatchCanvasState {
     final text = _editText.text;
     final pos = _editPatchPos;
     final instanceName = _editInstanceName;
-    final commentRef = _editCommentRef;
     final documentId = _editDocumentId;
     _refresh(() {
       _completionActive = false;
       _completionIndex = 0;
       _editKind = null;
       _editInstanceName = null;
-      _editCommentIndex = null;
       _editDocumentId = null;
-      _editCommentRef = null;
     });
     if (documentId != null && c.active.id != documentId) {
       // The active document changed underneath the editor; the
@@ -105,26 +94,6 @@ extension _PatchCanvasInlineEditor on PatchCanvasState {
         }
       case _EditKind.newComment:
         c.addComment(text.trim().isEmpty ? 'Enter your text here.' : text, pos);
-      case _EditKind.editComment:
-        // Resolve by identity, not the index captured when
-        // editing started: other comments may have been
-        // inserted/deleted since (H1).
-        final index = commentRef == null
-            ? -1
-            : c.program.comments.indexWhere(
-                (comment) => identical(comment, commentRef),
-              );
-        if (index < 0) {
-          c.log(
-            'warning: inline edit discarded: the comment box no '
-            'longer exists',
-          );
-        } else {
-          c.editCommentText(
-            index,
-            text.trim().isEmpty ? 'Enter your text here.' : text,
-          );
-        }
     }
     if (refocusCanvas) widget.focusNode?.requestFocus();
   }
@@ -137,9 +106,7 @@ extension _PatchCanvasInlineEditor on PatchCanvasState {
       _completionIndex = 0;
       _editKind = null;
       _editInstanceName = null;
-      _editCommentIndex = null;
       _editDocumentId = null;
-      _editCommentRef = null;
     });
     widget.focusNode?.requestFocus();
   }
@@ -264,21 +231,12 @@ extension _PatchCanvasInlineEditor on PatchCanvasState {
         ? null
         : instanceFromBoxText(text.trim(), c.db);
     final Size editSize;
-    var commentFontSize = PatchGeometry.fontSize;
     // A new comment is created with ArComment's default font
-    // name; an existing one keeps its stored font, so the editor
-    // measures and draws with the font the confirmed comment
-    // will use.
-    var commentFontName = 'Courier';
+    // name and size, so the editor measures and draws with the
+    // font the confirmed comment will use.
+    const commentFontSize = PatchGeometry.fontSize;
+    const commentFontName = 'Courier';
     if (_editingComment) {
-      if (_editKind == _EditKind.editComment && _editCommentIndex != null) {
-        final index = _editCommentIndex!;
-        if (index >= 0 && index < c.program.comments.length) {
-          final stored = c.program.comments[index];
-          if (stored.fontSize > 0) commentFontSize = stored.fontSize;
-          if (stored.fontName.isNotEmpty) commentFontName = stored.fontName;
-        }
-      }
       // An empty comment is confirmed as the placeholder text.
       final effective = text.trim().isEmpty ? 'Enter your text here.' : text;
       editSize = PatchGeometry.commentSizeForText(

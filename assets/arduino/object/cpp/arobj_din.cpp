@@ -12,6 +12,7 @@
 
 #include "ArdestanIDs.h"
 #include "Ardestan.h"
+#include "ArdestanPin.h"
 #include "arobj_din.h"
 
 //----------------------------------------------------------------------------
@@ -32,12 +33,10 @@ void init_func_din (ARObject*       self        ,
     fields->pin_no = - 1;
 
     if (argc > 0){
-        if (argt[0] == ARMessageType::INT){
-            if (0 <= argv[0].i && argv[0].i <= 127){
-                v.i = (uint8_t)argv[0].i;
-                pinMode(v.i, INPUT_PULLUP);
-                fields->pin_no = (uint8_t)v.i;
-            }
+        v.i = ardestan_pin_argument(argt[0], argv[0], 127);
+        if (v.i >= 0){
+            pinMode(v.i, INPUT_PULLUP);
+            fields->pin_no = (int8_t)v.i;
         }
     }
     return;

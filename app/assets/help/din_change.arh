@@ -144,7 +144,7 @@
 		{
 			"x": 6,
 			"y": 42,
-			"comment": "The din_change object reads the digital input and sends out the value 0 (low) or 1 (high).\nThe pin will be initialized with the \u0027INPUT_PULLUP\u0027 mode and there is no need to add\na pull-up resistor to the circuit.",
+			"comment": "The din_change object reads the digital input and sends out the value 0 (low) or 1 (high).\nThe pin will be initialized with the 'INPUT_PULLUP' mode and there is no need to add\na pull-up resistor to the circuit.",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,
@@ -174,7 +174,7 @@
 		{
 			"x": 454,
 			"y": 228,
-			"comment": "----------------\n    outlets\n----------------\nThe output is always an integer value: 0 (low) or 1 (high).\n\n----------------\n   arguments\n----------------\nfirst argument\n\n    The pin number for the digital input.",
+			"comment": "----------------\n    outlets\n----------------\nThe output is always an integer value: 0 (low) or 1 (high).\n\n----------------\n   arguments\n----------------\nfirst argument\n\n    The pin number for the digital input.\n    A pin name D0-D69 or A0-A15 (e.g. D13, A1) may be\n    written instead of the pin number.",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,

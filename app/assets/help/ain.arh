@@ -1,4 +1,4 @@
- {
+{
 	"instances": [
 		{
 			"instanceName": "loadbang_0",
@@ -251,7 +251,7 @@
 		{
 			"x": 457,
 			"y": 292,
-			"comment": "----------------\n    outlets\n----------------\nThe output is always an integer value: 0 - 1023, which represents the analog input value.\n\n----------------\n   arguments\n----------------\nfirst argument\n\n    The symbol (A0 - A5) for the pin at which the analog\n    input value will be read.\n",
+			"comment": "----------------\n    outlets\n----------------\nThe output is always an integer value: 0 - 1023, which represents the analog input value.\n\n----------------\n   arguments\n----------------\nfirst argument\n\n    The pin at which the analog input value will be\n    read: a pin number or a pin name D0-D69 / A0-A15\n    (e.g. A1).\n",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,

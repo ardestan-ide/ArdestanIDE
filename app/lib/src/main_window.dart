@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' show AppExitResponse;
 
@@ -9,10 +10,14 @@ import 'package:flutter/services.dart';
 import 'app_settings.dart';
 import 'app_state.dart';
 import 'assets.dart';
+import 'button_attachment.dart';
 import 'dialogs.dart';
 import 'editor_state.dart';
+import 'image_import.dart';
+import 'layers_pane.dart';
 import 'open_in_file_manager.dart';
 import 'patch_canvas.dart';
+import 'pdf_viewer.dart';
 import 'preferences_dialog.dart';
 import 'serial_monitor.dart';
 import 'text_editor.dart';
@@ -25,15 +30,22 @@ part 'project_operations.dart';
 part 'tab_management.dart';
 
 /// Main IDE window: menu bar (File/Edit/Put/Project/Tools/Help,
-/// mirroring Java MainWindow), project patch list on the left, patch
-/// canvas in the center, console at the bottom.
+/// mirroring Java MainWindow), left sidebar with Project
+/// Explorer / Layers tabs, patch canvas in the center, console
+/// at the bottom.
 ///
 /// State lives in [AppState] (session/settings/layout) and its
 /// [AppState.editor] (documents/project/console); this widget's
 /// state keeps only widget resources and dialog orchestration
 /// (see app_state.dart for the split).
 class MainWindow extends StatefulWidget {
-  const MainWindow({super.key, this.controller, this.helpNames, this.appState});
+  const MainWindow({
+    super.key,
+    this.controller,
+    this.helpNames,
+    this.appState,
+    this.pdfDocumentLoader,
+  });
 
   /// Injectable for tests; normally created internally and the class
   /// database is loaded asynchronously.
@@ -44,6 +56,10 @@ class MainWindow extends StatefulWidget {
   /// created from [controller]/[helpNames] and the persisted
   /// [AppSettings.instance].
   final AppState? appState;
+
+  /// Injectable for tests; normally PDFium via pdfrx_engine
+  /// (see pdf_viewer.dart).
+  final PdfDocumentLoader? pdfDocumentLoader;
 
   @override
   State<MainWindow> createState() => _MainWindowState();
@@ -56,6 +72,10 @@ class _MainWindowState extends State<MainWindow> with WidgetsBindingObserver {
   EditorController get c => app.editor;
 
   ArduinoCli get _cli => app.cli;
+
+  /// Drives the active PDF tab's viewer from the Edit menu /
+  /// zoom shortcuts (see pdf_viewer.dart).
+  final PdfViewerController _pdfViewerController = PdfViewerController();
 
   final FocusNode _canvasFocus = FocusNode();
   final GlobalKey<PatchCanvasState> _canvasKey = GlobalKey<PatchCanvasState>();
@@ -235,7 +255,7 @@ class _MainWindowState extends State<MainWindow> with WidgetsBindingObserver {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _projectPane(),
+                      _sidebarPane(),
                       MouseRegion(
                         cursor: SystemMouseCursors.resizeColumn,
                         child: GestureDetector(
@@ -269,6 +289,15 @@ class _MainWindowState extends State<MainWindow> with WidgetsBindingObserver {
                                         ),
                                       ),
                                     )
+                                  : c.active.isAttachment
+                                  ? AttachmentTabView(
+                                      key: ValueKey(c.active.id),
+                                      button: c.active.attachmentButton!,
+                                      data: c.active.attachmentData,
+                                      controller: _pdfViewerController,
+                                      loader: widget.pdfDocumentLoader,
+                                      stateKey: c.active.id,
+                                    )
                                   : c.active.isText
                                   ? TextEditorView(
                                       key: ValueKey(c.active.id),
@@ -288,6 +317,19 @@ class _MainWindowState extends State<MainWindow> with WidgetsBindingObserver {
                                             onOpenHelp: _openHelpPatch,
                                             onEditCommentDialog:
                                                 _editCommentDialog,
+                                            onInsertImage: (patchPos) =>
+                                                _insertImage(at: patchPos),
+                                            onInsertButtonImage: (patchPos) =>
+                                                _insertButton(
+                                                  ArPatchButton.kindImage,
+                                                  at: patchPos,
+                                                ),
+                                            onInsertButtonPdf: (patchPos) =>
+                                                _insertButton(
+                                                  ArPatchButton.kindPdf,
+                                                  at: patchPos,
+                                                ),
+                                            onOpenButton: _openButton,
                                           ),
                                         );
                                       },

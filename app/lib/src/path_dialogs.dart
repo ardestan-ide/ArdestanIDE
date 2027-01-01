@@ -28,8 +28,6 @@ String parentFolderOf(String path) {
   return parent;
 }
 
-String _parentFolder(String path) => parentFolderOf(path);
-
 /// The user's Documents folder (first dialog ever).
 String? _documentsFolder() {
   if (Platform.isWindows) {
@@ -59,7 +57,7 @@ String? _dialogInitialFolder(String initial, PathDialogKind kind) {
   if (initial.isNotEmpty) {
     final candidate = kind == PathDialogKind.directory
         ? initial
-        : _parentFolder(initial);
+        : parentFolderOf(initial);
     if (candidate.isNotEmpty && Directory(candidate).existsSync()) {
       return candidate;
     }
@@ -72,7 +70,7 @@ void _rememberDialogFolder(String? chosenPath, PathDialogKind kind) {
   if (chosenPath == null || chosenPath.isEmpty) return;
   final folder = kind == PathDialogKind.directory
       ? chosenPath
-      : _parentFolder(chosenPath);
+      : parentFolderOf(chosenPath);
   if (folder.isNotEmpty && Directory(folder).existsSync()) {
     AppSettings.instance.lastDialogFolder = folder;
   }

@@ -90,7 +90,17 @@
 			"src": "inlet_0",
 			"outletNo": 0,
 			"dest": "outlet_1",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					34,
+					99
+				],
+				[
+					304,
+					99
+				]
+			]
 		}
 	],
 	"comments": [

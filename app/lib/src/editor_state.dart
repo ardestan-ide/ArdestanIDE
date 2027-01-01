@@ -17,10 +17,35 @@ class PatchDocument {
     this.displayName,
     this.isText = false,
     this.text = '',
+    this.attachmentButton,
+    this.attachmentData,
+    this.attachmentSourceDocumentId,
+    this.readOnly = false,
   }) : program = program ?? ArProgram();
 
   /// Text editor tab (.cpp/.h/.hpp), Java TextProgramEditorPanel.
+  /// A button-attachment tab (see [attachmentButton]) also sets
+  /// this: it is a non-patch tab, so every patch-editing guard
+  /// keyed on [isText] (selection, menus, save, build) applies
+  /// to it unchanged, and [isAttachment] only selects how the
+  /// tab body is rendered.
   final bool isText;
+
+  /// Button-attachment tab: a snapshot copy of the button and
+  /// its embedded document, opened from a patch button (PDF
+  /// buttons open here; image buttons open a popup instead).
+  /// The snapshot is independent of the source patch, so
+  /// editing/deleting the button afterwards does not change
+  /// the open tab. Null on patch/text tabs.
+  final ArPatchButton? attachmentButton;
+  final ArAttachmentData? attachmentData;
+
+  /// Document id of the patch the attachment tab was opened
+  /// from, so opening the same button again switches to the
+  /// existing tab instead of duplicating it.
+  final int? attachmentSourceDocumentId;
+
+  bool get isAttachment => attachmentButton != null;
   String text;
   String savedText = '';
 
@@ -35,6 +60,11 @@ class PatchDocument {
   /// Shown instead of the file name for help patches (not savable
   /// to their original location).
   String? displayName;
+
+  /// Example-project patch: editable in memory (like a help
+  /// patch) but Save must not overwrite it; it routes to
+  /// Save As, which clears this flag via markSaved.
+  bool readOnly;
   bool dirty = false;
 
   /// Program JSON at last save/load; dirty is derived from it.
@@ -51,6 +81,8 @@ class PatchDocument {
 
   final Set<String> selectedInstances = <String>{};
   final Set<int> selectedComments = <int>{};
+  final Set<int> selectedImages = <int>{};
+  final Set<int> selectedButtons = <int>{};
   int? selectedConnection;
 
   double zoom = 1.0;
@@ -72,7 +104,9 @@ class PatchDocument {
       !dirty &&
       program.instances.isEmpty &&
       program.comments.isEmpty &&
-      program.connections.isEmpty;
+      program.connections.isEmpty &&
+      program.images.isEmpty &&
+      program.buttons.isEmpty;
 }
 
 /// Document/project state: shared class database / project /
@@ -186,6 +220,8 @@ class EditorController extends ChangeNotifier {
   set dirty(bool value) => active.dirty = value;
   Set<String> get selectedInstances => active.selectedInstances;
   Set<int> get selectedComments => active.selectedComments;
+  Set<int> get selectedImages => active.selectedImages;
+  Set<int> get selectedButtons => active.selectedButtons;
   int? get selectedConnection => active.selectedConnection;
   set selectedConnection(int? value) => active.selectedConnection = value;
   double get zoom => active.zoom;
@@ -217,6 +253,17 @@ class EditorController extends ChangeNotifier {
   List<ArInstance> _clipInstances = <ArInstance>[];
   List<ArComment> _clipComments = <ArComment>[];
   List<ArConnection> _clipConnections = <ArConnection>[];
+  List<ArPatchImage> _clipImages = <ArPatchImage>[];
+
+  /// Embedded bytes for [_clipImages], keyed as in the source
+  /// program; paste re-keys them into the target program,
+  /// de-duplicating identical content already there.
+  Map<String, ArImageData> _clipImageData = <String, ArImageData>{};
+  List<ArPatchButton> _clipButtons = <ArPatchButton>[];
+
+  /// Embedded documents for [_clipButtons], as [_clipImageData].
+  Map<String, ArAttachmentData> _clipAttachmentData =
+      <String, ArAttachmentData>{};
 
   /// Java `Clipboard.sequentialCopyTimes` plus its source editor:
   /// copy sets the count to 1; pasting into the same editor uses
@@ -237,9 +284,14 @@ class EditorController extends ChangeNotifier {
       !active.isText &&
       (selectedInstances.isNotEmpty ||
           selectedComments.isNotEmpty ||
+          selectedImages.isNotEmpty ||
+          selectedButtons.isNotEmpty ||
           selectedConnection != null);
   bool get hasClipboard =>
-      _clipInstances.isNotEmpty || _clipComments.isNotEmpty;
+      _clipInstances.isNotEmpty ||
+      _clipComments.isNotEmpty ||
+      _clipImages.isNotEmpty ||
+      _clipButtons.isNotEmpty;
   bool get anyDirty => documents.any((d) => d.dirty);
 
   void _updateDirty() => _updateDirtyFor(active);
@@ -253,7 +305,9 @@ class EditorController extends ChangeNotifier {
     doc.dirty = saved == null
         ? doc.program.instances.isNotEmpty ||
               doc.program.comments.isNotEmpty ||
-              doc.program.connections.isNotEmpty
+              doc.program.connections.isNotEmpty ||
+              doc.program.images.isNotEmpty ||
+              doc.program.buttons.isNotEmpty
         : doc.program.toJsonString() != saved;
   }
 
@@ -263,8 +317,10 @@ class EditorController extends ChangeNotifier {
     return p.split(RegExp(r'[/\\]')).last;
   }
 
-  /// Window title in the Java format:
-  /// `Project01.arp: Arduino UNO R4 WiFi@no port selected`.
+  /// Window title: the application name, then the Java
+  /// project/board/port format:
+  /// `Ardestan-IDE — Project01.arp: Arduino UNO R4 WiFi@no
+  /// port selected`.
   String get windowTitle {
     final proj = project;
     final setting = proj?.setting;
@@ -274,7 +330,8 @@ class EditorController extends ChangeNotifier {
               '${proj.projectName}.arp');
     final board = setting?.boardName;
     final port = setting?.portName;
-    return '$projectPart: ${board ?? 'no board selected'}'
+    return 'Ardestan-IDE \u2014 $projectPart: '
+        '${board ?? 'no board selected'}'
         '@${port ?? 'no port selected'}';
   }
 
@@ -444,7 +501,7 @@ class EditorController extends ChangeNotifier {
   /// Open [newProgram] in a tab. If a tab for [path] is already
   /// open, switch to it instead of duplicating. A pristine untitled
   /// active tab is replaced rather than left behind.
-  void loadProgram(ArProgram newProgram, String? path) {
+  void loadProgram(ArProgram newProgram, String? path, {bool readOnly = false}) {
     if (path != null) {
       final existing = indexOfPath(path);
       if (existing >= 0) {
@@ -452,7 +509,7 @@ class EditorController extends ChangeNotifier {
         return;
       }
     }
-    final doc = PatchDocument(program: newProgram, patchPath: path);
+    final doc = PatchDocument(program: newProgram, patchPath: path, readOnly: readOnly);
     doc.savedSnapshot = newProgram.toJsonString();
     if (path != null) doc.diskContentHash = _hashFileIfPresent(path);
     if (documents.isNotEmpty && active.isPristineUntitled) {
@@ -486,6 +543,46 @@ class EditorController extends ChangeNotifier {
     final doc = PatchDocument(patchPath: path, isText: true, text: content);
     doc.savedText = content;
     doc.diskContentHash = contentHash(content);
+    if (documents.isNotEmpty && active.isPristineUntitled) {
+      documents[activeIndex] = doc;
+    } else {
+      documents.add(doc);
+      activeIndex = documents.length - 1;
+    }
+    notifyListeners();
+  }
+
+  /// Open a button's embedded document in its own tab (PDF
+  /// buttons), or switch to the tab already open for that
+  /// button of the active patch. [button]/[data] are copied,
+  /// so the tab is a snapshot (see
+  /// [PatchDocument.attachmentButton]). The tab title is the
+  /// file name, falling back to the button label.
+  void openAttachmentTab(ArPatchButton button, ArAttachmentData? data) {
+    final sourceId = documents.isEmpty ? null : active.id;
+    final existing = documents.indexWhere(
+      (d) =>
+          d.isAttachment &&
+          d.attachmentSourceDocumentId == sourceId &&
+          d.attachmentButton!.id == button.id,
+    );
+    if (existing >= 0) {
+      activateDocument(existing);
+      return;
+    }
+    final title = button.fileName.isNotEmpty
+        ? button.fileName
+        : (button.label.isNotEmpty ? button.label : 'attachment');
+    final doc = PatchDocument(
+      displayName: title,
+      isText: true,
+      attachmentButton: ArPatchButton.fromJson(button.toJson()),
+      attachmentData: data == null
+          ? null
+          : ArAttachmentData.fromJson(data.toJson()),
+      attachmentSourceDocumentId: sourceId,
+    );
+    doc.savedText = doc.text;
     if (documents.isNotEmpty && active.isPristineUntitled) {
       documents[activeIndex] = doc;
     } else {
@@ -798,6 +895,7 @@ class EditorController extends ChangeNotifier {
     }
     doc.patchPath = path;
     doc.displayName = null;
+    doc.readOnly = false;
     doc.savedSnapshot = snapshot ?? doc.program.toJsonString();
     doc.diskContentHash = _hashFileIfPresent(path);
     doc.externalChanged = false;
@@ -817,6 +915,8 @@ class EditorController extends ChangeNotifier {
   void clearSelection({bool notify = true}) {
     selectedInstances.clear();
     selectedComments.clear();
+    selectedImages.clear();
+    selectedButtons.clear();
     selectedConnection = null;
     if (notify) notifyListeners();
   }
@@ -847,6 +947,32 @@ class EditorController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void selectImage(int index, {bool additive = false}) {
+    if (active.isText) return;
+    if (!additive) clearSelection(notify: false);
+    selectedImages.add(index);
+    notifyListeners();
+  }
+
+  void toggleImage(int index) {
+    if (active.isText) return;
+    if (!selectedImages.remove(index)) selectedImages.add(index);
+    notifyListeners();
+  }
+
+  void selectButton(int index, {bool additive = false}) {
+    if (active.isText) return;
+    if (!additive) clearSelection(notify: false);
+    selectedButtons.add(index);
+    notifyListeners();
+  }
+
+  void toggleButton(int index) {
+    if (active.isText) return;
+    if (!selectedButtons.remove(index)) selectedButtons.add(index);
+    notifyListeners();
+  }
+
   void selectConnection(int? index) {
     if (active.isText) return;
     clearSelection(notify: false);
@@ -862,6 +988,12 @@ class EditorController extends ChangeNotifier {
     selectedComments
       ..clear()
       ..addAll(List<int>.generate(program.comments.length, (i) => i));
+    selectedImages
+      ..clear()
+      ..addAll(List<int>.generate(program.images.length, (i) => i));
+    selectedButtons
+      ..clear()
+      ..addAll(List<int>.generate(program.buttons.length, (i) => i));
     selectedConnection = null;
     notifyListeners();
   }
@@ -905,6 +1037,240 @@ class EditorController extends ChangeNotifier {
     return comment;
   }
 
+  /// Place an imported image. [at] is the top-left corner in
+  /// patch coordinates, or the centre when [center] is true
+  /// (menu insert places at the canvas centre; the canvas
+  /// context menu places at the click). [width]/[height] are
+  /// the display size in patch units. Identical embedded
+  /// content already in the patch is reused, not duplicated
+  /// (see [ArProgram.addImageData]). Undoable; the new image
+  /// becomes the selection.
+  ArPatchImage addImage({
+    required ArImageData data,
+    required Offset at,
+    required int width,
+    required int height,
+    bool center = false,
+  }) {
+    final image = ArPatchImage(
+      id: program.generateImageId(),
+      x: (center ? at.dx - width / 2 : at.dx).round(),
+      y: (center ? at.dy - height / 2 : at.dy).round(),
+      w: width,
+      h: height,
+    );
+    if (active.isText) return image;
+    mutate(() {
+      image.data = program.addImageData(data);
+      program.images.add(image);
+    });
+    selectImage(program.images.length - 1);
+    return image;
+  }
+
+  /// Place a button annotation embedding [data] (an image or
+  /// PDF document). [at] is the top-left corner in patch
+  /// coordinates, or the centre when [center] is true (menu
+  /// insert places at the canvas centre; the canvas context
+  /// menu places at the click). Default size 200x28.
+  /// Identical embedded content already in the patch is
+  /// reused, not duplicated (see
+  /// [ArProgram.addAttachmentData]). Undoable; the new button
+  /// becomes the selection.
+  ArPatchButton addButton({
+    required ArAttachmentData data,
+    required String kind,
+    required String label,
+    required String fileName,
+    required Offset at,
+    bool center = false,
+  }) {
+    final button = ArPatchButton(
+      id: program.generateButtonId(),
+      x: (center ? at.dx - 100 : at.dx).round(),
+      y: (center ? at.dy - 14 : at.dy).round(),
+      w: 200,
+      h: 28,
+      label: label,
+      kind: kind,
+      fileName: fileName,
+    );
+    if (active.isText) return button;
+    mutate(() {
+      button.data = program.addAttachmentData(data);
+      program.buttons.add(button);
+    });
+    selectButton(program.buttons.length - 1);
+    return button;
+  }
+
+  /// Apply a layer-order operation (Bring to Front / Send to
+  /// Back / Bring Forward / Send Backward) to the current
+  /// selection -- any mix of object boxes, comments, images,
+  /// buttons and a selected wire. Undoable; a no-op (already
+  /// at the
+  /// front/back) adds no undo entry. Selection is kept.
+  void applyZOrderToSelection(ZOrderAction action) {
+    if (active.isText || !hasSelection) return;
+    final refs = <ArLayerRef>[
+      for (var i = 0; i < program.instances.length; i++)
+        if (selectedInstances.contains(program.instances[i].instanceName))
+          (kind: ArLayerKind.instance, index: i),
+      for (final index in selectedComments)
+        (kind: ArLayerKind.comment, index: index),
+      for (final index in selectedImages)
+        (kind: ArLayerKind.image, index: index),
+      for (final index in selectedButtons)
+        (kind: ArLayerKind.button, index: index),
+      if (selectedConnection != null)
+        (kind: ArLayerKind.connection, index: selectedConnection!),
+    ];
+    mutate(() => program.applyZOrder(refs, action));
+  }
+
+  // ---------------------------------------------------------------
+  // Layers tab: the current patch's elements front-to-back,
+  // selection shared with the canvas, drag-and-drop reorder.
+
+  /// Every drawable element of the active patch, frontmost
+  /// first (the Layers tab's top-to-bottom order): effective z
+  /// descending, with the kind/index tie-breaks of
+  /// [ArProgram.layerOrder]. Empty on a text tab / with no tab
+  /// open, where there is no patch to list.
+  List<ArLayerItem> get layerItemsFrontToBack {
+    if (documents.isEmpty || active.isText) return const <ArLayerItem>[];
+    return program.layerOrder().reversed.toList();
+  }
+
+  /// Whether [ref] is in the canvas selection. Object boxes
+  /// are selected by instance name, so two boxes sharing a
+  /// name (only possible in a hand-edited file) both report
+  /// selected, exactly as on the canvas.
+  bool isLayerSelected(ArLayerRef ref) {
+    if (documents.isEmpty || active.isText) return false;
+    return switch (ref.kind) {
+      ArLayerKind.instance =>
+        ref.index >= 0 &&
+            ref.index < program.instances.length &&
+            selectedInstances.contains(
+              program.instances[ref.index].instanceName,
+            ),
+      ArLayerKind.comment => selectedComments.contains(ref.index),
+      ArLayerKind.image => selectedImages.contains(ref.index),
+      ArLayerKind.button => selectedButtons.contains(ref.index),
+      ArLayerKind.connection => selectedConnection == ref.index,
+    };
+  }
+
+  /// Select [ref] from the Layers tab, keeping the canvas
+  /// selection in sync (both views read the same selection
+  /// sets). A plain click replaces the selection, as on the
+  /// canvas; with [toggle] (Shift-click) the element is added
+  /// to / removed from the selection instead -- for a wire,
+  /// toggling sets/clears the single selected connection
+  /// without touching the rest, mirroring how a wire selected
+  /// on the canvas coexists with Shift-selected boxes.
+  /// Out-of-range refs (the patch changed under the list) are
+  /// ignored.
+  void selectLayer(ArLayerRef ref, {bool toggle = false}) {
+    if (documents.isEmpty || active.isText) return;
+    switch (ref.kind) {
+      case ArLayerKind.instance:
+        if (ref.index < 0 || ref.index >= program.instances.length) return;
+        final name = program.instances[ref.index].instanceName;
+        if (toggle) {
+          toggleInstance(name);
+        } else {
+          selectInstance(name);
+        }
+      case ArLayerKind.comment:
+        if (ref.index < 0 || ref.index >= program.comments.length) return;
+        if (toggle) {
+          toggleComment(ref.index);
+        } else {
+          selectComment(ref.index);
+        }
+      case ArLayerKind.image:
+        if (ref.index < 0 || ref.index >= program.images.length) return;
+        if (toggle) {
+          toggleImage(ref.index);
+        } else {
+          selectImage(ref.index);
+        }
+      case ArLayerKind.button:
+        if (ref.index < 0 || ref.index >= program.buttons.length) return;
+        if (toggle) {
+          toggleButton(ref.index);
+        } else {
+          selectButton(ref.index);
+        }
+      case ArLayerKind.connection:
+        if (ref.index < 0 || ref.index >= program.connections.length) return;
+        if (toggle) {
+          selectedConnection = selectedConnection == ref.index
+              ? null
+              : ref.index;
+          notifyListeners();
+        } else {
+          selectConnection(ref.index);
+        }
+    }
+  }
+
+  /// One-line readable label for a Layers row: the object box
+  /// text, the image id, the comment text, a button's
+  /// `Button: <label>`, or a wire's
+  /// `src[outlet] -> dest[inlet]`. Whitespace runs (including
+  /// newlines in comments) collapse to single spaces; empty
+  /// text falls back to a placeholder naming the kind, so a
+  /// row is never blank.
+  String layerLabel(ArLayerItem item) {
+    String oneLine(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
+    return switch (item.kind) {
+      ArLayerKind.instance => () {
+        final instance = item.instance;
+        final text = oneLine(instance?.boxText ?? '');
+        if (text.isNotEmpty) return text;
+        final name = oneLine(instance?.instanceName ?? '');
+        return name.isEmpty ? '(empty object)' : name;
+      }(),
+      ArLayerKind.image => () {
+        final id = oneLine(item.image?.id ?? '');
+        return id.isEmpty ? '(unnamed image)' : id;
+      }(),
+      ArLayerKind.comment => () {
+        final text = oneLine(item.comment?.comment ?? '');
+        return text.isEmpty ? '(empty comment)' : text;
+      }(),
+      ArLayerKind.button => () {
+        final label = oneLine(item.button?.label ?? '');
+        return label.isEmpty ? 'Button: (unnamed)' : 'Button: $label';
+      }(),
+      ArLayerKind.connection => () {
+        final conn = item.connection;
+        if (conn == null) return '(wire)';
+        final src = conn.src.isEmpty ? '?' : conn.src;
+        final dest = conn.dest.isEmpty ? '?' : conn.dest;
+        return '$src[${conn.outletNo}] -> $dest[${conn.inletNo}]';
+      }(),
+    };
+  }
+
+  /// Apply a Layers-tab drag-and-drop reorder: [frontToBack]
+  /// is the new top-to-bottom order of every element.
+  /// Undoable and dirty-tracking through [mutate]; the z
+  /// values are normalized (see [ArProgram.reorderLayers]).
+  /// Dropping back in place, or a stale list that no longer
+  /// names every element, changes nothing and adds no undo
+  /// entry. The selection is kept (element indices do not
+  /// move). Returns true when the order changed.
+  bool reorderLayers(List<ArLayerRef> frontToBack) {
+    if (documents.isEmpty || active.isText) return false;
+    var changed = false;
+    mutate(() => changed = program.reorderLayers(frontToBack));
+    return changed;
+  }
+
   /// Re-parse an edited box text, keeping name and position. Drops
   /// connections whose port no longer exists.
   void editInstanceText(String instanceName, String newText) {
@@ -932,12 +1298,6 @@ class EditorController extends ChangeNotifier {
     });
   }
 
-  void editCommentText(int index, String newText) {
-    if (active.isText) return;
-    if (index < 0 || index >= program.comments.length) return;
-    mutate(() => program.comments[index].comment = newText);
-  }
-
   void editComment(
     int index, {
     required String text,
@@ -960,13 +1320,6 @@ class EditorController extends ChangeNotifier {
     });
   }
 
-  void deleteComment(int index) {
-    if (active.isText) return;
-    if (index < 0 || index >= program.comments.length) return;
-    mutate(() => program.comments.removeAt(index));
-    clearSelection();
-  }
-
   /// Move all selected boxes/comments by [delta] (patch units).
   /// Caller begins a transaction at drag start.
   void moveSelectedBy(Offset delta) {
@@ -982,6 +1335,18 @@ class EditorController extends ChangeNotifier {
       if (index >= 0 && index < program.comments.length) {
         program.comments[index].x += delta.dx.round();
         program.comments[index].y += delta.dy.round();
+      }
+    }
+    for (final index in selectedImages) {
+      if (index >= 0 && index < program.images.length) {
+        program.images[index].x += delta.dx.round();
+        program.images[index].y += delta.dy.round();
+      }
+    }
+    for (final index in selectedButtons) {
+      if (index >= 0 && index < program.buttons.length) {
+        program.buttons[index].x += delta.dx.round();
+        program.buttons[index].y += delta.dy.round();
       }
     }
     touch();
@@ -1079,6 +1444,24 @@ class EditorController extends ChangeNotifier {
         }
         program.comments = keep;
       }
+      if (selectedImages.isNotEmpty) {
+        final keep = <ArPatchImage>[];
+        for (var i = 0; i < program.images.length; i++) {
+          if (!selectedImages.contains(i)) keep.add(program.images[i]);
+        }
+        program.images = keep;
+        // Embedded entries left unreferenced are pruned on
+        // save (ArProgram.toJson); they stay in memory so
+        // undo/redo and re-paste keep working.
+      }
+      if (selectedButtons.isNotEmpty) {
+        final keep = <ArPatchButton>[];
+        for (var i = 0; i < program.buttons.length; i++) {
+          if (!selectedButtons.contains(i)) keep.add(program.buttons[i]);
+        }
+        program.buttons = keep;
+        // Unreferenced attachmentData pruned on save, as above.
+      }
     });
     clearSelection();
   }
@@ -1167,13 +1550,25 @@ class EditorController extends ChangeNotifier {
   static ArComment _copyComment(ArComment c) => ArComment.fromJson(c.toJson());
   static ArConnection _copyConnection(ArConnection c) =>
       ArConnection.fromJson(c.toJson());
+  static ArPatchImage _copyImage(ArPatchImage image) =>
+      ArPatchImage.fromJson(image.toJson());
+  static ArImageData _copyImageData(ArImageData data) =>
+      ArImageData.fromJson(data.toJson());
+  static ArPatchButton _copyButton(ArPatchButton button) =>
+      ArPatchButton.fromJson(button.toJson());
+  static ArAttachmentData _copyAttachmentData(ArAttachmentData data) =>
+      ArAttachmentData.fromJson(data.toJson());
 
-  /// Copy the selected boxes/comments. A connection-only (or
-  /// empty) selection copies nothing and leaves the previous
+  /// Copy the selected boxes/comments/images/buttons (with
+  /// their embedded data). A connection-only (or empty)
+  /// selection copies nothing and leaves the previous
   /// clipboard untouched (M8). Returns true when copied.
   bool copySelected() {
     if (active.isText) return false;
-    if (selectedInstances.isEmpty && selectedComments.isEmpty) {
+    if (selectedInstances.isEmpty &&
+        selectedComments.isEmpty &&
+        selectedImages.isEmpty &&
+        selectedButtons.isEmpty) {
       return false;
     }
     _sequentialPasteCount = 1;
@@ -1195,8 +1590,69 @@ class EditorController extends ChangeNotifier {
         )
         .map(_copyConnection)
         .toList();
+    _clipImages = <ArPatchImage>[
+      for (final index in selectedImages)
+        if (index >= 0 && index < program.images.length)
+          _copyImage(program.images[index]),
+    ];
+    _clipImageData = <String, ArImageData>{
+      for (final image in _clipImages)
+        if (program.imageData[image.data] != null)
+          image.data: _copyImageData(program.imageData[image.data]!),
+    };
+    _clipButtons = <ArPatchButton>[
+      for (final index in selectedButtons)
+        if (index >= 0 && index < program.buttons.length)
+          _copyButton(program.buttons[index]),
+    ];
+    _clipAttachmentData = <String, ArAttachmentData>{
+      for (final button in _clipButtons)
+        if (program.attachmentData[button.data] != null)
+          button.data: _copyAttachmentData(
+            program.attachmentData[button.data]!,
+          ),
+    };
     notifyListeners();
     return true;
+  }
+
+  /// Duplicate the selection in place, offset by (12, 8) like
+  /// a first paste, without disturbing the clipboard. A
+  /// connection-only selection cannot duplicate (the copy
+  /// would be a duplicate cord). Returns true when duplicated.
+  bool duplicateSelected() {
+    if (active.isText) return false;
+    if (selectedInstances.isEmpty &&
+        selectedComments.isEmpty &&
+        selectedImages.isEmpty &&
+        selectedButtons.isEmpty) {
+      return false;
+    }
+    final savedInstances = _clipInstances;
+    final savedComments = _clipComments;
+    final savedConnections = _clipConnections;
+    final savedImages = _clipImages;
+    final savedImageData = _clipImageData;
+    final savedButtons = _clipButtons;
+    final savedAttachmentData = _clipAttachmentData;
+    final savedCount = _sequentialPasteCount;
+    final savedSource = _clipboardSourceDocumentId;
+    try {
+      if (!copySelected()) return false;
+      paste();
+      return true;
+    } finally {
+      _clipInstances = savedInstances;
+      _clipComments = savedComments;
+      _clipConnections = savedConnections;
+      _clipImages = savedImages;
+      _clipImageData = savedImageData;
+      _clipButtons = savedButtons;
+      _clipAttachmentData = savedAttachmentData;
+      _sequentialPasteCount = savedCount;
+      _clipboardSourceDocumentId = savedSource;
+      notifyListeners();
+    }
   }
 
   void cutSelected() {
@@ -1263,6 +1719,14 @@ class EditorController extends ChangeNotifier {
         minX = minX == null || cm.x < minX ? cm.x.toDouble() : minX;
         minY = minY == null || cm.y < minY ? cm.y.toDouble() : minY;
       }
+      for (final image in _clipImages) {
+        minX = minX == null || image.x < minX ? image.x.toDouble() : minX;
+        minY = minY == null || image.y < minY ? image.y.toDouble() : minY;
+      }
+      for (final button in _clipButtons) {
+        minX = minX == null || button.x < minX ? button.x.toDouble() : minX;
+        minY = minY == null || button.y < minY ? button.y.toDouble() : minY;
+      }
       if (minX != null && minY != null) {
         dx = at.dx - minX;
         dy = at.dy - minY;
@@ -1303,20 +1767,73 @@ class EditorController extends ChangeNotifier {
                 ArWirePoint(p.x + dx.round(), p.y + dy.round()),
             ],
             jump: c.jump,
+            z: c.z,
           ),
         )
         .toList();
 
+    // Pasted images get fresh placement ids; their embedded
+    // data is re-keyed into this program inside the mutation,
+    // reusing an identical entry already here (dedupe) instead
+    // of storing a second copy.
+    final newImages = <ArPatchImage>[];
+    final imageScratch = ArProgram(images: <ArPatchImage>[...program.images]);
+    for (final clip in _clipImages) {
+      final copy = _copyImage(clip);
+      copy.x += dx.round();
+      copy.y += dy.round();
+      copy.id = imageScratch.generateImageId();
+      imageScratch.images.add(copy);
+      newImages.add(copy);
+    }
+
+    // Pasted buttons likewise: fresh ids, embedded documents
+    // re-keyed with de-duplication.
+    final newButtons = <ArPatchButton>[];
+    final buttonScratch = ArProgram(
+      buttons: <ArPatchButton>[...program.buttons],
+    );
+    for (final clip in _clipButtons) {
+      final copy = _copyButton(clip);
+      copy.x += dx.round();
+      copy.y += dy.round();
+      copy.id = buttonScratch.generateButtonId();
+      buttonScratch.buttons.add(copy);
+      newButtons.add(copy);
+    }
+
     final commentStart = program.comments.length;
+    final imageStart = program.images.length;
+    final buttonStart = program.buttons.length;
     mutate(() {
       program.instances.addAll(newInstances);
       program.comments.addAll(newComments);
       program.connections.addAll(newConnections);
+      for (final image in newImages) {
+        final data = _clipImageData[image.data];
+        if (data != null) {
+          image.data = program.addImageData(_copyImageData(data));
+        }
+        program.images.add(image);
+      }
+      for (final button in newButtons) {
+        final data = _clipAttachmentData[button.data];
+        if (data != null) {
+          button.data = program.addAttachmentData(_copyAttachmentData(data));
+        }
+        program.buttons.add(button);
+      }
     });
     clearSelection(notify: false);
     selectedInstances.addAll(newInstances.map((i) => i.instanceName));
     selectedComments.addAll(
       List<int>.generate(newComments.length, (i) => commentStart + i),
+    );
+    selectedImages.addAll(
+      List<int>.generate(newImages.length, (i) => imageStart + i),
+    );
+    selectedButtons.addAll(
+      List<int>.generate(newButtons.length, (i) => buttonStart + i),
     );
     notifyListeners();
   }
@@ -1361,6 +1878,30 @@ class EditorController extends ChangeNotifier {
       minY = math.min(minY, cm.y.toDouble());
       maxX = math.max(maxX, cm.x + 200.0);
       maxY = math.max(maxY, cm.y + 60.0);
+    }
+    for (final image in program.images) {
+      minX = math.min(minX, image.x.toDouble());
+      minY = math.min(minY, image.y.toDouble());
+      maxX = math.max(
+        maxX,
+        image.x + (image.w > 0 ? image.w.toDouble() : 100.0),
+      );
+      maxY = math.max(
+        maxY,
+        image.y + (image.h > 0 ? image.h.toDouble() : 100.0),
+      );
+    }
+    for (final button in program.buttons) {
+      minX = math.min(minX, button.x.toDouble());
+      minY = math.min(minY, button.y.toDouble());
+      maxX = math.max(
+        maxX,
+        button.x + (button.w > 0 ? button.w.toDouble() : 200.0),
+      );
+      maxY = math.max(
+        maxY,
+        button.y + (button.h > 0 ? button.h.toDouble() : 28.0),
+      );
     }
     // Pan range that keeps the content (plus a 40-unit margin)
     // reachable: content left edge at most at the view's right

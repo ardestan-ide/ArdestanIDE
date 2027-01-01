@@ -235,7 +235,17 @@
 			"src": "loadbang_0",
 			"outletNo": 0,
 			"dest": "symbol_1",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					487,
+					134.0
+				],
+				[
+					321.0,
+					134.0
+				]
+			]
 		},
 		{
 			"src": "symbol_0",
@@ -247,19 +257,49 @@
 			"src": "symbol_1",
 			"outletNo": 0,
 			"dest": "metro_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					321,
+					269.0
+				],
+				[
+					320.0,
+					269.0
+				]
+			]
 		},
 		{
 			"src": "symbol_2",
 			"outletNo": 0,
 			"dest": "uln2003_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					700,
+					351.0
+				],
+				[
+					320,
+					351.0
+				]
+			]
 		},
 		{
 			"src": "delay_0",
 			"outletNo": 0,
 			"dest": "symbol_3",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					487,
+					245.5
+				],
+				[
+					488.0,
+					245.5
+				]
+			]
 		},
 		{
 			"src": "loadbang_0",
@@ -271,7 +311,17 @@
 			"src": "symbol_3",
 			"outletNo": 0,
 			"dest": "metro_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					488,
+					284.0
+				],
+				[
+					320.0,
+					284.0
+				]
+			]
 		},
 		{
 			"src": "metro_0",
@@ -283,7 +333,17 @@
 			"src": "symbol_4",
 			"outletNo": 0,
 			"dest": "metro_1",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					699,
+					246.0
+				],
+				[
+					700.0,
+					246.0
+				]
+			]
 		},
 		{
 			"src": "delay_1",
@@ -295,14 +355,32 @@
 			"src": "loadbang_0",
 			"outletNo": 0,
 			"dest": "delay_1",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					487,
+					136.0
+				],
+				[
+					680,
+					136.0
+				],
+				[
+					680,
+					168.0
+				],
+				[
+					699.0,
+					168.0
+				]
+			]
 		}
 	],
 	"comments": [
 		{
 			"x": 377,
 			"y": 89,
-			"comment": "The loadbang object outputs a \u0027bang\u0027 message on startup.",
+			"comment": "The loadbang object outputs a 'bang' message on startup.",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,
@@ -312,7 +390,7 @@
 		{
 			"x": 38,
 			"y": 221,
-			"comment": "This symbol object outputs\na symbol:start when it receives\na bang message.\n\n\nWhen this metro object receives\na symbol (\u0027start\u0027), it starts\noutputting bang messages repeatedly\nat an interval of five msec.\n\nWhen the symbol object below receives\na bang message, it outputs a symbol\n\u0027left\u0027 to rotate the stepper motor. ",
+			"comment": "This symbol object outputs\na symbol:start when it receives\na bang message.\n\n\nWhen this metro object receives\na symbol ('start'), it starts\noutputting bang messages repeatedly\nat an interval of five msec.\n\nWhen the symbol object below receives\na bang message, it outputs a symbol\n'left' to rotate the stepper motor. ",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,
@@ -362,7 +440,7 @@
 		{
 			"x": 30,
 			"y": 418,
-			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n  The uln2003 object controls a ULN2003 stepper motor controller.\n  When it receives a \u0027left\u0027 symbol or a \u0027right\u0027 symbol, it rotates\n  the stepper motor by just one step in the given direction.\n",
+			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n  The uln2003 object controls a ULN2003 stepper motor controller.\n  When it receives a 'left' symbol or a 'right' symbol, it rotates\n  the stepper motor by just one step in the given direction.\n",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,
@@ -372,7 +450,7 @@
 		{
 			"x": 518,
 			"y": 417,
-			"comment": "----------------\n    outlets\n----------------\nThe uln2003 object has no outlet.\n\n----------------\n   arguments\n----------------\narguments (required):\n\n    Four pin numbers for the ULN2003 driver.",
+			"comment": "----------------\n    outlets\n----------------\nThe uln2003 object has no outlet.\n\n----------------\n   arguments\n----------------\narguments (required):\n\n    Four pin numbers for the ULN2003 driver.\n    A pin name D0-D69 or A0-A15 (e.g. D13, A1) may be\n    written instead of the pin number.",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,

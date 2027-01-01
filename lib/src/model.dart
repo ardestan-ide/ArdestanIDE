@@ -19,6 +19,22 @@
 /// fields. Old files still load: omitted nulls, a `null`
 /// className, OS font names, and a UTF-8 BOM are dual-read and
 /// migrated to the canonical form on the next save.
+///
+/// Patch images and layer order (z-order) extend the format
+/// backwards-compatibly: instances, connections, comments and
+/// images may carry a `z` number (omitted when unset), placed
+/// images live in `images`, and their embedded bytes in the
+/// last key, `imageData`. A file with no images writes neither
+/// key, byte-identically to before; see [ArPatchImage],
+/// [ArImageData] and [ArProgram.layerOrder].
+///
+/// Button annotations extend it the same way: a labelled
+/// button on the patch (`buttons`) opens an embedded image or
+/// PDF document (`attachmentData`, after `imageData`, so the
+/// bulky base64 stays last). A file with no buttons writes
+/// neither key; see [ArPatchButton] and [ArAttachmentData].
+/// Buttons are display/annotation only: the sketch generator
+/// and validation ignore them entirely.
 library;
 
 import 'dart:convert';
@@ -279,6 +295,11 @@ class ArInstance {
   /// The object box text exactly as typed, e.g. `metro 1000`.
   String boxText;
 
+  /// Explicit layer order, or null for the kind default
+  /// ([ArLayerKind.instance] default 200). Written as `z`
+  /// after `boxText`, omitted when null.
+  double? z;
+
   ArInstance({
     this.instanceName = '',
     this.className = '',
@@ -291,6 +312,7 @@ class ArInstance {
     List<ArArg>? args,
     this.valid = true,
     this.boxText = '',
+    this.z,
   }) : args = args ?? <ArArg>[];
 
   factory ArInstance.fromJson(JsonObject json) => ArInstance(
@@ -305,6 +327,7 @@ class ArInstance {
         args: jsonObjectList(json, 'args').map(ArArg.fromJson).toList(),
         valid: jsonBool(json, 'valid', true),
         boxText: jsonString(json, 'boxText'),
+        z: jsonDoubleOrNull(json, 'z'),
       );
 
   /// Keys in the same order Gson writes the Java fields.
@@ -320,7 +343,12 @@ class ArInstance {
         'args': args.map((a) => a.toJson()).toList(),
         'valid': valid,
         'boxText': boxText,
+        if (z != null && z!.isFinite) 'z': z,
       };
+
+  /// Layer order actually used for drawing/hit-testing:
+  /// the explicit [z], or the instance default (200).
+  double get effectiveZ => (z != null && z!.isFinite) ? z! : 200;
 
   /// Just the argument values, as `ARInstanceInfo.getArgValues()`.
   List<String> get argValues => args.map((a) => a.value).toList();
@@ -370,6 +398,10 @@ class ArConnection {
   List<ArWirePoint> points;
   bool jump;
 
+  /// Explicit layer order, or null for the wire default (0).
+  /// Written as `z` after `jump`, omitted when null.
+  double? z;
+
   ArConnection(
     this.src,
     this.outletNo,
@@ -377,6 +409,7 @@ class ArConnection {
     this.inletNo, {
     List<ArWirePoint>? points,
     this.jump = false,
+    this.z,
   }) : points = points ?? <ArWirePoint>[];
 
   factory ArConnection.fromJson(JsonObject json) => ArConnection(
@@ -389,6 +422,7 @@ class ArConnection {
         // only a literal `true` turns the jump symbol on, any
         // other value (missing, null, `"true"`, 1) is absent.
         jump: json['jump'] == true,
+        z: jsonDoubleOrNull(json, 'z'),
       );
 
   /// Bend points from the optional `points` field. Malformed
@@ -424,7 +458,12 @@ class ArConnection {
               if (p.x.isFinite && p.y.isFinite) <Object?>[p.x, p.y],
           ],
         if (jump) 'jump': true,
+        if (z != null && z!.isFinite) 'z': z,
       };
+
+  /// Layer order actually used: explicit [z] or the wire
+  /// default (0, under images/boxes/comments).
+  double get effectiveZ => (z != null && z!.isFinite) ? z! : 0;
 
   @override
   String toString() => 'ArConnection($src:$outletNo -> $dest:$inletNo)';
@@ -445,6 +484,11 @@ class ArComment {
   int g;
   int b;
 
+  /// Explicit layer order, or null for the comment default
+  /// (200, level with object boxes). Written as `z` after
+  /// `b`, omitted when null.
+  double? z;
+
   ArComment({
     this.x = 0,
     this.y = 0,
@@ -454,6 +498,7 @@ class ArComment {
     this.r = 0,
     this.g = 0,
     this.b = 0,
+    this.z,
   });
 
   factory ArComment.fromJson(JsonObject json) => ArComment(
@@ -465,6 +510,7 @@ class ArComment {
         r: jsonInt(json, 'r'),
         g: jsonInt(json, 'g'),
         b: jsonInt(json, 'b'),
+        z: jsonDoubleOrNull(json, 'z'),
       );
 
   JsonObject toJson() => <String, Object?>{
@@ -480,10 +526,314 @@ class ArComment {
         'r': r,
         'g': g,
         'b': b,
+        if (z != null && z!.isFinite) 'z': z,
       };
+
+  /// Layer order actually used: explicit [z] or the comment
+  /// default (200).
+  double get effectiveZ => (z != null && z!.isFinite) ? z! : 200;
 
   @override
   String toString() => 'ArComment($x, $y, "$comment")';
+}
+
+/// The kind of a drawable patch element, for layer order.
+///
+/// Drawing and hit-testing order is by effective z, then by
+/// kind (in the declaration order here: wires under images
+/// under comments under object boxes under buttons, which
+/// reproduces the
+/// pre-z canvas/PDF order at the defaults), then by index in
+/// the element's own list. The sort is stable and total, so
+/// every element has a definite place.
+enum ArLayerKind {
+  connection(0),
+  image(100),
+  comment(200),
+  instance(200),
+
+  /// After [instance], so a button draws and hit-tests on top
+  /// of an object box at the same effective z (both default
+  /// to 200): a button is meant to be clicked.
+  button(200);
+
+  const ArLayerKind(this.defaultZ);
+
+  /// Effective z of an element of this kind whose `z` is unset:
+  /// wires 0, images 100, comments, object boxes and buttons
+  /// 200.
+  final double defaultZ;
+}
+
+/// Identifies one drawable element: its [kind] and its index
+/// in the corresponding [ArProgram] list.
+typedef ArLayerRef = ({ArLayerKind kind, int index});
+
+/// One element in [ArProgram.layerOrder]: a reference plus the
+/// element object itself (exactly one of the five fields is
+/// non-null, matching [kind]) and its effective z.
+class ArLayerItem {
+  const ArLayerItem({
+    required this.kind,
+    required this.index,
+    required this.effectiveZ,
+    this.instance,
+    this.connection,
+    this.comment,
+    this.image,
+    this.button,
+  });
+
+  final ArLayerKind kind;
+  final int index;
+  final double effectiveZ;
+  final ArInstance? instance;
+  final ArConnection? connection;
+  final ArComment? comment;
+  final ArPatchImage? image;
+  final ArPatchButton? button;
+
+  ArLayerRef get ref => (kind: kind, index: index);
+
+  @override
+  String toString() => 'ArLayerItem($kind[$index] z=$effectiveZ)';
+}
+
+/// The four layer-order operations (Edit menu / context menu).
+enum ZOrderAction { bringToFront, sendToBack, bringForward, sendBackward }
+
+/// Embedded bytes of one patch image: an entry of the
+/// program's `imageData` map, e.g.
+/// `"image_01": {"mime": "image/png", "base64": "..."}`.
+///
+/// The app imports PNG/JPEG/GIF/WebP; JPEG at or under the
+/// import size cap is stored as-is, everything else is stored
+/// as PNG (see the app's image import), so files the app
+/// writes hold `image/png` or `image/jpeg`. Hand-written
+/// files may hold other mimes: the canvas decodes what the
+/// platform codec supports, and the PDF exporter embeds
+/// PNG/JPEG/GIF and draws a placeholder for the rest.
+class ArImageData {
+  String mime;
+  String base64;
+
+  ArImageData({this.mime = 'image/png', this.base64 = ''});
+
+  factory ArImageData.fromJson(JsonObject json) => ArImageData(
+        mime: jsonString(json, 'mime', 'image/png'),
+        base64: jsonString(json, 'base64'),
+      );
+
+  JsonObject toJson() => <String, Object?>{
+        'mime': mime,
+        'base64': base64,
+      };
+
+  /// Identity for de-duplication: identical mime + identical
+  /// base64 text is the same embedded image. (The same pixels
+  /// in a different encoding are a different entry.)
+  bool sameContentAs(ArImageData other) =>
+      mime == other.mime && base64 == other.base64;
+
+  @override
+  String toString() => 'ArImageData($mime, ${base64.length} base64 chars)';
+}
+
+/// One placed image on the patch canvas:
+/// `{"id": "img_1", "x": 40, "y": 40, "w": 320, "h": 240,
+/// "z": 100.0, "data": "image_01"}` (`z` omitted when unset).
+///
+/// [id] identifies the placement (unique within the patch;
+/// generated as `img_1`, `img_2`, ...), [data] keys into
+/// [ArProgram.imageData], so several placements can share one
+/// embedded copy. Coordinates/size are patch units like object
+/// boxes. Images are display-only: the sketch generator and
+/// validation ignore them entirely.
+class ArPatchImage {
+  String id;
+  int x;
+  int y;
+  int w;
+  int h;
+
+  /// Explicit layer order, or null for the image default
+  /// (100: over wires, under comments/object boxes).
+  double? z;
+
+  /// Key into [ArProgram.imageData].
+  String data;
+
+  ArPatchImage({
+    this.id = '',
+    this.x = 0,
+    this.y = 0,
+    this.w = 100,
+    this.h = 100,
+    this.z,
+    this.data = '',
+  });
+
+  factory ArPatchImage.fromJson(JsonObject json) => ArPatchImage(
+        id: jsonString(json, 'id'),
+        x: jsonInt(json, 'x'),
+        y: jsonInt(json, 'y'),
+        w: jsonInt(json, 'w', 100),
+        h: jsonInt(json, 'h', 100),
+        z: jsonDoubleOrNull(json, 'z'),
+        data: jsonString(json, 'data'),
+      );
+
+  /// Keys in spec order: id, x, y, w, h, z (when set), data.
+  JsonObject toJson() => <String, Object?>{
+        'id': id,
+        'x': x,
+        'y': y,
+        'w': w,
+        'h': h,
+        if (z != null && z!.isFinite) 'z': z,
+        'data': data,
+      };
+
+  /// Layer order actually used: explicit [z] or 100.
+  double get effectiveZ => (z != null && z!.isFinite) ? z! : 100;
+
+  @override
+  String toString() => 'ArPatchImage($id, $x, $y, ${w}x$h, data: $data)';
+}
+
+/// Embedded bytes of one button attachment: an entry of the
+/// program's `attachmentData` map, e.g.
+/// `"attachment_01": {"mime": "application/pdf",
+/// "base64": "..."}`. The app stores `image/png` /
+/// `image/jpeg` (the patch-image import policy) for image
+/// buttons and `application/pdf` (the file as-is) for PDF
+/// buttons. Hand-written files may hold other mimes; opening
+/// such a button reports the unsupported type instead of
+/// failing the load.
+class ArAttachmentData {
+  String mime;
+  String base64;
+
+  ArAttachmentData({this.mime = 'application/pdf', this.base64 = ''});
+
+  factory ArAttachmentData.fromJson(JsonObject json) => ArAttachmentData(
+        mime: jsonString(json, 'mime', 'application/pdf'),
+        base64: jsonString(json, 'base64'),
+      );
+
+  JsonObject toJson() => <String, Object?>{
+        'mime': mime,
+        'base64': base64,
+      };
+
+  /// Identity for de-duplication, as [ArImageData.sameContentAs]:
+  /// identical mime + identical base64 text is the same
+  /// embedded document.
+  bool sameContentAs(ArAttachmentData other) =>
+      mime == other.mime && base64 == other.base64;
+
+  @override
+  String toString() => 'ArAttachmentData($mime, ${base64.length} base64 chars)';
+}
+
+/// One button annotation on the patch canvas:
+/// `{"id": "btn_1", "x": 40, "y": 40, "w": 200, "h": 28,
+/// "z": 200.0, "label": "Show circuit diagram",
+/// "kind": "image", "data": "attachment_01",
+/// "fileName": "circuit.png"}` (`z` omitted when unset).
+///
+/// Clicking (double-click / context-menu Open in the app)
+/// opens the embedded document [data] keys into
+/// [ArProgram.attachmentData]: an image popup for
+/// [kind] `image`, a document tab for [kind] `pdf`. Several
+/// buttons can share one embedded copy. [fileName] is the
+/// original file's name, kept for display and for the
+/// extracted temp file when printing/opening externally.
+/// Coordinates/size are patch units like object boxes.
+/// Buttons are annotation only: the sketch generator and
+/// validation ignore them entirely.
+class ArPatchButton {
+  /// [kind] value for an image button.
+  static const String kindImage = 'image';
+
+  /// [kind] value for a PDF button.
+  static const String kindPdf = 'pdf';
+
+  String id;
+  int x;
+  int y;
+  int w;
+  int h;
+
+  /// Explicit layer order, or null for the button default
+  /// (200, level with object boxes but drawn/hit-tested on
+  /// top of them at equal z; see [ArLayerKind.button]).
+  double? z;
+
+  /// Text drawn on the button.
+  String label;
+
+  /// [kindImage] or [kindPdf]. Any other value (hand-edited
+  /// file) is preserved on save and treated as an image
+  /// button by [isPdf] being false; the app reports the
+  /// attachment's mime when it cannot open it.
+  String kind;
+
+  /// Key into [ArProgram.attachmentData].
+  String data;
+
+  /// Original file name of the embedded document.
+  String fileName;
+
+  ArPatchButton({
+    this.id = '',
+    this.x = 0,
+    this.y = 0,
+    this.w = 200,
+    this.h = 28,
+    this.z,
+    this.label = '',
+    this.kind = kindImage,
+    this.data = '',
+    this.fileName = '',
+  });
+
+  factory ArPatchButton.fromJson(JsonObject json) => ArPatchButton(
+        id: jsonString(json, 'id'),
+        x: jsonInt(json, 'x'),
+        y: jsonInt(json, 'y'),
+        w: jsonInt(json, 'w', 200),
+        h: jsonInt(json, 'h', 28),
+        z: jsonDoubleOrNull(json, 'z'),
+        label: jsonString(json, 'label'),
+        kind: jsonString(json, 'kind', kindImage),
+        data: jsonString(json, 'data'),
+        fileName: jsonString(json, 'fileName'),
+      );
+
+  /// Keys in spec order: id, x, y, w, h, z (when set),
+  /// label, kind, data, fileName.
+  JsonObject toJson() => <String, Object?>{
+        'id': id,
+        'x': x,
+        'y': y,
+        'w': w,
+        'h': h,
+        if (z != null && z!.isFinite) 'z': z,
+        'label': label,
+        'kind': kind,
+        'data': data,
+        'fileName': fileName,
+      };
+
+  bool get isPdf => kind == kindPdf;
+
+  /// Layer order actually used: explicit [z] or 200.
+  double get effectiveZ => (z != null && z!.isFinite) ? z! : 200;
+
+  @override
+  String toString() =>
+      'ArPatchButton($id, $x, $y, ${w}x$h, $kind, "$label", data: $data)';
 }
 
 /// A whole patch: `JsonARProgram`, the content of a `.ard` (patch) or
@@ -493,16 +843,43 @@ class ArProgram {
   List<ArConnection> connections;
   List<ArComment> comments;
 
+  /// Placed images, in list order (the layer-order tie-break).
+  List<ArPatchImage> images;
+
+  /// Embedded image bytes by key (`image_01`, ...). Entries
+  /// no placed image references, and duplicate-content
+  /// entries, are pruned/merged by [toJson]; see there.
+  Map<String, ArImageData> imageData;
+
+  /// Button annotations, in list order (the layer-order
+  /// tie-break).
+  List<ArPatchButton> buttons;
+
+  /// Embedded button documents by key (`attachment_01`,
+  /// ...). Pruned/merged by [toJson] exactly like
+  /// [imageData].
+  Map<String, ArAttachmentData> attachmentData;
+
   ArProgram({
     List<ArInstance>? instances,
     List<ArConnection>? connections,
     List<ArComment>? comments,
+    List<ArPatchImage>? images,
+    Map<String, ArImageData>? imageData,
+    List<ArPatchButton>? buttons,
+    Map<String, ArAttachmentData>? attachmentData,
   })  : instances = instances ?? <ArInstance>[],
         connections = connections ?? <ArConnection>[],
-        comments = comments ?? <ArComment>[];
+        comments = comments ?? <ArComment>[],
+        images = images ?? <ArPatchImage>[],
+        imageData = imageData ?? <String, ArImageData>{},
+        buttons = buttons ?? <ArPatchButton>[],
+        attachmentData = attachmentData ?? <String, ArAttachmentData>{};
 
   /// Missing/null lists become empty, as in
-  /// `JsonProgramLoader.parseJsonARProgram`.
+  /// `JsonProgramLoader.parseJsonARProgram`. `images` /
+  /// `imageData` / `buttons` / `attachmentData` are missing
+  /// in old files and load empty.
   factory ArProgram.fromJson(JsonObject json) => ArProgram(
         instances:
             jsonObjectList(json, 'instances').map(ArInstance.fromJson).toList(),
@@ -511,13 +888,526 @@ class ArProgram {
             .toList(),
         comments:
             jsonObjectList(json, 'comments').map(ArComment.fromJson).toList(),
+        images:
+            jsonObjectList(json, 'images').map(ArPatchImage.fromJson).toList(),
+        imageData: _imageDataFromJson(json['imageData']),
+        buttons: jsonObjectList(json, 'buttons')
+            .map(ArPatchButton.fromJson)
+            .toList(),
+        attachmentData: _attachmentDataFromJson(json['attachmentData']),
       );
 
-  JsonObject toJson() => <String, Object?>{
-        'instances': instances.map((i) => i.toJson()).toList(),
-        'connections': connections.map((c) => c.toJson()).toList(),
-        'comments': comments.map((c) => c.toJson()).toList(),
+  /// The `imageData` map. Missing/null is empty; a non-object
+  /// value or a non-object entry is a file-format error
+  /// (strict field types, as elsewhere); a null entry becomes
+  /// an empty entry, matching the null-element handling of
+  /// [jsonObjectList].
+  static Map<String, ArImageData> _imageDataFromJson(Object? raw) {
+    if (raw == null) return <String, ArImageData>{};
+    if (raw is! Map) {
+      throw FormatException('field "imageData" must be an object: $raw');
+    }
+    final result = <String, ArImageData>{};
+    for (final entry in raw.entries) {
+      final key = entry.key;
+      if (key is! String) {
+        throw FormatException('field "imageData" must have string keys');
+      }
+      final value = entry.value;
+      if (value == null) {
+        result[key] = ArImageData();
+      } else if (value is Map) {
+        result[key] = ArImageData.fromJson(value.cast<String, Object?>());
+      } else {
+        throw FormatException('field "imageData" must contain objects: $value');
+      }
+    }
+    return result;
+  }
+
+  /// The `attachmentData` map; same rules as
+  /// [_imageDataFromJson].
+  static Map<String, ArAttachmentData> _attachmentDataFromJson(Object? raw) {
+    if (raw == null) return <String, ArAttachmentData>{};
+    if (raw is! Map) {
+      throw FormatException('field "attachmentData" must be an object: $raw');
+    }
+    final result = <String, ArAttachmentData>{};
+    for (final entry in raw.entries) {
+      final key = entry.key;
+      if (key is! String) {
+        throw FormatException('field "attachmentData" must have string keys');
+      }
+      final value = entry.value;
+      if (value == null) {
+        result[key] = ArAttachmentData();
+      } else if (value is Map) {
+        result[key] = ArAttachmentData.fromJson(value.cast<String, Object?>());
+      } else {
+        throw FormatException(
+            'field "attachmentData" must contain objects: $value');
+      }
+    }
+    return result;
+  }
+
+  /// Canonical JSON. Key order: instances, connections,
+  /// comments, then images (only when there are placed
+  /// images), buttons (only when there are buttons),
+  /// imageData (only with images) and attachmentData (only
+  /// with buttons) LAST, so the bulky base64 sits at the end
+  /// of the file. With no images and no buttons none of the
+  /// four keys is written and the output is byte-identical
+  /// to the pre-image format. The written `imageData` /
+  /// `attachmentData` are canonicalised alike: entries no
+  /// placement/button references are dropped, and entries
+  /// with identical mime+base64 are merged into the first
+  /// such key (references to a merged key are rewritten to
+  /// it in the output; the in-memory program is not
+  /// mutated). A placement/button whose `data` key has no
+  /// entry is kept as-is (it renders/opens as a placeholder),
+  /// so a hand-edited file round-trips instead of losing it.
+  JsonObject toJson() {
+    final json = <String, Object?>{
+      'instances': instances.map((i) => i.toJson()).toList(),
+      'connections': connections.map((c) => c.toJson()).toList(),
+      'comments': comments.map((c) => c.toJson()).toList(),
+    };
+    if (images.isEmpty && buttons.isEmpty) return json;
+    final imageKeys = _canonicalDataKeys<ArImageData>(
+      [for (final image in images) image.data],
+      imageData,
+      (a, b) => a.sameContentAs(b),
+    );
+    final attachmentKeys = _canonicalDataKeys<ArAttachmentData>(
+      [for (final button in buttons) button.data],
+      attachmentData,
+      (a, b) => a.sameContentAs(b),
+    );
+    if (images.isNotEmpty) {
+      json['images'] = <Object?>[
+        for (final image in images)
+          (ArPatchImage(
+            id: image.id,
+            x: image.x,
+            y: image.y,
+            w: image.w,
+            h: image.h,
+            z: image.z,
+            data: imageKeys.canonicalKey[image.data] ?? image.data,
+          )).toJson(),
+      ];
+    }
+    if (buttons.isNotEmpty) {
+      json['buttons'] = <Object?>[
+        for (final button in buttons)
+          (ArPatchButton(
+            id: button.id,
+            x: button.x,
+            y: button.y,
+            w: button.w,
+            h: button.h,
+            z: button.z,
+            label: button.label,
+            kind: button.kind,
+            data: attachmentKeys.canonicalKey[button.data] ?? button.data,
+            fileName: button.fileName,
+          )).toJson(),
+      ];
+    }
+    if (images.isNotEmpty) {
+      json['imageData'] = <String, Object?>{
+        for (final entry in imageKeys.kept.entries)
+          entry.key: entry.value.toJson(),
       };
+    }
+    if (buttons.isNotEmpty) {
+      json['attachmentData'] = <String, Object?>{
+        for (final entry in attachmentKeys.kept.entries)
+          entry.key: entry.value.toJson(),
+      };
+    }
+    return json;
+  }
+
+  /// Canonicalisation shared by `imageData` and
+  /// `attachmentData`: given the referenced keys in order and
+  /// the stored entries, the kept entries (first key per
+  /// distinct content, unreferenced dropped) and the
+  /// old-key -> kept-key rewrite for merged duplicates.
+  static ({Map<String, String> canonicalKey, Map<String, T> kept})
+      _canonicalDataKeys<T>(
+    List<String> referencedKeys,
+    Map<String, T> entries,
+    bool Function(T a, T b) sameContent,
+  ) {
+    final canonicalKey = <String, String>{};
+    final kept = <String, T>{};
+    for (final key in referencedKeys) {
+      final data = entries[key];
+      if (data == null || canonicalKey.containsKey(key)) continue;
+      String? duplicateOf;
+      for (final entry in kept.entries) {
+        if (sameContent(entry.value, data)) {
+          duplicateOf = entry.key;
+          break;
+        }
+      }
+      if (duplicateOf != null) {
+        canonicalKey[key] = duplicateOf;
+      } else {
+        canonicalKey[key] = key;
+        kept[key] = data;
+      }
+    }
+    return (canonicalKey: canonicalKey, kept: kept);
+  }
+
+  /// Every drawable element in drawing order (back to front):
+  /// effective z, then kind (wires, images, comments, object
+  /// boxes, buttons), then index within its list. Hit-testing
+  /// walks
+  /// this list in reverse so the topmost element wins.
+  List<ArLayerItem> layerOrder() {
+    final items = <ArLayerItem>[
+      for (var i = 0; i < connections.length; i++)
+        ArLayerItem(
+          kind: ArLayerKind.connection,
+          index: i,
+          effectiveZ: connections[i].effectiveZ,
+          connection: connections[i],
+        ),
+      for (var i = 0; i < images.length; i++)
+        ArLayerItem(
+          kind: ArLayerKind.image,
+          index: i,
+          effectiveZ: images[i].effectiveZ,
+          image: images[i],
+        ),
+      for (var i = 0; i < comments.length; i++)
+        ArLayerItem(
+          kind: ArLayerKind.comment,
+          index: i,
+          effectiveZ: comments[i].effectiveZ,
+          comment: comments[i],
+        ),
+      for (var i = 0; i < instances.length; i++)
+        ArLayerItem(
+          kind: ArLayerKind.instance,
+          index: i,
+          effectiveZ: instances[i].effectiveZ,
+          instance: instances[i],
+        ),
+      for (var i = 0; i < buttons.length; i++)
+        ArLayerItem(
+          kind: ArLayerKind.button,
+          index: i,
+          effectiveZ: buttons[i].effectiveZ,
+          button: buttons[i],
+        ),
+    ];
+    items.sort((a, b) {
+      final byZ = a.effectiveZ.compareTo(b.effectiveZ);
+      if (byZ != 0) return byZ;
+      final byKind = a.kind.index.compareTo(b.kind.index);
+      if (byKind != 0) return byKind;
+      return a.index.compareTo(b.index);
+    });
+    return items;
+  }
+
+  double? _zOf(ArLayerRef ref) => switch (ref.kind) {
+        ArLayerKind.connection => connections[ref.index].z,
+        ArLayerKind.image => images[ref.index].z,
+        ArLayerKind.comment => comments[ref.index].z,
+        ArLayerKind.instance => instances[ref.index].z,
+        ArLayerKind.button => buttons[ref.index].z,
+      };
+
+  void _setZ(ArLayerRef ref, double? z) {
+    // Canonical form: a z equal to the kind default is stored
+    // unset (null), so reordering back to the default layer
+    // does not leave a redundant field in the file.
+    final value = (z != null && z == ref.kind.defaultZ) ? null : z;
+    switch (ref.kind) {
+      case ArLayerKind.connection:
+        connections[ref.index].z = value;
+      case ArLayerKind.image:
+        images[ref.index].z = value;
+      case ArLayerKind.comment:
+        comments[ref.index].z = value;
+      case ArLayerKind.instance:
+        instances[ref.index].z = value;
+      case ArLayerKind.button:
+        buttons[ref.index].z = value;
+    }
+  }
+
+  bool _isValidRef(ArLayerRef ref) => switch (ref.kind) {
+        ArLayerKind.connection =>
+          ref.index >= 0 && ref.index < connections.length,
+        ArLayerKind.image => ref.index >= 0 && ref.index < images.length,
+        ArLayerKind.comment => ref.index >= 0 && ref.index < comments.length,
+        ArLayerKind.instance => ref.index >= 0 && ref.index < instances.length,
+        ArLayerKind.button => ref.index >= 0 && ref.index < buttons.length,
+      };
+
+  /// Apply a layer-order operation to [selected] elements
+  /// (any mix of wires/images/comments/object boxes/buttons;
+  /// the
+  /// selection's internal relative order is preserved).
+  /// Returns true when the order changed.
+  ///
+  /// Semantics: bring-to-front / send-to-back move the whole
+  /// selection above/below everything else; bring-forward /
+  /// send-backward move each selected element one step in the
+  /// total [layerOrder] (a contiguous block swaps with the
+  /// single element beyond it). Already-front/back selections
+  /// are a no-op (no z churn).
+  ///
+  /// Only the selected elements' `z` values are rewritten
+  /// when values exist that realise the new order (the usual
+  /// case: front = max+1..., forward = between the neighbours
+  /// it swapped past). When the neighbours share one effective
+  /// z (e.g. stepping one default-z box past another), no
+  /// single value fits between them, so every element is
+  /// renumbered to spaced explicit values (10, 20, ...) in
+  /// the new order. Element lists themselves never reorder,
+  /// so indices (and selections) stay valid.
+  bool applyZOrder(List<ArLayerRef> selected, ZOrderAction action) {
+    final chosen = <ArLayerRef>{
+      for (final ref in selected)
+        if (_isValidRef(ref)) ref,
+    };
+    if (chosen.isEmpty) return false;
+    final current = layerOrder();
+    if (chosen.length >= current.length) return false;
+    final isChosen = <ArLayerRef, bool>{
+      for (final item in current) item.ref: chosen.contains(item.ref),
+    };
+    final desired = List<ArLayerItem>.of(current);
+    switch (action) {
+      case ZOrderAction.bringToFront:
+        desired
+          ..removeWhere((item) => isChosen[item.ref]!)
+          ..addAll(current.where((item) => isChosen[item.ref]!));
+      case ZOrderAction.sendToBack:
+        desired
+          ..removeWhere((item) => isChosen[item.ref]!)
+          ..insertAll(0, current.where((item) => isChosen[item.ref]!));
+      case ZOrderAction.bringForward:
+        // Top-down, so a contiguous block swaps with the one
+        // element above it and non-contiguous selections each
+        // step once.
+        for (var i = desired.length - 2; i >= 0; i--) {
+          if (isChosen[desired[i].ref]! && !isChosen[desired[i + 1].ref]!) {
+            final tmp = desired[i];
+            desired[i] = desired[i + 1];
+            desired[i + 1] = tmp;
+          }
+        }
+      case ZOrderAction.sendBackward:
+        for (var i = 1; i < desired.length; i++) {
+          if (isChosen[desired[i].ref]! && !isChosen[desired[i - 1].ref]!) {
+            final tmp = desired[i];
+            desired[i] = desired[i - 1];
+            desired[i - 1] = tmp;
+          }
+        }
+    }
+    var unchanged = true;
+    for (var i = 0; i < current.length; i++) {
+      if (current[i].ref != desired[i].ref) {
+        unchanged = false;
+        break;
+      }
+    }
+    if (unchanged) return false;
+
+    // Try to realise the desired order by rewriting only the
+    // selected elements' z: each maximal run of selected
+    // elements in the desired order must land strictly
+    // between the effective z of the unselected neighbours
+    // around it (open-ended at the front/back).
+    final assignments = <ArLayerRef, double>{};
+    var feasible = true;
+    var i = 0;
+    while (i < desired.length && feasible) {
+      if (!isChosen[desired[i].ref]!) {
+        i++;
+        continue;
+      }
+      var j = i;
+      while (j < desired.length && isChosen[desired[j].ref]!) {
+        j++;
+      }
+      final run = desired.sublist(i, j);
+      final lower = i > 0 ? desired[i - 1].effectiveZ : null;
+      final upper = j < desired.length ? desired[j].effectiveZ : null;
+      final values = _zValuesBetween(lower, upper, run.length);
+      if (values == null) {
+        feasible = false;
+        break;
+      }
+      for (var k = 0; k < run.length; k++) {
+        assignments[run[k].ref] = values[k];
+      }
+      i = j;
+    }
+    if (feasible) {
+      // Verify with the real sort (kind/index tie-breaks and
+      // float rounding could still spoil a tight interval).
+      final saved = <ArLayerRef, double?>{
+        for (final ref in assignments.keys) ref: _zOf(ref),
+      };
+      assignments.forEach(_setZ);
+      final realised = layerOrder();
+      var ok = realised.length == desired.length;
+      for (var k = 0; ok && k < desired.length; k++) {
+        if (realised[k].ref != desired[k].ref) ok = false;
+      }
+      if (ok) return true;
+      saved.forEach(_setZ);
+    }
+    // Renumber everything to spaced explicit values in the
+    // desired order. A value landing on a kind default is
+    // stored unset by _setZ, which keeps the same effective
+    // z and therefore the same order.
+    for (var k = 0; k < desired.length; k++) {
+      _setZ(desired[k].ref, (k + 1) * 10.0);
+    }
+    return true;
+  }
+
+  /// Set the whole layer order at once (the Layers tab's
+  /// drag-and-drop): [frontToBack] must name every drawable
+  /// element exactly once, frontmost first. Returns true when
+  /// the order changed.
+  ///
+  /// A changed order normalizes every element's `z` to spaced
+  /// values in the new order -- back to front 10, 20, 30, ... --
+  /// so the list order and the effective-z order agree exactly,
+  /// with no reliance on the kind/index tie-breaks. A value
+  /// landing on a kind default is stored unset (see [_setZ]),
+  /// which keeps the same effective z. Dropping an element
+  /// back where it started is a no-op: no z churn, even when
+  /// the current values are not normalized. An argument that
+  /// is not a permutation of all elements (missing, duplicated
+  /// or out-of-range refs -- e.g. the patch changed under a
+  /// drag) is rejected whole and changes nothing. Element
+  /// lists themselves never reorder, so indices (and
+  /// selections) stay valid.
+  bool reorderLayers(List<ArLayerRef> frontToBack) {
+    final current = layerOrder();
+    if (frontToBack.length != current.length) return false;
+    final seen = <ArLayerRef>{};
+    for (final ref in frontToBack) {
+      if (!_isValidRef(ref) || !seen.add(ref)) return false;
+    }
+    var unchanged = true;
+    for (var i = 0; i < current.length; i++) {
+      if (frontToBack[i] != current[current.length - 1 - i].ref) {
+        unchanged = false;
+        break;
+      }
+    }
+    if (unchanged) return false;
+    // frontToBack reversed is back-to-front: assign 10, 20, ...
+    for (var i = 0; i < frontToBack.length; i++) {
+      _setZ(frontToBack[frontToBack.length - 1 - i], (i + 1) * 10.0);
+    }
+    return true;
+  }
+
+  /// [count] strictly increasing values strictly between
+  /// [lower] and [upper] (either may be null for open-ended),
+  /// or null when floating point cannot represent them
+  /// (neighbours too close / magnitudes too large).
+  static List<double>? _zValuesBetween(
+      double? lower, double? upper, int count) {
+    final values = <double>[];
+    if (lower == null && upper == null) return null;
+    if (upper == null) {
+      for (var k = 0; k < count; k++) {
+        values.add(lower! + 1 + k);
+      }
+    } else if (lower == null) {
+      for (var k = 0; k < count; k++) {
+        values.add(upper - count + k);
+      }
+    } else {
+      if (!(upper > lower)) return null;
+      for (var k = 0; k < count; k++) {
+        values.add(lower + (upper - lower) * (k + 1) / (count + 1));
+      }
+    }
+    var previous = lower ?? double.negativeInfinity;
+    for (final v in values) {
+      if (!v.isFinite || !(v > previous)) return null;
+      if (upper != null && !(v < upper)) return null;
+      previous = v;
+    }
+    return values;
+  }
+
+  /// A fresh placed-image id (`img_1`, `img_2`, ... smallest
+  /// unused), for insert/copy/paste/duplicate.
+  String generateImageId() {
+    final used = images.map((image) => image.id).toSet();
+    var n = 1;
+    while (used.contains('img_$n')) {
+      n++;
+    }
+    return 'img_$n';
+  }
+
+  /// Store [data] in [imageData], reusing the existing key
+  /// when identical content (same mime + base64) is already
+  /// stored, else under the smallest unused `image_NN` key.
+  /// Returns the key a placement should reference.
+  String addImageData(ArImageData data) {
+    for (final entry in imageData.entries) {
+      if (entry.value.sameContentAs(data)) return entry.key;
+    }
+    var n = 1;
+    String key;
+    do {
+      key = 'image_${n.toString().padLeft(2, '0')}';
+      n++;
+    } while (imageData.containsKey(key));
+    imageData[key] = data;
+    return key;
+  }
+
+  /// A fresh button id (`btn_1`, `btn_2`, ... smallest
+  /// unused), for insert/copy/paste/duplicate.
+  String generateButtonId() {
+    final used = buttons.map((button) => button.id).toSet();
+    var n = 1;
+    while (used.contains('btn_$n')) {
+      n++;
+    }
+    return 'btn_$n';
+  }
+
+  /// Store [data] in [attachmentData], reusing the existing
+  /// key when identical content (same mime + base64) is
+  /// already stored, else under the smallest unused
+  /// `attachment_NN` key. Returns the key a button should
+  /// reference.
+  String addAttachmentData(ArAttachmentData data) {
+    for (final entry in attachmentData.entries) {
+      if (entry.value.sameContentAs(data)) return entry.key;
+    }
+    var n = 1;
+    String key;
+    do {
+      key = 'attachment_${n.toString().padLeft(2, '0')}';
+      n++;
+    } while (attachmentData.containsKey(key));
+    attachmentData[key] = data;
+    return key;
+  }
 
   /// Compact JSON form (undo snapshots, dirty checks). Not the
   /// on-disk format; see [saveFile] for that.

@@ -14,17 +14,17 @@
 			"boxText": "loadbang"
 		},
 		{
-			"instanceName": "\u003d\u003d_0",
-			"className": "\u003d\u003d",
+			"instanceName": "==_0",
+			"className": "==",
 			"x": 491,
-			"y": 473,
+			"y": 543,
 			"w": 48,
 			"h": 16,
 			"numOfInlets": 2,
 			"numOfOutlets": 1,
 			"args": [],
 			"valid": true,
-			"boxText": "\u003d\u003d"
+			"boxText": "=="
 		},
 		{
 			"instanceName": "symbol_0",
@@ -66,7 +66,7 @@
 			"instanceName": "+_0",
 			"className": "+",
 			"x": 437,
-			"y": 473,
+			"y": 543,
 			"w": 40,
 			"h": 16,
 			"numOfInlets": 2,
@@ -170,23 +170,23 @@
 			"boxText": "serial_println \"y\""
 		},
 		{
-			"instanceName": "\u0026\u0026_0",
-			"className": "\u0026\u0026",
+			"instanceName": "&&_0",
+			"className": "&&",
 			"x": 1,
-			"y": 455,
+			"y": 525,
 			"w": 48,
 			"h": 16,
 			"numOfInlets": 2,
 			"numOfOutlets": 1,
 			"args": [],
 			"valid": true,
-			"boxText": "\u0026\u0026"
+			"boxText": "&&"
 		},
 		{
 			"instanceName": "serial_println_2",
 			"className": "serial_println",
-			"x": 0,
-			"y": 501,
+			"x": 1,
+			"y": 571,
 			"w": 216,
 			"h": 16,
 			"numOfInlets": 3,
@@ -194,11 +194,11 @@
 			"args": [
 				{
 					"type": "STRING",
-					"value": "\"x \u0026\u0026 y\""
+					"value": "\"x && y\""
 				}
 			],
 			"valid": true,
-			"boxText": "serial_println \"x \u0026\u0026 y\""
+			"boxText": "serial_println \"x && y\""
 		},
 		{
 			"instanceName": "serial_0",
@@ -256,8 +256,8 @@
 		{
 			"instanceName": "||_0",
 			"className": "||",
-			"x": 221,
-			"y": 457,
+			"x": 252,
+			"y": 527,
 			"w": 48,
 			"h": 16,
 			"numOfInlets": 2,
@@ -291,8 +291,8 @@
 		{
 			"instanceName": "serial_println_3",
 			"className": "serial_println",
-			"x": 221,
-			"y": 501,
+			"x": 252,
+			"y": 571,
 			"w": 216,
 			"h": 16,
 			"numOfInlets": 3,
@@ -318,10 +318,20 @@
 			"src": "trigger_0",
 			"outletNo": 1,
 			"dest": "random_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					126.0,
+					238.0
+				],
+				[
+					7.0,
+					238.0
+				]
+			]
 		},
 		{
-			"src": "\u0026\u0026_0",
+			"src": "&&_0",
 			"outletNo": 0,
 			"dest": "serial_println_2",
 			"inletNo": 0
@@ -330,13 +340,42 @@
 			"src": "trigger_0",
 			"outletNo": 0,
 			"dest": "random_1",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					8.0,
+					225.0
+				],
+				[
+					199.0,
+					225.0
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "trigger_1",
 			"outletNo": 1,
 			"dest": "||_0",
-			"inletNo": 1
+			"inletNo": 1,
+			"points": [
+				[
+					317.0,
+					330
+				],
+				[
+					334.4,
+					330
+				],
+				[
+					334.4,
+					513
+				],
+				[
+					298.4,
+					513
+				]
+			]
 		},
 		{
 			"src": "||_0",
@@ -348,7 +387,18 @@
 			"src": "trigger_1",
 			"outletNo": 0,
 			"dest": "int_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					199.0,
+					329.0
+				],
+				[
+					7.0,
+					329.0
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "loadbang_0",
@@ -366,13 +416,34 @@
 			"src": "trigger_2",
 			"outletNo": 0,
 			"dest": "||_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					6.0,
+					419.0
+				],
+				[
+					256.0,
+					419.0
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "serial_println_0",
 			"outletNo": 0,
 			"dest": "int_0",
-			"inletNo": 1
+			"inletNo": 1,
+			"points": [
+				[
+					7,
+					299.0
+				],
+				[
+					57.8,
+					299.0
+				]
+			]
 		},
 		{
 			"src": "random_0",
@@ -383,14 +454,35 @@
 		{
 			"src": "trigger_2",
 			"outletNo": 1,
-			"dest": "\u0026\u0026_0",
-			"inletNo": 0
+			"dest": "&&_0",
+			"inletNo": 0,
+			"points": [
+				[
+					124.0,
+					437.0
+				],
+				[
+					5.0,
+					437.0
+				]
+			]
 		},
 		{
 			"src": "trigger_1",
 			"outletNo": 1,
-			"dest": "\u0026\u0026_0",
-			"inletNo": 1
+			"dest": "&&_0",
+			"inletNo": 1,
+			"points": [
+				[
+					317.0,
+					455.0
+				],
+				[
+					47.4,
+					455.0
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "symbol_0",
@@ -402,7 +494,17 @@
 			"src": "int_0",
 			"outletNo": 0,
 			"dest": "trigger_2",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					7,
+					368.0
+				],
+				[
+					6,
+					368.0
+				]
+			]
 		},
 		{
 			"src": "metro_0",
@@ -425,7 +527,7 @@
 		{
 			"x": 6,
 			"y": 42,
-			"comment": "The logical operator objects perform logical operations and output the result: 0 (false) or 1 (true).\nCurrently, two logical operator objects are provided: \u0026\u0026 and ||. The \u0026\u0026 operator performs the logical AND\noperation and outputs 0 if either operand is 0, and 1 if both operands are non-zero.",
+			"comment": "The logical operator objects perform logical operations and output the result: 0 (false) or 1 (true).\nCurrently, two logical operator objects are provided: && and ||. The && operator performs the logical AND\noperation and outputs 0 if either operand is 0, and 1 if both operands are non-zero.",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,

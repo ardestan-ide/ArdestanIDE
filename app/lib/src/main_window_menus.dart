@@ -67,15 +67,50 @@ extension _MainWindowMenus on _MainWindowState {
     // Patch-oriented actions are disabled on a text tab, where
     // they would mutate the invisible placeholder program (H9).
     final patchActive = c.hasDocuments && !c.active.isText;
+    // Print / Open Externally act on the active PDF tab's
+    // embedded document, so they are enabled only there.
+    final pdfActive = _pdfTabActive;
     return MenuBar(
       children: [
         SubmenuButton(
           menuChildren: [
             _item('New Patch', '$mod+N', _newPatch),
             const Divider(height: 1),
+            // Recent / example projects open whole projects,
+            // so they live in File (like Arduino IDE), nested
+            // so they do not stretch the menu itself.
+            SubmenuButton(
+              menuChildren: [
+                if (app.settings.recentProjects.isEmpty)
+                  _item('(No Recent Projects)', null, null, enabled: false)
+                else
+                  for (final recent in app.settings.recentProjects)
+                    _item(
+                      recent.split(RegExp(r'[/\\]')).last,
+                      null,
+                      () => _openProjectPath(recent),
+                    ),
+              ],
+              child: const Text('Recent Projects'),
+            ),
+            SubmenuButton(
+              menuChildren: [
+                for (final name in ArdestanAssets.exampleProjects.keys)
+                  _item(name, null, () => _openExampleProject(name)),
+              ],
+              child: const Text('Examples'),
+            ),
+            const Divider(height: 1),
             _item('Save', '$mod+S', _savePatch),
             _item('Save As', '$mod+Shift+S', _savePatchAs),
             _item('Export as PDF...', null, _exportPdf, enabled: patchActive),
+            _item('Print PDF', '$mod+P', _printActivePdf, enabled: pdfActive),
+            _item(
+              'Open PDF Externally',
+              null,
+              _openActivePdfExternally,
+              enabled: pdfActive,
+            ),
             _item('Close', '$mod+W', _closePatch),
             _item('Close All', '$mod+Shift+W', _closeAll),
             const Divider(height: 1),
@@ -139,22 +174,76 @@ extension _MainWindowMenus on _MainWindowState {
               () => _editAction(c.deleteSelected),
               enabled: patchActive && c.hasSelection,
             ),
+            _syncItem(
+              'Duplicate',
+              '$mod+D',
+              () => _editAction(c.duplicateSelected),
+              enabled:
+                  patchActive &&
+                  (c.selectedInstances.isNotEmpty ||
+                      c.selectedComments.isNotEmpty ||
+                      c.selectedImages.isNotEmpty ||
+                      c.selectedButtons.isNotEmpty),
+            ),
+            const Divider(height: 1),
+            _syncItem(
+              'Bring to Front',
+              '$mod+Shift+]',
+              () => _editAction(
+                () => c.applyZOrderToSelection(ZOrderAction.bringToFront),
+              ),
+              enabled: patchActive && c.hasSelection,
+            ),
+            _syncItem(
+              'Bring Forward',
+              '$mod+]',
+              () => _editAction(
+                () => c.applyZOrderToSelection(ZOrderAction.bringForward),
+              ),
+              enabled: patchActive && c.hasSelection,
+            ),
+            _syncItem(
+              'Send Backward',
+              '$mod+[',
+              () => _editAction(
+                () => c.applyZOrderToSelection(ZOrderAction.sendBackward),
+              ),
+              enabled: patchActive && c.hasSelection,
+            ),
+            _syncItem(
+              'Send to Back',
+              '$mod+Shift+[',
+              () => _editAction(
+                () => c.applyZOrderToSelection(ZOrderAction.sendToBack),
+              ),
+              enabled: patchActive && c.hasSelection,
+            ),
             const Divider(height: 1),
             _syncItem(
               'Zoom In',
               '$mod+=',
-              () => c.zoomIn(
-                Offset(app.canvasSize.width / 2, app.canvasSize.height / 2),
-              ),
-              enabled: patchActive,
+              () => pdfActive
+                  ? _pdfViewerController.zoomIn()
+                  : c.zoomIn(
+                      Offset(
+                        app.canvasSize.width / 2,
+                        app.canvasSize.height / 2,
+                      ),
+                    ),
+              enabled: patchActive || pdfActive,
             ),
             _syncItem(
               'Zoom Out',
               '$mod+-',
-              () => c.zoomOut(
-                Offset(app.canvasSize.width / 2, app.canvasSize.height / 2),
-              ),
-              enabled: patchActive,
+              () => pdfActive
+                  ? _pdfViewerController.zoomOut()
+                  : c.zoomOut(
+                      Offset(
+                        app.canvasSize.width / 2,
+                        app.canvasSize.height / 2,
+                      ),
+                    ),
+              enabled: patchActive || pdfActive,
             ),
           ],
           child: const Text('Edit'),
@@ -166,6 +255,24 @@ extension _MainWindowMenus on _MainWindowState {
               'Comment Box',
               '$mod+2',
               _putCommentBox,
+              enabled: patchActive,
+            ),
+            _item(
+              'Insert Image...',
+              '$mod+3',
+              _insertImage,
+              enabled: patchActive,
+            ),
+            _item(
+              'Insert Button (Image)...',
+              null,
+              () => _insertButton(ArPatchButton.kindImage),
+              enabled: patchActive,
+            ),
+            _item(
+              'Insert Button (PDF)...',
+              null,
+              () => _insertButton(ArPatchButton.kindPdf),
               enabled: patchActive,
             ),
           ],
@@ -188,13 +295,6 @@ extension _MainWindowMenus on _MainWindowState {
             const Divider(height: 1),
             _item('New Project', '$mod+Shift+N', _newProject),
             _item('Open Project', '$mod+O', _openProjectDialog),
-            // Recent projects (L5: maintained but never shown).
-            for (final recent in app.settings.recentProjects)
-              _item(
-                'Recent: ${recent.split(RegExp(r'[/\\]')).last}',
-                null,
-                () => _openProjectPath(recent),
-              ),
             _item(
               'Close Project',
               null,
@@ -295,6 +395,7 @@ extension _MainWindowMenus on _MainWindowState {
         LogicalKeyboardKey.keyB,
         LogicalKeyboardKey.keyR,
         LogicalKeyboardKey.keyW,
+        LogicalKeyboardKey.keyP,
         LogicalKeyboardKey.keyQ,
         LogicalKeyboardKey.keyN,
         LogicalKeyboardKey.keyO,
@@ -302,6 +403,7 @@ extension _MainWindowMenus on _MainWindowState {
         LogicalKeyboardKey.tab,
         LogicalKeyboardKey.digit1,
         LogicalKeyboardKey.digit2,
+        LogicalKeyboardKey.digit3,
       };
       // Ctrl+Tab cycles tabs on macOS too, where Ctrl is not
       // the menu modifier.
@@ -388,6 +490,11 @@ extension _MainWindowMenus on _MainWindowState {
       run(_savePatchAs);
     } else if (key == LogicalKeyboardKey.keyS) {
       run(_savePatch);
+    } else if (key == LogicalKeyboardKey.keyP) {
+      // Print the active PDF tab's document; on other tabs
+      // Ctrl+P keeps its previous (unhandled) behaviour.
+      if (!_pdfTabActive) return false;
+      run(_printActivePdf);
     } else if (key == LogicalKeyboardKey.keyW && shift) {
       run(_closeAll);
     } else if (key == LogicalKeyboardKey.keyW) {
@@ -410,13 +517,34 @@ extension _MainWindowMenus on _MainWindowState {
       _editAction(c.paste);
     } else if (key == LogicalKeyboardKey.equal) {
       // Java Zoom In accelerator is '=' only (no numpad '+').
-      c.zoomIn(Offset(app.canvasSize.width / 2, app.canvasSize.height / 2));
+      // On a PDF tab it zooms the PDF instead of the patch.
+      if (_pdfTabActive) {
+        _pdfViewerController.zoomIn();
+      } else {
+        c.zoomIn(Offset(app.canvasSize.width / 2, app.canvasSize.height / 2));
+      }
     } else if (key == LogicalKeyboardKey.minus) {
-      c.zoomOut(Offset(app.canvasSize.width / 2, app.canvasSize.height / 2));
+      if (_pdfTabActive) {
+        _pdfViewerController.zoomOut();
+      } else {
+        c.zoomOut(Offset(app.canvasSize.width / 2, app.canvasSize.height / 2));
+      }
     } else if (key == LogicalKeyboardKey.digit1) {
       run(_putObjectBox);
     } else if (key == LogicalKeyboardKey.digit2) {
       run(_putCommentBox);
+    } else if (key == LogicalKeyboardKey.digit3) {
+      run(_insertImage);
+    } else if (key == LogicalKeyboardKey.keyD) {
+      _editAction(c.duplicateSelected);
+    } else if (key == LogicalKeyboardKey.bracketRight && shift) {
+      _editAction(() => c.applyZOrderToSelection(ZOrderAction.bringToFront));
+    } else if (key == LogicalKeyboardKey.bracketRight) {
+      _editAction(() => c.applyZOrderToSelection(ZOrderAction.bringForward));
+    } else if (key == LogicalKeyboardKey.bracketLeft && shift) {
+      _editAction(() => c.applyZOrderToSelection(ZOrderAction.sendToBack));
+    } else if (key == LogicalKeyboardKey.bracketLeft) {
+      _editAction(() => c.applyZOrderToSelection(ZOrderAction.sendBackward));
     } else if (key == LogicalKeyboardKey.keyB) {
       run(() => _build(upload: false));
     } else if (key == LogicalKeyboardKey.keyR) {

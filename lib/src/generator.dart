@@ -130,10 +130,6 @@ class GeneratedSketch {
 
   /// The sketch name the main `<sketchName>.ino` file was generated for.
   final String? sketchName;
-
-  /// Content of the generated main sketch file, if present.
-  String? get mainSketch =>
-      sketchName == null ? null : files['$sketchName.ino'];
 }
 
 /// Generates an Arduino sketch from an Ardestan program.

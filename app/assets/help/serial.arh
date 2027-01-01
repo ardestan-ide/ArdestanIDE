@@ -184,7 +184,17 @@
 			"src": "string_1",
 			"outletNo": 0,
 			"dest": "serial_println_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					279,
+					294.0
+				],
+				[
+					108.0,
+					294.0
+				]
+			]
 		},
 		{
 			"src": "string_0",
@@ -202,7 +212,17 @@
 			"src": "metro_0",
 			"outletNo": 0,
 			"dest": "delay_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					108,
+					204.0
+				],
+				[
+					279.0,
+					204.0
+				]
+			]
 		}
 	],
 	"comments": [
@@ -239,7 +259,7 @@
 		{
 			"x": 3,
 			"y": 325,
-			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n    When the serial object receives a symbol:end, it stops the serial I/O.\n    Similarly, when it receives a symbol:start, it restarts the serial I/O.\n\nright inlet\n\n    When the serial object receives an integer value, it will be used as\n    the baud rate when the serial I/O begins (when the left inlet receives\n    a \u0027start\u0027 symbol).",
+			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n    When the serial object receives a symbol:end, it stops the serial I/O.\n    Similarly, when it receives a symbol:start, it restarts the serial I/O.\n\nright inlet\n\n    When the serial object receives an integer value, it will be used as\n    the baud rate when the serial I/O begins (when the left inlet receives\n    a 'start' symbol).",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,

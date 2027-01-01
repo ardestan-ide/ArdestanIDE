@@ -59,6 +59,15 @@ extension _ProjectOperations on _MainWindowState {
   Future<void> _newUserDefinedObject() async {
     _commitInlineEditing();
     final project = c.project;
+    if (project != null && project.readOnly) {
+      await _message(
+        'New User-Defined Object',
+        'This is a bundled example project (read-only). '
+            'Save a patch with Save As into your own project '
+            'first.',
+      );
+      return;
+    }
     if (project == null) {
       await _message(
         'New User-Defined Object',
@@ -450,10 +459,15 @@ extension _ProjectOperations on _MainWindowState {
 
   Future<void> _adoptProject(ArProject project) async {
     _projectGeneration++;
-    app.settings.addRecentProject(
-      project.projectFile?.path ??
-          '${project.dir.path}/${project.projectName}.arp',
-    );
+    // Bundled examples live in a temp extraction: never record
+    // them as recent / last project (they would reopen a stale
+    // temp copy, or a deleted one, on next startup).
+    if (!project.readOnly) {
+      app.settings.addRecentProject(
+        project.projectFile?.path ??
+            '${project.dir.path}/${project.projectName}.arp',
+      );
+    }
     c.setProject(project, <String>[]);
     await _registerProjectClasses();
     app.projectFileStamps = _scanProjectStamps();
@@ -540,6 +554,38 @@ extension _ProjectOperations on _MainWindowState {
     }
   }
 
+  /// File > Examples: open a bundled sample project,
+  /// closing the current one. Unsaved changes always prompt
+  /// Save / Don't Save / Cancel first (as Close Project does);
+  /// Cancel leaves the current project untouched. The example
+  /// is read-only (help-like): Save routes to Save As.
+  Future<void> _openExampleProject(String name) async {
+    _commitInlineEditing();
+    try {
+      // Extract/load first: a failure leaves the current
+      // project untouched and does not prompt.
+      final example = await ArdestanAssets.extractExampleProject(name);
+      if (!mounted) return;
+      if (!await _confirmDiscardIfDirty()) return;
+      c.resetDocuments();
+      await _adoptProject(example.project);
+      final first = example.firstPatch;
+      if (first != null) {
+        c.loadProgram(
+          await ArProgram.loadFile(first),
+          first,
+          readOnly: true,
+        );
+      }
+      c.log('opened example project: $name (read-only)');
+    } catch (e) {
+      await _message(
+        'Examples',
+        describeError(e, action: 'Could not open example', path: name),
+      );
+    }
+  }
+
   /// Reveal [path] in Explorer/Finder/file manager. A failure
   /// (target gone, file manager missing) is a user/external-tool
   /// error: dialog + console via describeError.
@@ -585,6 +631,15 @@ extension _ProjectOperations on _MainWindowState {
   Future<void> _projectSettings() async {
     _commitInlineEditing();
     final project = c.project;
+    if (project != null && project.readOnly) {
+      await _message(
+        'Project Settings',
+        'This is a bundled example project (read-only); its '
+            'settings cannot be changed. Board/port can still '
+            'be chosen from the Tools menu for building.',
+      );
+      return;
+    }
     final initial = project?.setting ?? ProjectSettings();
     final result = await showProjectSettingsDialog(context, initial: initial);
     if (result == null) return;
@@ -739,6 +794,15 @@ extension _ProjectOperations on _MainWindowState {
     if (chosen == null || !mounted) return;
     if (chosen == 'reveal') {
       await _openInFileManager(entity.path);
+      return;
+    }
+    if (c.project?.readOnly ?? false) {
+      await _message(
+        'Project',
+        'This is a bundled example project (read-only): its '
+            'files cannot be renamed, duplicated or deleted. '
+            'Use Save As to make your own copy.',
+      );
       return;
     }
     if (isUdoFile) {
@@ -985,66 +1049,135 @@ extension _ProjectOperations on _MainWindowState {
     );
   }
 
-  Widget _projectPane() {
-    final project = c.project;
+  /// Left sidebar: Project Explorer / Layers tabs over the
+  /// project tree and the current patch's layer list. The
+  /// IndexedStack keeps both panes' state (tree expansion,
+  /// layer scroll) across tab switches, as the Console /
+  /// Serial Monitor tabs do.
+  Widget _sidebarPane() {
     return SizedBox(
       width: app.explorerWidth,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
             color: const Color(0xFFE8ECEC),
-            child: Text(
-              project == null
-                  ? 'no active project.'
-                  : '${project.projectName}.arp',
-              style: const TextStyle(fontWeight: FontWeight.bold),
-              overflow: TextOverflow.ellipsis,
+            child: Row(
+              children: [
+                for (final (index, label) in [
+                  (0, 'Project Explorer'),
+                  (1, 'Layers'),
+                ])
+                  Expanded(
+                    child: Tooltip(
+                      message: label,
+                      child: InkWell(
+                        onTap: () => app.sidebarTab = index,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(vertical: 5),
+                          decoration: BoxDecoration(
+                            color: app.sidebarTab == index
+                                ? Colors.white
+                                : const Color(0xFFE8ECEC),
+                            border: Border(
+                              top: BorderSide(
+                                color: app.sidebarTab == index
+                                    ? const Color(0xFF2046F0)
+                                    : Colors.transparent,
+                                width: 2,
+                              ),
+                            ),
+                          ),
+                          child: Text(
+                            label,
+                            textAlign: TextAlign.center,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: app.sidebarTab == index
+                                  ? FontWeight.bold
+                                  : FontWeight.normal,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
           const Divider(height: 1),
           Expanded(
-            child: project == null
-                ? const SizedBox.shrink()
-                : ListView(
-                    children: [
-                      for (final entity in _projectEntries())
-                        if (entity is Directory)
-                          ExpansionTile(
-                            key: ValueKey<String>(entity.path),
-                            dense: true,
-                            tilePadding: const EdgeInsets.only(
-                              left: 8,
-                              right: 4,
-                            ),
-                            title: GestureDetector(
-                              onSecondaryTapDown: (details) => _treeContextMenu(
-                                details.globalPosition,
-                                entity,
-                              ),
-                              child: Text(
-                                entity.path.split(RegExp(r'[/\\]')).last,
-                                style: const TextStyle(fontSize: 12),
-                              ),
-                            ),
-                            children: [
-                              for (final sub in _udoChildren(entity))
-                                if (sub is File)
-                                  _treeTile(
-                                    sub.path,
-                                    indent: 28,
-                                    isUdoFile: true,
-                                  ),
-                            ],
-                          )
-                        else
-                          _treeTile(entity.path),
-                    ],
-                  ),
+            child: IndexedStack(
+              index: app.sidebarTab,
+              children: [
+                _projectPane(),
+                LayersPane(
+                  controller: c,
+                  onBeforeInteract: _commitInlineEditing,
+                ),
+              ],
+            ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _projectPane() {
+    final project = c.project;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+          color: const Color(0xFFE8ECEC),
+          child: Text(
+            project == null
+                ? 'no active project.'
+                : '${project.projectName}.arp',
+            style: const TextStyle(fontWeight: FontWeight.bold),
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        const Divider(height: 1),
+        Expanded(
+          child: project == null
+              ? const SizedBox.shrink()
+              : ListView(
+                  children: [
+                    for (final entity in _projectEntries())
+                      if (entity is Directory)
+                        ExpansionTile(
+                          key: ValueKey<String>(entity.path),
+                          dense: true,
+                          tilePadding: const EdgeInsets.only(left: 8, right: 4),
+                          title: GestureDetector(
+                            onSecondaryTapDown: (details) => _treeContextMenu(
+                              details.globalPosition,
+                              entity,
+                            ),
+                            child: Text(
+                              entity.path.split(RegExp(r'[/\\]')).last,
+                              style: const TextStyle(fontSize: 12),
+                            ),
+                          ),
+                          children: [
+                            for (final sub in _udoChildren(entity))
+                              if (sub is File)
+                                _treeTile(
+                                  sub.path,
+                                  indent: 28,
+                                  isUdoFile: true,
+                                ),
+                          ],
+                        )
+                      else
+                        _treeTile(entity.path),
+                  ],
+                ),
+        ),
+      ],
     );
   }
 }

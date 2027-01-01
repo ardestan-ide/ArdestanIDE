@@ -181,11 +181,6 @@ class PatchGeometry {
     );
   }
 
-  /// Size the box will have once [boxText] is confirmed. The inline
-  /// editor uses exactly this, so confirming never resizes the box.
-  static Size boxSizeForText(String boxText, ArClassDatabase db) =>
-      boxSize(instanceFromBoxText(boxText, db));
-
   static double _portCenterX(Rect r, int index, int count) {
     if (count <= 1) return r.left + portWidth / 2;
     final gap = (r.width - count * portWidth) / (count - 1);
@@ -231,6 +226,26 @@ class PatchGeometry {
         commentPaddingY * 2;
     return Size((w < 24 ? 24 : w).ceilToDouble(), h.ceilToDouble());
   }
+
+  /// Placement rect of an image. A non-positive stored size
+  /// (hand-edited file) reads as 100, matching the PDF
+  /// exporter's rule, so hit-testing/drawing stay finite.
+  static Rect imageRect(ArPatchImage image) => Rect.fromLTWH(
+    image.x.toDouble(),
+    image.y.toDouble(),
+    image.w > 0 ? image.w.toDouble() : 100,
+    image.h > 0 ? image.h.toDouble() : 100,
+  );
+
+  /// Placement rect of a button annotation. A non-positive
+  /// stored size (hand-edited file) reads as the default
+  /// 200x28, matching the PDF exporter's rule.
+  static Rect buttonRect(ArPatchButton button) => Rect.fromLTWH(
+    button.x.toDouble(),
+    button.y.toDouble(),
+    button.w > 0 ? button.w.toDouble() : 200,
+    button.h > 0 ? button.h.toDouble() : 28,
+  );
 
   static Rect commentRect(ArComment c) {
     final size = commentSizeForText(

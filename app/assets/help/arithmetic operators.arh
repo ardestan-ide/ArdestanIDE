@@ -14,17 +14,17 @@
 			"boxText": "loadbang"
 		},
 		{
-			"instanceName": "\u0026\u0026_0",
-			"className": "\u0026\u0026",
-			"x": 636,
-			"y": 340,
+			"instanceName": "&&_0",
+			"className": "&&",
+			"x": 1217,
+			"y": 726,
 			"w": 48,
 			"h": 16,
 			"numOfInlets": 2,
 			"numOfOutlets": 1,
 			"args": [],
 			"valid": true,
-			"boxText": "\u0026\u0026"
+			"boxText": "&&"
 		},
 		{
 			"instanceName": "symbol_0",
@@ -63,17 +63,17 @@
 			"boxText": "metro 5000"
 		},
 		{
-			"instanceName": "\u003d\u003d_0",
-			"className": "\u003d\u003d",
-			"x": 576,
-			"y": 340,
+			"instanceName": "==_0",
+			"className": "==",
+			"x": 1157,
+			"y": 726,
 			"w": 48,
 			"h": 16,
 			"numOfInlets": 2,
 			"numOfOutlets": 1,
 			"args": [],
 			"valid": true,
-			"boxText": "\u003d\u003d"
+			"boxText": "=="
 		},
 		{
 			"instanceName": "trigger_0",
@@ -173,7 +173,7 @@
 			"instanceName": "+_0",
 			"className": "+",
 			"x": 1,
-			"y": 455,
+			"y": 545,
 			"w": 40,
 			"h": 16,
 			"numOfInlets": 2,
@@ -186,7 +186,7 @@
 			"instanceName": "serial_println_2",
 			"className": "serial_println",
 			"x": 1,
-			"y": 497,
+			"y": 587,
 			"w": 208,
 			"h": 16,
 			"numOfInlets": 3,
@@ -256,8 +256,8 @@
 		{
 			"instanceName": "*_0",
 			"className": "*",
-			"x": 432,
-			"y": 455,
+			"x": 495,
+			"y": 545,
 			"w": 40,
 			"h": 16,
 			"numOfInlets": 2,
@@ -269,8 +269,8 @@
 		{
 			"instanceName": "-_0",
 			"className": "-",
-			"x": 214,
-			"y": 454,
+			"x": 248,
+			"y": 544,
 			"w": 40,
 			"h": 16,
 			"numOfInlets": 2,
@@ -282,8 +282,8 @@
 		{
 			"instanceName": "/_0",
 			"className": "/",
-			"x": 650,
-			"y": 454,
+			"x": 742,
+			"y": 544,
 			"w": 40,
 			"h": 16,
 			"numOfInlets": 2,
@@ -295,8 +295,8 @@
 		{
 			"instanceName": "%_0",
 			"className": "%",
-			"x": 867,
-			"y": 452,
+			"x": 989,
+			"y": 542,
 			"w": 40,
 			"h": 16,
 			"numOfInlets": 2,
@@ -308,8 +308,8 @@
 		{
 			"instanceName": "serial_println_3",
 			"className": "serial_println",
-			"x": 215,
-			"y": 497,
+			"x": 248,
+			"y": 587,
 			"w": 208,
 			"h": 16,
 			"numOfInlets": 3,
@@ -360,8 +360,8 @@
 		{
 			"instanceName": "serial_println_4",
 			"className": "serial_println",
-			"x": 432,
-			"y": 497,
+			"x": 495,
+			"y": 587,
 			"w": 208,
 			"h": 16,
 			"numOfInlets": 3,
@@ -378,8 +378,8 @@
 		{
 			"instanceName": "serial_println_5",
 			"className": "serial_println",
-			"x": 650,
-			"y": 497,
+			"x": 742,
+			"y": 587,
 			"w": 208,
 			"h": 16,
 			"numOfInlets": 3,
@@ -396,8 +396,8 @@
 		{
 			"instanceName": "serial_println_6",
 			"className": "serial_println",
-			"x": 867,
-			"y": 497,
+			"x": 989,
+			"y": 587,
 			"w": 208,
 			"h": 16,
 			"numOfInlets": 3,
@@ -417,7 +417,17 @@
 			"src": "trigger_1",
 			"outletNo": 1,
 			"dest": "-_0",
-			"inletNo": 1
+			"inletNo": 1,
+			"points": [
+				[
+					318.0,
+					333.0
+				],
+				[
+					286.0,
+					333.0
+				]
+			]
 		},
 		{
 			"src": "+_0",
@@ -435,7 +445,17 @@
 			"src": "trigger_1",
 			"outletNo": 1,
 			"dest": "/_0",
-			"inletNo": 1
+			"inletNo": 1,
+			"points": [
+				[
+					318.0,
+					329
+				],
+				[
+					780.0,
+					329
+				]
+			]
 		},
 		{
 			"src": "int_0",
@@ -453,7 +473,17 @@
 			"src": "trigger_0",
 			"outletNo": 1,
 			"dest": "random_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					127.0,
+					214.0
+				],
+				[
+					8.0,
+					214.0
+				]
+			]
 		},
 		{
 			"src": "serial_println_1",
@@ -465,31 +495,100 @@
 			"src": "trigger_0",
 			"outletNo": 0,
 			"dest": "random_1",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					9.0,
+					211.0
+				],
+				[
+					-11,
+					211.0
+				],
+				[
+					-11,
+					188
+				],
+				[
+					200.0,
+					188
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "trigger_1",
 			"outletNo": 1,
 			"dest": "*_0",
-			"inletNo": 1
+			"inletNo": 1,
+			"points": [
+				[
+					318.0,
+					385.0
+				],
+				[
+					533.0,
+					385.0
+				]
+			]
 		},
 		{
 			"src": "trigger_1",
 			"outletNo": 1,
 			"dest": "%_0",
-			"inletNo": 1
+			"inletNo": 1,
+			"points": [
+				[
+					318.0,
+					315.0
+				],
+				[
+					1027.0,
+					315.0
+				]
+			]
 		},
 		{
 			"src": "trigger_1",
 			"outletNo": 1,
 			"dest": "+_0",
-			"inletNo": 1
+			"inletNo": 1,
+			"points": [
+				[
+					318.0,
+					317.0
+				],
+				[
+					-11,
+					317.0
+				],
+				[
+					-11,
+					535.0
+				],
+				[
+					39.0,
+					535.0
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "trigger_2",
 			"outletNo": 0,
 			"dest": "%_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					7.0,
+					409.0
+				],
+				[
+					993.0,
+					409.0
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "random_1",
@@ -501,13 +600,35 @@
 			"src": "trigger_1",
 			"outletNo": 0,
 			"dest": "int_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					200.0,
+					335
+				],
+				[
+					7.0,
+					335
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "trigger_2",
 			"outletNo": 3,
 			"dest": "-_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					133.3,
+					395.0
+				],
+				[
+					252.0,
+					395.0
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "*_0",
@@ -519,7 +640,18 @@
 			"src": "trigger_2",
 			"outletNo": 4,
 			"dest": "+_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					175.4,
+					514
+				],
+				[
+					5.0,
+					514
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "symbol_0",
@@ -549,19 +681,51 @@
 			"src": "serial_println_0",
 			"outletNo": 0,
 			"dest": "int_0",
-			"inletNo": 1
+			"inletNo": 1,
+			"points": [
+				[
+					8,
+					288
+				],
+				[
+					57.8,
+					288
+				]
+			]
 		},
 		{
 			"src": "trigger_2",
 			"outletNo": 2,
 			"dest": "*_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					91.2,
+					528
+				],
+				[
+					499.0,
+					528
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "trigger_2",
 			"outletNo": 1,
 			"dest": "/_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					49.1,
+					423.0
+				],
+				[
+					746.0,
+					423.0
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "metro_0",
@@ -602,8 +766,8 @@
 			"b": 0
 		},
 		{
-			"x": 575,
-			"y": 285,
+			"x": 1150,
+			"y": 662,
 			"comment": "----------------\n    see also\n----------------\n\n\n\n\n\n\n\n",
 			"fontName": "Courier",
 			"fontSize": 12.0,
@@ -623,7 +787,7 @@
 		},
 		{
 			"x": 2,
-			"y": 532,
+			"y": 662,
 			"comment": "Also note that the operations in this patch are performed entirely with integer values. If you want to perform an arithmetic operation in floating point,\nthen just give a floating-point value for at least one of the two operands (use the float object to convert an integer value to a float value).\n\n\n\n\n\n",
 			"fontName": "Courier",
 			"fontSize": 12.0,

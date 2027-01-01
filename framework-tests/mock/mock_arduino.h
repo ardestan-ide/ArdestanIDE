@@ -17,12 +17,17 @@
 #define OUTPUT 1
 #define INPUT 0
 #define INPUT_PULLUP 2
-#define A0 14
-#define A1 15
-#define A2 16
-#define A3 17
-#define A4 18
-#define A5 19
+#define ARDUINO_ARCH_AVR
+// AVR-style analog constants: static const, NOT macros.
+static const uint8_t A0 = 14;
+static const uint8_t A1 = 15;
+static const uint8_t A2 = 16;
+static const uint8_t A3 = 17;
+static const uint8_t A4 = 18;
+static const uint8_t A5 = 19;
+// Board-style D-name macro that is NOT the GPIO number
+// (Nano ESP32 / ESP8266 style): D5 must resolve to 42.
+#define D5 42
 
 #ifndef PROGMEM
 #define PROGMEM

@@ -3,7 +3,7 @@
 		{
 			"instanceName": "loadbang_0",
 			"className": "loadbang",
-			"x": 270,
+			"x": 306,
 			"y": 100,
 			"w": 96,
 			"h": 16,
@@ -16,7 +16,7 @@
 		{
 			"instanceName": "serial_println_0",
 			"className": "serial_println",
-			"x": 270,
+			"x": 306,
 			"y": 305,
 			"w": 144,
 			"h": 16,
@@ -47,7 +47,7 @@
 		{
 			"instanceName": "float_0",
 			"className": "float",
-			"x": 270,
+			"x": 306,
 			"y": 271,
 			"w": 112,
 			"h": 16,
@@ -65,7 +65,7 @@
 		{
 			"instanceName": "delay_0",
 			"className": "delay",
-			"x": 414,
+			"x": 450,
 			"y": 165,
 			"w": 112,
 			"h": 16,
@@ -83,7 +83,7 @@
 		{
 			"instanceName": "float_1",
 			"className": "float",
-			"x": 414,
+			"x": 450,
 			"y": 193,
 			"w": 152,
 			"h": 16,
@@ -101,7 +101,7 @@
 		{
 			"instanceName": "delay_1",
 			"className": "delay",
-			"x": 424,
+			"x": 460,
 			"y": 230,
 			"w": 112,
 			"h": 16,
@@ -173,13 +173,41 @@
 			"src": "loadbang_0",
 			"outletNo": 0,
 			"dest": "delay_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					310,
+					124.0
+				],
+				[
+					454.0,
+					124.0
+				]
+			]
 		},
 		{
 			"src": "delay_1",
 			"outletNo": 0,
 			"dest": "float_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					464,
+					335
+				],
+				[
+					290,
+					335
+				],
+				[
+					290,
+					266.0
+				],
+				[
+					310.0,
+					266.0
+				]
+			]
 		},
 		{
 			"src": "loadbang_0",
@@ -191,13 +219,50 @@
 			"src": "float_1",
 			"outletNo": 0,
 			"dest": "float_0",
-			"inletNo": 1
+			"inletNo": 1,
+			"points": [
+				[
+					454,
+					219.0
+				],
+				[
+					444,
+					219.0
+				],
+				[
+					444,
+					261.0
+				],
+				[
+					419.6,
+					261.0
+				]
+			]
 		},
 		{
 			"src": "loadbang_0",
 			"outletNo": 0,
 			"dest": "delay_1",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					310,
+					142.0
+				],
+				[
+					439.6,
+					142.0
+				],
+				[
+					439.6,
+					220.0
+				],
+				[
+					464.0,
+					220.0
+				]
+			],
+			"jump": true
 		}
 	],
 	"comments": [
@@ -214,7 +279,7 @@
 		{
 			"x": 1,
 			"y": 346,
-			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n    When a \u0027bang\u0027 symbol is received, it outputs the stored value. \n    \n    When an integer/float value is received, it stores the input and immediately\n    outputs the received value. Any other message will simply be ignored.\n\nright inlet\n\n    When an integer/float value is received, the float object stores the value\n    without any output. If the received value is not an integer/float value,\n    it discards the current stored value and then stores nothing.",
+			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n    When a 'bang' symbol is received, it outputs the stored value. \n    \n    When an integer/float value is received, it stores the input and immediately\n    outputs the received value. Any other message will simply be ignored.\n\nright inlet\n\n    When an integer/float value is received, the float object stores the value\n    without any output. If the received value is not an integer/float value,\n    it discards the current stored value and then stores nothing.",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,
@@ -252,7 +317,7 @@
 			"b": 0
 		},
 		{
-			"x": 465,
+			"x": 501,
 			"y": 79,
 			"comment": "2) This delay object causes the float: 1111.1111 to be received\n   by the float object (which initially stores 9.99), and updates\n   its stored value to 1111.1111. (Note that no output to the\n   serial_println object occurs, as it is received at the\n   right inlet.)",
 			"fontName": "Courier",
@@ -262,7 +327,7 @@
 			"b": 0
 		},
 		{
-			"x": 549,
+			"x": 585,
 			"y": 229,
 			"comment": "3) This delay object sends out a symbol: bang after 2000 msec.\n   This causes the float object below to send out the stored\n   float value, already updated to 1111.1111 as above.\n",
 			"fontName": "Courier",

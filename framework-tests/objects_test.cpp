@@ -971,6 +971,78 @@ static void test_pin_objects(void)
     CHECK_EQ(g_mock.analog_write_values[1], 255);
     CHECK_EQ(g_mock.analog_write_values[2], 0);
     CHECK_EQ(g_mock.last_analog_write_value, 255);
+
+    // Pin names: D13 resolves to pin 13, A-names through the
+    // board macros (mock A1 == 15), in every pin object.
+    reset_world();
+    {
+        ARMessageType at[] = { ARMessageType::SYM_ID,
+                               ARMessageType::SYM_ID };
+        ARValue av[] = { vsym(ID_D13), vsym(ID_OUTPUT) };
+        setup_obj(OBJ, trigger_func_pin_mode, 2, init_func_pin_mode,
+                  2, at, av);
+    }
+    CHECK_EQ(g_mock.last_pin_mode_pin, 13);
+    CHECK_EQ(g_mock.last_pin_mode_mode, OUTPUT);
+
+    reset_world();
+    {
+        ARMessageType at[] = { ARMessageType::SYM_ID };
+        ARValue av[] = { vsym(ID_D13) };
+        setup_obj(OBJ, trigger_func_dout, 1, init_func_dout, 1, at, av);
+    }
+    send_int(OBJ, 0, 1);
+    CHECK_EQ(g_mock.digital_write_pins[0], 13);
+
+    // A board D-name macro wins over the numeric fallback.
+    reset_world();
+    {
+        ARMessageType at[] = { ARMessageType::SYM_ID };
+        ARValue av[] = { vsym(ID_D5) };
+        setup_obj(OBJ, trigger_func_dout, 1, init_func_dout, 1, at, av);
+    }
+    send_int(OBJ, 0, 1);
+    CHECK_EQ(g_mock.digital_write_pins[0], 42);
+
+    reset_world();
+    {
+        ARMessageType at[] = { ARMessageType::SYM_ID };
+        ARValue av[] = { vsym(ID_D2) };
+        setup_obj(OBJ, trigger_func_din, 1, init_func_din, 1, at, av);
+    }
+    CHECK_EQ(g_mock.last_pin_mode_pin, 2);
+    CHECK_EQ(g_mock.last_pin_mode_mode, INPUT_PULLUP);
+
+    reset_world();
+    g_mock.digital_read_value = 0;
+    {
+        ARMessageType at[] = { ARMessageType::SYM_ID };
+        ARValue av[] = { vsym(ID_A0) };
+        setup_obj(OBJ, trigger_func_din_change, 0,
+                  init_func_din_change, 1, at, av);
+    }
+    CHECK_EQ(g_mock.last_pin_mode_pin, A0);
+
+    reset_world();
+    {
+        ARMessageType at[] = { ARMessageType::SYM_ID };
+        ARValue av[] = { vsym(ID_D9) };
+        setup_obj(OBJ, trigger_func_aout, 1, init_func_aout, 1, at, av);
+    }
+    send_int(OBJ, 0, 128);
+    CHECK_EQ(g_mock.last_analog_write_pin, 9);
+
+    // A non-pin symbol is no pin at all (host validation rejects
+    // it before generation; the runtime stays inert regardless).
+    reset_world();
+    {
+        ARMessageType at[] = { ARMessageType::SYM_ID };
+        ARValue av[] = { vsym(ID_START) };
+        setup_obj(OBJ, trigger_func_dout, 1, init_func_dout, 1, at, av);
+    }
+    send_int(OBJ, 0, 1);
+    CHECK_EQ(g_mock.digital_write_calls, 0);
+    CHECK_EQ(g_mock.pin_mode_calls, 0);
 }
 
 //----------------------------------------------------------------------------
@@ -1174,6 +1246,40 @@ static void test_servo_tone_uln2003(void)
               0, NULL, NULL);
     send_sym(OBJ, 0, ID_LEFT);
     CHECK_EQ(g_mock.digital_write_calls, 0);
+
+    // Pin names in servo / tone / uln2003 too.
+    reset_world();
+    {
+        ARMessageType at[] = { ARMessageType::SYM_ID };
+        ARValue av[] = { vsym(ID_D9) };
+        setup_obj(OBJ, trigger_func_servo, 1, init_func_servo,
+                  1, at, av);
+    }
+    CHECK_EQ(g_mock_servo.last_attach_pin, 9);
+
+    reset_world();
+    {
+        ARMessageType at[] = { ARMessageType::SYM_ID };
+        ARValue av[] = { vsym(ID_D8) };
+        setup_obj(OBJ, trigger_func_tone, 3, init_func_tone, 1, at, av);
+    }
+    send_int(OBJ, 0, 523);
+    CHECK_EQ(g_mock.last_tone_pin, 8);
+
+    reset_world();
+    {
+        ARMessageType at[] = { ARMessageType::SYM_ID,
+                               ARMessageType::SYM_ID,
+                               ARMessageType::SYM_ID,
+                               ARMessageType::SYM_ID };
+        ARValue av[] = { vsym(ID_D11), vsym(ID_D10),
+                         vsym(ID_D9), vsym(ID_D8) };
+        setup_obj(OBJ, trigger_func_uln2003, 1, init_func_uln2003,
+                  4, at, av);
+    }
+    CHECK_EQ(g_mock.pin_mode_calls, 4);
+    send_sym(OBJ, 0, ID_LEFT);
+    CHECK_EQ(g_mock.digital_write_pins[0], 11);
 }
 
 //----------------------------------------------------------------------------

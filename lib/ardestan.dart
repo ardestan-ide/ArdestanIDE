@@ -10,4 +10,5 @@ export 'src/class_database.dart';
 export 'src/project.dart';
 export 'src/generator.dart';
 export 'src/pdf.dart';
+export 'src/pdf_image.dart';
 export 'src/arduino_cli.dart';

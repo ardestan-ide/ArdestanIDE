@@ -14,17 +14,17 @@
 			"boxText": "loadbang"
 		},
 		{
-			"instanceName": "\u0026\u0026_0",
-			"className": "\u0026\u0026",
-			"x": 1085,
-			"y": 139,
+			"instanceName": "&&_0",
+			"className": "&&",
+			"x": 1115,
+			"y": 185,
 			"w": 48,
 			"h": 16,
 			"numOfInlets": 2,
 			"numOfOutlets": 1,
 			"args": [],
 			"valid": true,
-			"boxText": "\u0026\u0026"
+			"boxText": "&&"
 		},
 		{
 			"instanceName": "symbol_0",
@@ -65,8 +65,8 @@
 		{
 			"instanceName": "+_0",
 			"className": "+",
-			"x": 1030,
-			"y": 139,
+			"x": 1060,
+			"y": 185,
 			"w": 40,
 			"h": 16,
 			"numOfInlets": 2,
@@ -170,23 +170,23 @@
 			"boxText": "serial_println \"y\""
 		},
 		{
-			"instanceName": "\u003d\u003d_0",
-			"className": "\u003d\u003d",
+			"instanceName": "==_0",
+			"className": "==",
 			"x": 1,
-			"y": 455,
+			"y": 545,
 			"w": 48,
 			"h": 16,
 			"numOfInlets": 2,
 			"numOfOutlets": 1,
 			"args": [],
 			"valid": true,
-			"boxText": "\u003d\u003d"
+			"boxText": "=="
 		},
 		{
 			"instanceName": "serial_println_2",
 			"className": "serial_println",
 			"x": 1,
-			"y": 483,
+			"y": 573,
 			"w": 216,
 			"h": 16,
 			"numOfInlets": 3,
@@ -194,11 +194,11 @@
 			"args": [
 				{
 					"type": "STRING",
-					"value": "\"x \u003d\u003d y\""
+					"value": "\"x == y\""
 				}
 			],
 			"valid": true,
-			"boxText": "serial_println \"x \u003d\u003d y\""
+			"boxText": "serial_println \"x == y\""
 		},
 		{
 			"instanceName": "serial_0",
@@ -254,56 +254,56 @@
 			"boxText": "trigger b a"
 		},
 		{
-			"instanceName": "\u003c_0",
-			"className": "\u003c",
-			"x": 435,
-			"y": 456,
+			"instanceName": "<_0",
+			"className": "<",
+			"x": 503,
+			"y": 546,
 			"w": 40,
 			"h": 16,
 			"numOfInlets": 2,
 			"numOfOutlets": 1,
 			"args": [],
 			"valid": true,
-			"boxText": "\u003c"
+			"boxText": "<"
 		},
 		{
-			"instanceName": "!\u003d_0",
-			"className": "!\u003d",
-			"x": 218,
-			"y": 454,
+			"instanceName": "!=_0",
+			"className": "!=",
+			"x": 252,
+			"y": 544,
 			"w": 48,
 			"h": 16,
 			"numOfInlets": 2,
 			"numOfOutlets": 1,
 			"args": [],
 			"valid": true,
-			"boxText": "!\u003d"
+			"boxText": "!="
 		},
 		{
-			"instanceName": "\u003c\u003d_0",
-			"className": "\u003c\u003d",
-			"x": 644,
-			"y": 452,
+			"instanceName": "<=_0",
+			"className": "<=",
+			"x": 754,
+			"y": 542,
 			"w": 48,
 			"h": 16,
 			"numOfInlets": 2,
 			"numOfOutlets": 1,
 			"args": [],
 			"valid": true,
-			"boxText": "\u003c\u003d"
+			"boxText": "<="
 		},
 		{
-			"instanceName": "\u003e_0",
-			"className": "\u003e",
-			"x": 861,
-			"y": 452,
+			"instanceName": ">_0",
+			"className": ">",
+			"x": 1005,
+			"y": 542,
 			"w": 40,
 			"h": 16,
 			"numOfInlets": 2,
 			"numOfOutlets": 1,
 			"args": [],
 			"valid": true,
-			"boxText": "\u003e"
+			"boxText": ">"
 		},
 		{
 			"instanceName": "trigger_2",
@@ -344,23 +344,23 @@
 			"boxText": "trigger a a a a a a"
 		},
 		{
-			"instanceName": "\u003e\u003d_0",
-			"className": "\u003e\u003d",
-			"x": 1070,
-			"y": 452,
+			"instanceName": ">=_0",
+			"className": ">=",
+			"x": 1256,
+			"y": 542,
 			"w": 48,
 			"h": 16,
 			"numOfInlets": 2,
 			"numOfOutlets": 1,
 			"args": [],
 			"valid": true,
-			"boxText": "\u003e\u003d"
+			"boxText": ">="
 		},
 		{
 			"instanceName": "serial_println_3",
 			"className": "serial_println",
-			"x": 218,
-			"y": 483,
+			"x": 252,
+			"y": 573,
 			"w": 216,
 			"h": 16,
 			"numOfInlets": 3,
@@ -368,17 +368,17 @@
 			"args": [
 				{
 					"type": "STRING",
-					"value": "\"x !\u003d y\""
+					"value": "\"x != y\""
 				}
 			],
 			"valid": true,
-			"boxText": "serial_println \"x !\u003d y\""
+			"boxText": "serial_println \"x != y\""
 		},
 		{
 			"instanceName": "serial_println_4",
 			"className": "serial_println",
-			"x": 435,
-			"y": 483,
+			"x": 503,
+			"y": 573,
 			"w": 208,
 			"h": 16,
 			"numOfInlets": 3,
@@ -386,17 +386,17 @@
 			"args": [
 				{
 					"type": "STRING",
-					"value": "\"x \u003c y\""
+					"value": "\"x < y\""
 				}
 			],
 			"valid": true,
-			"boxText": "serial_println \"x \u003c y\""
+			"boxText": "serial_println \"x < y\""
 		},
 		{
 			"instanceName": "serial_println_5",
 			"className": "serial_println",
-			"x": 644,
-			"y": 483,
+			"x": 754,
+			"y": 573,
 			"w": 216,
 			"h": 16,
 			"numOfInlets": 3,
@@ -404,17 +404,17 @@
 			"args": [
 				{
 					"type": "STRING",
-					"value": "\"x \u003c\u003d y\""
+					"value": "\"x <= y\""
 				}
 			],
 			"valid": true,
-			"boxText": "serial_println \"x \u003c\u003d y\""
+			"boxText": "serial_println \"x <= y\""
 		},
 		{
 			"instanceName": "serial_println_6",
 			"className": "serial_println",
-			"x": 861,
-			"y": 483,
+			"x": 1005,
+			"y": 573,
 			"w": 208,
 			"h": 16,
 			"numOfInlets": 3,
@@ -422,17 +422,17 @@
 			"args": [
 				{
 					"type": "STRING",
-					"value": "\"x \u003e y\""
+					"value": "\"x > y\""
 				}
 			],
 			"valid": true,
-			"boxText": "serial_println \"x \u003e y\""
+			"boxText": "serial_println \"x > y\""
 		},
 		{
 			"instanceName": "serial_println_7",
 			"className": "serial_println",
-			"x": 1070,
-			"y": 483,
+			"x": 1256,
+			"y": 573,
 			"w": 208,
 			"h": 16,
 			"numOfInlets": 3,
@@ -440,22 +440,32 @@
 			"args": [
 				{
 					"type": "STRING",
-					"value": "\"x \u003e y\""
+					"value": "\"x >= y\""
 				}
 			],
 			"valid": true,
-			"boxText": "serial_println \"x \u003e y\""
+			"boxText": "serial_println \"x >= y\""
 		}
 	],
 	"connections": [
 		{
 			"src": "trigger_1",
 			"outletNo": 1,
-			"dest": "\u003c\u003d_0",
-			"inletNo": 1
+			"dest": "<=_0",
+			"inletNo": 1,
+			"points": [
+				[
+					318.0,
+					343
+				],
+				[
+					800.4,
+					343
+				]
+			]
 		},
 		{
-			"src": "\u003c\u003d_0",
+			"src": "<=_0",
 			"outletNo": 0,
 			"dest": "serial_println_5",
 			"inletNo": 0
@@ -463,14 +473,42 @@
 		{
 			"src": "trigger_1",
 			"outletNo": 1,
-			"dest": "\u003e_0",
-			"inletNo": 1
+			"dest": ">_0",
+			"inletNo": 1,
+			"points": [
+				[
+					318.0,
+					329
+				],
+				[
+					1043.0,
+					329
+				]
+			]
 		},
 		{
 			"src": "trigger_1",
 			"outletNo": 1,
-			"dest": "\u003c_0",
-			"inletNo": 1
+			"dest": "<_0",
+			"inletNo": 1,
+			"points": [
+				[
+					318.0,
+					333.0
+				],
+				[
+					312.8,
+					333.0
+				],
+				[
+					312.8,
+					520.0
+				],
+				[
+					541.0,
+					520.0
+				]
+			]
 		},
 		{
 			"src": "random_1",
@@ -481,23 +519,33 @@
 		{
 			"src": "trigger_1",
 			"outletNo": 1,
-			"dest": "!\u003d_0",
-			"inletNo": 1
+			"dest": "!=_0",
+			"inletNo": 1,
+			"points": [
+				[
+					318.0,
+					317.0
+				],
+				[
+					298.4,
+					317.0
+				]
+			]
 		},
 		{
-			"src": "\u003d\u003d_0",
+			"src": "==_0",
 			"outletNo": 0,
 			"dest": "serial_println_2",
 			"inletNo": 0
 		},
 		{
-			"src": "\u003e\u003d_0",
+			"src": ">=_0",
 			"outletNo": 0,
 			"dest": "serial_println_7",
 			"inletNo": 0
 		},
 		{
-			"src": "!\u003d_0",
+			"src": "!=_0",
 			"outletNo": 0,
 			"dest": "serial_println_3",
 			"inletNo": 0
@@ -505,26 +553,77 @@
 		{
 			"src": "trigger_1",
 			"outletNo": 1,
-			"dest": "\u003e\u003d_0",
-			"inletNo": 1
+			"dest": ">=_0",
+			"inletNo": 1,
+			"points": [
+				[
+					318.0,
+					315.0
+				],
+				[
+					1302.4,
+					315.0
+				]
+			]
 		},
 		{
 			"src": "trigger_2",
 			"outletNo": 1,
-			"dest": "\u003e_0",
-			"inletNo": 0
+			"dest": ">_0",
+			"inletNo": 0,
+			"points": [
+				[
+					44.04,
+					423.0
+				],
+				[
+					1009.0,
+					423.0
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "trigger_2",
 			"outletNo": 2,
-			"dest": "\u003c\u003d_0",
-			"inletNo": 0
+			"dest": "<=_0",
+			"inletNo": 0,
+			"points": [
+				[
+					81.08,
+					409.0
+				],
+				[
+					758.0,
+					409.0
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "trigger_1",
 			"outletNo": 1,
-			"dest": "\u003d\u003d_0",
-			"inletNo": 1
+			"dest": "==_0",
+			"inletNo": 1,
+			"points": [
+				[
+					318.0,
+					317.0
+				],
+				[
+					-11,
+					317.0
+				],
+				[
+					-11,
+					535.0
+				],
+				[
+					47.4,
+					535.0
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "random_0",
@@ -535,17 +634,39 @@
 		{
 			"src": "trigger_2",
 			"outletNo": 3,
-			"dest": "\u003c_0",
-			"inletNo": 0
+			"dest": "<_0",
+			"inletNo": 0,
+			"points": [
+				[
+					118.12,
+					535.0
+				],
+				[
+					507.0,
+					535.0
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "trigger_2",
 			"outletNo": 0,
-			"dest": "\u003e\u003d_0",
-			"inletNo": 0
+			"dest": ">=_0",
+			"inletNo": 0,
+			"points": [
+				[
+					7.0,
+					437.0
+				],
+				[
+					1260.0,
+					437.0
+				]
+			],
+			"jump": true
 		},
 		{
-			"src": "\u003e_0",
+			"src": ">_0",
 			"outletNo": 0,
 			"dest": "serial_println_6",
 			"inletNo": 0
@@ -554,7 +675,17 @@
 			"src": "serial_println_0",
 			"outletNo": 0,
 			"dest": "int_0",
-			"inletNo": 1
+			"inletNo": 1,
+			"points": [
+				[
+					8,
+					288
+				],
+				[
+					57.8,
+					288
+				]
+			]
 		},
 		{
 			"src": "int_0",
@@ -572,25 +703,75 @@
 			"src": "trigger_0",
 			"outletNo": 0,
 			"dest": "random_1",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					9.0,
+					211.0
+				],
+				[
+					-11,
+					211.0
+				],
+				[
+					-11,
+					188
+				],
+				[
+					200.0,
+					188
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "trigger_2",
 			"outletNo": 5,
-			"dest": "\u003d\u003d_0",
-			"inletNo": 0
+			"dest": "==_0",
+			"inletNo": 0,
+			"points": [
+				[
+					192.2,
+					451.0
+				],
+				[
+					5.0,
+					451.0
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "trigger_2",
 			"outletNo": 4,
-			"dest": "!\u003d_0",
-			"inletNo": 0
+			"dest": "!=_0",
+			"inletNo": 0,
+			"points": [
+				[
+					155.16,
+					514
+				],
+				[
+					256.0,
+					514
+				]
+			]
 		},
 		{
 			"src": "trigger_0",
 			"outletNo": 1,
 			"dest": "random_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					127.0,
+					214.0
+				],
+				[
+					8.0,
+					214.0
+				]
+			]
 		},
 		{
 			"src": "metro_0",
@@ -599,7 +780,7 @@
 			"inletNo": 0
 		},
 		{
-			"src": "\u003c_0",
+			"src": "<_0",
 			"outletNo": 0,
 			"dest": "serial_println_4",
 			"inletNo": 0
@@ -614,7 +795,18 @@
 			"src": "trigger_1",
 			"outletNo": 0,
 			"dest": "int_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					200.0,
+					335
+				],
+				[
+					7.0,
+					335
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "serial_println_1",

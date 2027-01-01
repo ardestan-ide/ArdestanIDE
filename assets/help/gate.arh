@@ -4,7 +4,7 @@
 			"instanceName": "dout_0",
 			"className": "dout",
 			"x": 71,
-			"y": 324,
+			"y": 368,
 			"w": 80,
 			"h": 16,
 			"numOfInlets": 1,
@@ -22,7 +22,7 @@
 			"instanceName": "dout_1",
 			"className": "dout",
 			"x": 177,
-			"y": 324,
+			"y": 368,
 			"w": 80,
 			"h": 16,
 			"numOfInlets": 1,
@@ -40,7 +40,7 @@
 			"instanceName": "dout_2",
 			"className": "dout",
 			"x": 281,
-			"y": 324,
+			"y": 368,
 			"w": 88,
 			"h": 16,
 			"numOfInlets": 1,
@@ -173,7 +173,7 @@
 		{
 			"instanceName": "int_1",
 			"className": "int",
-			"x": 327,
+			"x": 363,
 			"y": 193,
 			"w": 72,
 			"h": 16,
@@ -191,7 +191,7 @@
 		{
 			"instanceName": "delay_1",
 			"className": "delay",
-			"x": 466,
+			"x": 502,
 			"y": 142,
 			"w": 112,
 			"h": 16,
@@ -209,7 +209,7 @@
 		{
 			"instanceName": "int_2",
 			"className": "int",
-			"x": 466,
+			"x": 538,
 			"y": 193,
 			"w": 72,
 			"h": 16,
@@ -230,7 +230,17 @@
 			"src": "loadbang_0",
 			"outletNo": 0,
 			"dest": "delay_1",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					75,
+					95.0
+				],
+				[
+					506.0,
+					95.0
+				]
+			]
 		},
 		{
 			"src": "toggle_0",
@@ -242,37 +252,105 @@
 			"src": "loadbang_0",
 			"outletNo": 0,
 			"dest": "int_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					75,
+					123.0
+				],
+				[
+					237.0,
+					123.0
+				]
+			]
 		},
 		{
 			"src": "delay_0",
 			"outletNo": 0,
 			"dest": "int_1",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					331,
+					166.0
+				],
+				[
+					367.0,
+					166.0
+				]
+			]
 		},
 		{
 			"src": "loadbang_0",
 			"outletNo": 0,
 			"dest": "symbol_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					75,
+					97.0
+				],
+				[
+					55,
+					97.0
+				],
+				[
+					55,
+					145.0
+				],
+				[
+					75.0,
+					145.0
+				]
+			]
 		},
 		{
 			"src": "int_1",
 			"outletNo": 0,
 			"dest": "gate_0",
-			"inletNo": 1
+			"inletNo": 1,
+			"points": [
+				[
+					367,
+					263
+				],
+				[
+					151.0,
+					263
+				]
+			]
 		},
 		{
 			"src": "delay_1",
 			"outletNo": 0,
 			"dest": "int_2",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					506,
+					166.0
+				],
+				[
+					542.0,
+					166.0
+				]
+			]
 		},
 		{
 			"src": "gate_0",
 			"outletNo": 1,
 			"dest": "dout_1",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					113.0,
+					321
+				],
+				[
+					181,
+					321
+				]
+			]
 		},
 		{
 			"src": "symbol_0",
@@ -284,13 +362,33 @@
 			"src": "int_2",
 			"outletNo": 0,
 			"dest": "gate_0",
-			"inletNo": 1
+			"inletNo": 1,
+			"points": [
+				[
+					542,
+					267.0
+				],
+				[
+					151.0,
+					267.0
+				]
+			]
 		},
 		{
 			"src": "loadbang_0",
 			"outletNo": 0,
 			"dest": "delay_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					75,
+					109.0
+				],
+				[
+					331.0,
+					109.0
+				]
+			]
 		},
 		{
 			"src": "metro_0",
@@ -302,13 +400,33 @@
 			"src": "int_0",
 			"outletNo": 0,
 			"dest": "gate_0",
-			"inletNo": 1
+			"inletNo": 1,
+			"points": [
+				[
+					237,
+					249
+				],
+				[
+					151.0,
+					249
+				]
+			]
 		},
 		{
 			"src": "gate_0",
 			"outletNo": 2,
 			"dest": "dout_2",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					151.0,
+					301.0
+				],
+				[
+					285,
+					301.0
+				]
+			]
 		},
 		{
 			"src": "gate_0",
@@ -340,8 +458,8 @@
 		},
 		{
 			"x": 491,
-			"y": 354,
-			"comment": "----------------\n    outlets\n----------------\nEach outlet passes incoming messages through unchanged\nwhen it is specified by the integer value received\nat the right inlet. The other outlets don\u0027t output anything.\n\n----------------\n   arguments\n----------------\narguments (required):\n\n  The number of outlets that this gate object has (max 8).",
+			"y": 398,
+			"comment": "----------------\n    outlets\n----------------\nEach outlet passes incoming messages through unchanged\nwhen it is specified by the integer value received\nat the right inlet. The other outlets don't output anything.\n\n----------------\n   arguments\n----------------\narguments (required):\n\n  The number of outlets that this gate object has (max 8).",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,
@@ -350,8 +468,8 @@
 		},
 		{
 			"x": 3,
-			"y": 355,
-			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n  Any message received at the left inlet will be passed through\n  the specified outlet. If the outlet #0 is specified, the message\n  will be stopped at the gate object.\n\nright inlet\n\n  When an integer value is received, it specifies the outlet to\n  pass incoming messages through. For instance, if the integer\n  value \u00271\u0027 is received, the message will be output from the\n  leftmost outlet. If it is 2, it will be output from the second\n  outlet from the left. If the integer value \u00270\u0027 is received, the\n  gate stops all messages and outputs nothing.",
+			"y": 399,
+			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n  Any message received at the left inlet will be passed through\n  the specified outlet. If the outlet #0 is specified, the message\n  will be stopped at the gate object.\n\nright inlet\n\n  When an integer value is received, it specifies the outlet to\n  pass incoming messages through. For instance, if the integer\n  value '1' is received, the message will be output from the\n  leftmost outlet. If it is 2, it will be output from the second\n  outlet from the left. If the integer value '0' is received, the\n  gate stops all messages and outputs nothing.",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,

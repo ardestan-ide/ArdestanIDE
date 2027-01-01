@@ -185,7 +185,15 @@ extension _TabManagement on _MainWindowState {
     return false;
   }
 
-  String get _initialDir => c.project?.dir.path ?? Directory.current.path;
+  String get _initialDir {
+    final project = c.project;
+    // Example projects extract to temp: Save As must not
+    // suggest saving back into the read-only extraction.
+    if (project == null || project.readOnly) {
+      return Directory.current.path;
+    }
+    return project.dir.path;
+  }
 
   /// Java Put placement: current mouse position, or (0,0) when the
   /// mouse is outside the canvas.
@@ -228,7 +236,14 @@ extension _TabManagement on _MainWindowState {
     }
     try {
       final program = await ArProgram.loadFile(path);
-      c.loadProgram(program, path);
+      c.loadProgram(
+        program,
+        path,
+        readOnly:
+            project != null &&
+            project.readOnly &&
+            EditorController.isPathInside(path, project.dir.path),
+      );
       c.log(
         'opened $path '
         '(${program.instances.length} objects, '
@@ -302,7 +317,9 @@ extension _TabManagement on _MainWindowState {
       return;
     }
     final path = doc.patchPath;
-    if (path == null) {
+    if (path == null || doc.readOnly) {
+      // Help patches and example-project patches are never
+      // overwritten in place.
       await _savePatchAs();
       return;
     }
@@ -360,6 +377,14 @@ extension _TabManagement on _MainWindowState {
     if (!c.hasDocuments) return;
     _commitInlineEditing();
     final doc = c.active;
+    if (doc.isAttachment) {
+      await _message(
+        'Save As',
+        'This tab shows a document embedded in a patch button; '
+            'there is nothing to save here.',
+      );
+      return;
+    }
     if (doc.isText) {
       await _message(
         'Save As',
@@ -367,7 +392,7 @@ extension _TabManagement on _MainWindowState {
       );
       return;
     }
-    final isHelp = doc.displayName != null;
+    final isHelp = doc.displayName != null || doc.readOnly;
     final path = await showPathDialog(
       context,
       title: 'Save As',
@@ -481,6 +506,212 @@ extension _TabManagement on _MainWindowState {
     if (!c.hasDocuments || c.active.isText) return;
     _commitInlineEditing();
     c.addComment('Enter your text here.', at ?? _putPosition);
+  }
+
+  /// Put > Insert Image (menu: centred on the canvas) and
+  /// the canvas context menu's Insert Image (top-left at the
+  /// click). Shows the native file dialog filtered to
+  /// PNG/JPEG/GIF/WebP, imports through [importImageBytes]
+  /// (downscale/re-encode policy there), and places the image
+  /// undoably. Aborts if the active tab changed while the
+  /// dialog/decode was in flight, so the image cannot land
+  /// in a different patch than the one it was asked for.
+  Future<void> _insertImage({Offset? at}) async {
+    if (!c.hasDocuments || c.active.isText) return;
+    _commitInlineEditing();
+    final documentId = c.active.id;
+    final path = await showPathDialog(
+      context,
+      title: 'Insert Image',
+      label: 'Image files',
+      confirmLabel: 'Insert',
+      extensions: const ['png', 'jpg', 'jpeg', 'gif', 'webp'],
+    );
+    if (path == null || path.isEmpty || !mounted) return;
+    try {
+      final bytes = await File(path).readAsBytes();
+      final imported = await importImageBytes(bytes);
+      if (!mounted) return;
+      if (!c.hasDocuments || c.active.id != documentId || c.active.isText) {
+        c.log('image insert cancelled: the active patch changed');
+        return;
+      }
+      final centre =
+          at ??
+          (Offset(app.canvasSize.width / 2, app.canvasSize.height / 2) -
+                  c.pan) /
+              c.zoom;
+      c.addImage(
+        data: imported.data,
+        at: centre,
+        width: imported.displayWidth,
+        height: imported.displayHeight,
+        center: at == null,
+      );
+      c.log(
+        'inserted image: ${path.split(RegExp(r'[/\\]')).last} '
+        '(${imported.pixelWidth}x${imported.pixelHeight}'
+        '${imported.downscaled ? ', downscaled to fit $maxStoredEdge px' : ''}'
+        '${imported.reEncoded ? ', stored as PNG' : ''})',
+      );
+    } on ImageImportException catch (e) {
+      await _message('Insert Image', e.message);
+    } catch (e) {
+      await _message(
+        'Insert Image',
+        describeError(e, action: 'Could not insert the image', path: path),
+      );
+    }
+  }
+
+  /// Put > Insert Button (Image/PDF) (menu: centred on the
+  /// canvas) and the canvas context menu's Insert Button
+  /// (top-left at the click). Shows the native file dialog,
+  /// then a label prompt defaulting to "Show circuit
+  /// diagram" / "Open document (PDF)", and places a 200x28
+  /// button embedding the document undoably. Images go
+  /// through [importImageBytes] (the patch-image downscale
+  /// policy); PDFs are stored as-is. Aborts if the active
+  /// tab changed while a dialog was in flight, as
+  /// [_insertImage] does.
+  Future<void> _insertButton(String kind, {Offset? at}) async {
+    if (!c.hasDocuments || c.active.isText) return;
+    _commitInlineEditing();
+    final isPdf = kind == ArPatchButton.kindPdf;
+    final title = isPdf ? 'Insert Button (PDF)' : 'Insert Button (Image)';
+    final documentId = c.active.id;
+    final path = await showPathDialog(
+      context,
+      title: title,
+      label: isPdf ? 'PDF files' : 'Image files',
+      confirmLabel: 'Insert',
+      extensions: isPdf
+          ? const ['pdf']
+          : const ['png', 'jpg', 'jpeg', 'gif', 'webp'],
+    );
+    if (path == null || path.isEmpty || !mounted) return;
+    try {
+      final bytes = await File(path).readAsBytes();
+      final ArAttachmentData data;
+      if (isPdf) {
+        if (bytes.length < 5 ||
+            String.fromCharCodes(bytes.sublist(0, 5)) != '%PDF-') {
+          await _message(title, 'That file is not a PDF document.');
+          return;
+        }
+        data = ArAttachmentData(
+          mime: 'application/pdf',
+          base64: base64Encode(bytes),
+        );
+      } else {
+        final imported = await importImageBytes(bytes);
+        data = ArAttachmentData(
+          mime: imported.data.mime,
+          base64: imported.data.base64,
+        );
+      }
+      if (!mounted) return;
+      if (!c.hasDocuments || c.active.id != documentId || c.active.isText) {
+        c.log('button insert cancelled: the active patch changed');
+        return;
+      }
+      final defaultLabel = isPdf
+          ? 'Open document (PDF)'
+          : 'Show circuit diagram';
+      final label = await showTextDialog(
+        context,
+        title: title,
+        label: 'Button label',
+        initial: defaultLabel,
+        confirmLabel: 'Insert',
+      );
+      if (label == null || !mounted) return;
+      if (!c.hasDocuments || c.active.id != documentId || c.active.isText) {
+        c.log('button insert cancelled: the active patch changed');
+        return;
+      }
+      final centre =
+          at ??
+          (Offset(app.canvasSize.width / 2, app.canvasSize.height / 2) -
+                  c.pan) /
+              c.zoom;
+      final fileName = path.split(RegExp(r'[/\\]')).last;
+      c.addButton(
+        data: data,
+        kind: kind,
+        label: label.isEmpty ? defaultLabel : label,
+        fileName: fileName,
+        at: centre,
+        center: at == null,
+      );
+      c.log('inserted ${isPdf ? 'PDF' : 'image'} button: $fileName');
+    } on ImageImportException catch (e) {
+      await _message(title, e.message);
+    } catch (e) {
+      await _message(
+        title,
+        describeError(e, action: 'Could not insert the button', path: path),
+      );
+    }
+  }
+
+  /// Whether the active tab is a PDF button's tab with a
+  /// decodable embedded document: the File menu's Print PDF /
+  /// Open PDF Externally and the zoom actions target it.
+  bool get _pdfTabActive =>
+      c.hasDocuments &&
+      c.active.isAttachment &&
+      c.active.attachmentButton!.isPdf &&
+      attachmentBytes(c.active.attachmentData) != null;
+
+  /// File > Print PDF (Ctrl+P): print the active PDF tab's
+  /// embedded document through the OS print path.
+  Future<void> _printActivePdf() async {
+    if (!_pdfTabActive) return;
+    // Capture the snapshot: the tab may switch while printing.
+    final button = c.active.attachmentButton!;
+    final data = c.active.attachmentData;
+    try {
+      await printAttachment(button, data);
+      c.log('sent PDF to the printer: ${button.fileName}');
+    } catch (e) {
+      await _message('Print PDF', e is AttachmentException ? e.message : '$e');
+    }
+  }
+
+  /// File > Open PDF Externally: open the active PDF tab's
+  /// embedded document in the system viewer.
+  Future<void> _openActivePdfExternally() async {
+    if (!_pdfTabActive) return;
+    final button = c.active.attachmentButton!;
+    final data = c.active.attachmentData;
+    try {
+      await openAttachmentInSystemViewer(button, data);
+      c.log('opened PDF in the system viewer: ${button.fileName}');
+    } catch (e) {
+      await _message(
+        'Open PDF Externally',
+        e is AttachmentException ? e.message : '$e',
+      );
+    }
+  }
+
+  /// Open a button's embedded document (double-click /
+  /// context-menu Open): an image popup with Print/Close, or
+  /// a new tab rendering the PDF (see button_attachment.dart
+  /// and pdf_viewer.dart).
+  void _openButton(ArPatchButton button) {
+    if (!c.hasDocuments || c.active.isText) return;
+    _commitInlineEditing();
+    // Resolve by identity: the button may have been deleted
+    // while a menu was up.
+    if (!c.program.buttons.any((b) => identical(b, button))) return;
+    final data = c.program.attachmentData[button.data];
+    if (button.isPdf) {
+      c.openAttachmentTab(button, data);
+    } else {
+      showButtonImageDialog(context, button: button, data: data);
+    }
   }
 
   Future<void> _editCommentDialog(int index, ArComment comment) async {

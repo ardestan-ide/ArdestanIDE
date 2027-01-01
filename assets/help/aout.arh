@@ -244,7 +244,7 @@
 		{
 			"x": 208,
 			"y": 70,
-			"comment": "To test this patch, connect an analog sensor (such as a potentiometer) \nto the analog input pin A0, and an LED to the PWM output (the pin with \u0027~\u0027 after its number).\n",
+			"comment": "To test this patch, connect an analog sensor (such as a potentiometer) \nto the analog input pin A0, and an LED to the PWM output (the pin with '~' after its number).\n",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,
@@ -274,7 +274,7 @@
 		{
 			"x": 453,
 			"y": 267,
-			"comment": "----------------\n    outlets\n----------------\nThere is no outlet.\n\n----------------\n   arguments\n----------------\nfirst argument\n\n    The number of the PWM output pin.",
+			"comment": "----------------\n    outlets\n----------------\nThere is no outlet.\n\n----------------\n   arguments\n----------------\nfirst argument\n\n    The number of the PWM output pin.\n    A pin name D0-D69 or A0-A15 (e.g. D13, A1) may be\n    written instead of the pin number.",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,

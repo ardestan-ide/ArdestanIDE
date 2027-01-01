@@ -172,7 +172,7 @@
 		{
 			"x": 208,
 			"y": 70,
-			"comment": "To test this patch, connect an analog sensor (such as a potentiometer) \nto the analog input pin A0, and an LED to the PWM output (the pin with \u0027~\u0027 after its number).\n",
+			"comment": "To test this patch, connect an analog sensor (such as a potentiometer) \nto the analog input pin A0, and an LED to the PWM output (the pin with '~' after its number).\n",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,

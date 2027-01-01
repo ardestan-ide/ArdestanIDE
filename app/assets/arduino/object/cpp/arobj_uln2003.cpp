@@ -11,6 +11,7 @@
 
 #include "ArdestanIDs.h"
 #include "Ardestan.h"
+#include "ArdestanPin.h"
 
 #include "arobj_uln2003.hpp"
 
@@ -37,15 +38,17 @@ void init_func_uln2003(
 	if (argc < ULN2003_NUM_OF_PINS){
 		return;
 	}
+    int32_t pins[ULN2003_NUM_OF_PINS];
     for (int8_t i = 0; i < ULN2003_NUM_OF_PINS; i++){
-    	if (argt[i] != ARMessageType::INT || argv[i].i < 0 || 127 < argv[i].i){
-    		return;
-    	}
+        pins[i] = ardestan_pin_argument(argt[i], argv[i], 127);
+        if (pins[i] < 0){
+            return;
+        }
     }
 
 	//remember them and set the pin to the digital output mode
     for (int8_t i = 0; i < ULN2003_NUM_OF_PINS; i++){
-    	fields->pins[i] = (int8_t)argv[i].i;    	
+    	fields->pins[i] = (int8_t)pins[i];
     	pinMode(fields->pins[i], OUTPUT);
     }
 

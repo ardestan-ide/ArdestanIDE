@@ -12,6 +12,7 @@
 
 #include "ArdestanIDs.h"
 #include "Ardestan.h"
+#include "ArdestanPin.h"
 
 #include "arobj_servo.h"
 
@@ -32,9 +33,9 @@ void init_func_servo(ARObject*       self        ,
     fields->servo = NULL;
     fields->servo = new Servo();
     
-    if (fields->servo == NULL || argc < 1 ||
-        argt[0] != ARMessageType::INT ||
-        argv[0].i < 0 || 127 < argv[0].i){
+    int32_t pin_no = (argc < 1) ? -1 :
+        ardestan_pin_argument(argt[0], argv[0], 127);
+    if (fields->servo == NULL || pin_no < 0){
         return;
     }
 
@@ -47,11 +48,11 @@ void init_func_servo(ARObject*       self        ,
             argv[2].i > argv[1].i){
             max_us = argv[2].i;
         }
-        fields->servo->attach(argv[0].i, argv[1].i, max_us);
+        fields->servo->attach(pin_no, argv[1].i, max_us);
         return;
     }
 
-    fields->servo->attach(argv[0].i);
+    fields->servo->attach(pin_no);
     return;
 }
 

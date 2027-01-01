@@ -162,6 +162,82 @@ class ArdestanAssets {
     return ArProgram.fromJsonString(text);
   }
 
+  /// Bundled example projects (Examples menu): name -> asset
+  /// directory under assets/examples/. Extracted to a fresh
+  /// temp directory on open, like help patches they are
+  /// read-only resources: the extracted copy is never the
+  /// user's to overwrite (Save routes to Save As).
+  static const Map<String, String> exampleProjects = {
+    '01 Hello Serial Monitor': '01_hello_serial',
+    '02 Turn an LED On': '02_led_on',
+    '03 Blink an LED with metro': '03_led_blink',
+    '04 Button Controls an LED': '04_button_led',
+    '05 Button Toggle with Debounce': '05_button_toggle_debounce',
+    '06 Hold the Button to Blink': '06_hold_to_blink_spigot',
+    '07 Read a Potentiometer': '07_potentiometer_serial',
+    '08 Knob Dims an LED': '08_pot_led_pwm',
+    '09 Light Sensor Switches an LED': '09_light_sensor_threshold',
+    '10 Hysteresis': '10_hysteresis',
+    '11 Knob Turns a Servo': '11_servo_pot',
+    '12 Servo Sweep': '12_servo_sweep',
+    '13 Play Notes with tone': '13_tone_melody',
+    '14 Random Blink': '14_random_blink',
+    '15 Three LEDs in Sequence': '15_three_leds_gate',
+    '16 Control from the Computer': '16_serial_control_led',
+    '17 Stepper Motor': '17_stepper_uln2003',
+  };
+
+  /// Extract example [name] to a new temp directory and return
+  /// the read-only project plus its first patch path (sorted).
+  static Future<({ArProject project, String? firstPatch})>
+  extractExampleProject(String name) async {
+    final dirName = exampleProjects[name];
+    if (dirName == null) {
+      throw ArgumentError('unknown example project: $name');
+    }
+    final prefix = 'assets/examples/$dirName/';
+    final keys = bundledAssetKeys.where((k) => k.startsWith(prefix)).toList()
+      ..sort();
+    // Filesystem checkout first (same policy as help patches):
+    // copy from ../assets so edits there show without rebuild.
+    final fs = filesystemAssetsDir();
+    final root = await Directory.systemTemp.createTemp('ardestan-example-');
+    final dest = Directory('${root.path}/$dirName');
+    await dest.create(recursive: true);
+    if (fs != null && await Directory('$fs/examples/$dirName').exists()) {
+      await for (final entity in Directory('$fs/examples/$dirName').list()) {
+        if (entity is File) {
+          final base = entity.path.split(RegExp(r'[/\\]')).last;
+          await entity.copy('${dest.path}/$base');
+        }
+      }
+    } else {
+      if (keys.isEmpty) {
+        throw StateError('example project not bundled: $name');
+      }
+      for (final key in keys) {
+        final relative = key.substring(prefix.length);
+        if (relative.contains('..')) continue;
+        final file = File('${dest.path}/$relative');
+        await file.parent.create(recursive: true);
+        final data = await rootBundle.load(key);
+        await file.writeAsBytes(data.buffer.asUint8List());
+      }
+    }
+    final loaded = await ArProject.load('${dest.path}/$dirName.arp');
+    final project = ArProject(
+      dir: loaded.dir,
+      setting: loaded.setting,
+      projectFile: loaded.projectFile,
+      readOnly: true,
+    );
+    final patches = await project.listPatches();
+    return (
+      project: project,
+      firstPatch: patches.isEmpty ? null : patches.first,
+    );
+  }
+
   /// Directory to pass as `assetsDir` to [ArduinoSourceCodeGenerator]:
   /// contains `ardestan/` and `object/`. Extracts the bundled
   /// templates to a temp directory when no filesystem copy exists.

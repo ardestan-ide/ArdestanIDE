@@ -95,8 +95,17 @@ class ArProject {
   /// to. When null, [save] uses `<dir>/<projectName>.arp`.
   File? projectFile;
 
-  ArProject({required this.dir, ProjectSettings? setting, this.projectFile})
-      : setting = setting ?? ProjectSettings();
+  ArProject({
+    required this.dir,
+    ProjectSettings? setting,
+    this.projectFile,
+    this.readOnly = false,
+  }) : setting = setting ?? ProjectSettings();
+
+  /// Bundled example project (extracted copy): its files are
+  /// help-like resources and must never be overwritten; Save
+  /// routes to Save As and [save] refuses.
+  final bool readOnly;
 
   /// Project name: the project directory's name, as in Java.
   /// A root directory (`/`, a Windows drive root) has no name;
@@ -180,6 +189,15 @@ class ArProject {
   /// A failed save throws an [ArdestanException] and leaves the
   /// in-memory setting untouched, so the caller can retry.
   Future<void> save() async {
+    if (readOnly) {
+      throw ArdestanException(
+        ArdestanErrorCategory.userError,
+        'this is a bundled example project and cannot be '
+        'overwritten',
+        path: dir.path,
+        nextAction: 'Use Save As to save your own copy first.',
+      );
+    }
     final file = projectFile ??= File('${dir.path}/$projectName.arp');
     try {
       await writeFileAtomically(

@@ -11,6 +11,7 @@
 
 #include "ArdestanIDs.h"
 #include "Ardestan.h"
+#include "ArdestanPin.h"
 #include "arobj_aout.h"
 
 //----------------------------------------------------------------------------
@@ -26,10 +27,10 @@ void init_func_aout(ARObject*       self        ,
 	ARObjAout* fields = (ARObjAout*)__fields__;
 	fields->pin_no = -1;
 
-	if (argc < 1 || argt[0] != ARMessageType::INT || argv[0].i < 0 || 127 < argv[0].i){
+	if (argc < 1){
 		return;
     }
-	fields->pin_no = (int8_t)argv[0].i;
+	fields->pin_no = (int8_t)ardestan_pin_argument(argt[0], argv[0], 127);
 
     return;
 }

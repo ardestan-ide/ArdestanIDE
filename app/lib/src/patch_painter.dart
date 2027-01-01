@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import 'editor_state.dart';
 import 'geometry.dart';
+import 'patch_image_cache.dart';
 
 /// Canvas palette, shared with Java: white canvas, pale
 /// blue-grey boxes, near-black wires/text, a saturated blue
@@ -79,10 +80,18 @@ class EditPortsPainter extends CustomPainter {
       oldDelegate.zoom != zoom;
 }
 
-/// Draws the whole patch: connections, comments, object boxes
-/// (with inlet/outlet rows), the in-progress connection line and
-/// the rubber-band rectangle. The box/comment being inline-edited
-/// is skipped (the editor overlay draws in its place).
+/// Corner-handle size for a selected image, in screen pixels
+/// (divided by zoom when drawn/hit-tested).
+const double imageHandleSize = 8;
+
+/// Draws the whole patch in layer order (effective z, then
+/// kind, then index: wires, images, comments, object boxes,
+/// buttons at the defaults), plus overlays that always sit on
+/// top: the in-progress connection line, snap guides,
+/// bend-point and image/button-resize handles, and the
+/// rubber-band rectangle. The
+/// box being inline-edited is skipped (the editor overlay
+/// draws in its place).
 class PatchPainter extends CustomPainter {
   PatchPainter({
     required this.controller,
@@ -91,7 +100,6 @@ class PatchPainter extends CustomPainter {
     required this.connectTo,
     required this.rubberBand,
     this.editingInstanceName,
-    this.editingCommentIndex,
     this.hoverConnection,
     this.draggingConnection,
     this.snapGuides = const [],
@@ -103,7 +111,6 @@ class PatchPainter extends CustomPainter {
   final Offset connectTo;
   final Rect? rubberBand;
   final String? editingInstanceName;
-  final int? editingCommentIndex;
 
   /// Cord under the cursor (wire or bend point), if any.
   final int? hoverConnection;
@@ -155,38 +162,73 @@ class PatchPainter extends CustomPainter {
         else
           null,
     ];
-    for (var i = 0; i < c.program.connections.length; i++) {
-      final conn = c.program.connections[i];
-      final polyline = polylines[i];
-      if (polyline == null) continue;
-      final selected = c.selectedConnection == i;
-      final bothSelected =
-          c.selectedInstances.contains(conn.src) &&
-          c.selectedInstances.contains(conn.dest);
-      final paint = Paint()
-        ..color = (selected || bothSelected) ? selectedColor : Colors.black
-        ..strokeWidth = 1.2 / c.zoom
-        ..style = PaintingStyle.stroke;
-      var bounds = Rect.fromPoints(polyline.first, polyline.first);
-      for (final p in polyline) {
-        bounds = bounds.expandToInclude(Rect.fromPoints(p, p));
+    for (final item in c.program.layerOrder()) {
+      switch (item.kind) {
+        case ArLayerKind.connection:
+          final i = item.index;
+          final conn = item.connection!;
+          final polyline = polylines[i];
+          if (polyline == null) continue;
+          final selected = c.selectedConnection == i;
+          final bothSelected =
+              c.selectedInstances.contains(conn.src) &&
+              c.selectedInstances.contains(conn.dest);
+          final paint = Paint()
+            ..color = (selected || bothSelected) ? selectedColor : Colors.black
+            ..strokeWidth = 1.2 / c.zoom
+            ..style = PaintingStyle.stroke;
+          var bounds = Rect.fromPoints(polyline.first, polyline.first);
+          for (final p in polyline) {
+            bounds = bounds.expandToInclude(Rect.fromPoints(p, p));
+          }
+          // Inflate past the jump arc's bulge (radius 6).
+          if (!visible.overlaps(bounds.inflate(8))) continue;
+          final crossings = conn.jump
+              ? wireJumpCrossings(
+                  [for (final p in polyline) PatchGeometry.toWirePoint(p)],
+                  [
+                    for (var j = 0; j < polylines.length; j++)
+                      if (j != i && polylines[j] != null)
+                        [
+                          for (final p in polylines[j]!)
+                            PatchGeometry.toWirePoint(p),
+                        ],
+                  ],
+                )
+              : const <WireJumpCrossing>[];
+          canvas.drawPath(_wirePath(polyline, crossings), paint);
+        case ArLayerKind.image:
+          final rect = PatchGeometry.imageRect(item.image!);
+          if (!visible.overlaps(rect)) continue;
+          _paintImage(canvas, item.image!, rect);
+        case ArLayerKind.comment:
+          if (!visible.overlaps(PatchGeometry.commentRect(item.comment!))) {
+            continue;
+          }
+          _paintComment(
+            canvas,
+            item.comment!,
+            c.selectedComments.contains(item.index),
+          );
+        case ArLayerKind.instance:
+          final instance = item.instance!;
+          if (instance.instanceName == editingInstanceName) continue;
+          if (!visible.overlaps(PatchGeometry.boxRect(instance))) continue;
+          _paintBox(
+            canvas,
+            instance,
+            c.selectedInstances.contains(instance.instanceName),
+          );
+        case ArLayerKind.button:
+          final rect = PatchGeometry.buttonRect(item.button!);
+          if (!visible.overlaps(rect)) continue;
+          _paintButton(
+            canvas,
+            item.button!,
+            rect,
+            c.selectedButtons.contains(item.index),
+          );
       }
-      // Inflate past the jump arc's bulge (radius 6).
-      if (!visible.overlaps(bounds.inflate(8))) continue;
-      final crossings = conn.jump
-          ? wireJumpCrossings(
-              [for (final p in polyline) PatchGeometry.toWirePoint(p)],
-              [
-                for (var j = 0; j < polylines.length; j++)
-                  if (j != i && polylines[j] != null)
-                    [
-                      for (final p in polylines[j]!)
-                        PatchGeometry.toWirePoint(p),
-                    ],
-              ],
-            )
-          : const <WireJumpCrossing>[];
-      canvas.drawPath(_wirePath(polyline, crossings), paint);
     }
 
     if (connectSrc != null) {
@@ -202,27 +244,6 @@ class PatchPainter extends CustomPainter {
           paint,
         );
       }
-    }
-
-    for (var i = 0; i < c.program.comments.length; i++) {
-      if (i == editingCommentIndex) continue;
-      if (!visible.overlaps(PatchGeometry.commentRect(c.program.comments[i]))) {
-        continue;
-      }
-      _paintComment(
-        canvas,
-        c.program.comments[i],
-        c.selectedComments.contains(i),
-      );
-    }
-    for (final instance in c.program.instances) {
-      if (instance.instanceName == editingInstanceName) continue;
-      if (!visible.overlaps(PatchGeometry.boxRect(instance))) continue;
-      _paintBox(
-        canvas,
-        instance,
-        c.selectedInstances.contains(instance.instanceName),
-      );
     }
 
     // Alignment guides over the boxes while a drag is
@@ -241,8 +262,14 @@ class PatchPainter extends CustomPainter {
         final b = guide.vertical
             ? Offset(guide.position, guide.end)
             : Offset(guide.end, guide.position);
-        _drawDashedLine(canvas, a, b, guidePaint,
-            dash: snapGuideDash / c.zoom, gap: snapGuideGap / c.zoom);
+        _drawDashedLine(
+          canvas,
+          a,
+          b,
+          guidePaint,
+          dash: snapGuideDash / c.zoom,
+          gap: snapGuideGap / c.zoom,
+        );
       }
     }
 
@@ -277,6 +304,45 @@ class PatchPainter extends CustomPainter {
         if (!visible.contains(center)) continue;
         canvas.drawCircle(center, radius, fill);
         canvas.drawCircle(center, radius, border);
+      }
+    }
+
+    // Selected-image/button outline + corner resize handles,
+    // over everything (like bend handles): the element itself
+    // may sit behind boxes, but its handles must stay
+    // grabbable.
+    final handleRects = <Rect>[
+      for (final index in c.selectedImages)
+        if (index >= 0 && index < c.program.images.length)
+          PatchGeometry.imageRect(c.program.images[index]),
+      for (final index in c.selectedButtons)
+        if (index >= 0 && index < c.program.buttons.length)
+          PatchGeometry.buttonRect(c.program.buttons[index]),
+    ];
+    for (final rect in handleRects) {
+      if (!visible.overlaps(rect.inflate(imageHandleSize / c.zoom))) {
+        continue;
+      }
+      final border = Paint()
+        ..color = selectedColor
+        ..strokeWidth = 1.4 / c.zoom
+        ..style = PaintingStyle.stroke;
+      canvas.drawRect(rect, border);
+      final handle = imageHandleSize / c.zoom;
+      final fill = Paint()..color = Colors.white;
+      for (final corner in [
+        rect.topLeft,
+        rect.topRight,
+        rect.bottomLeft,
+        rect.bottomRight,
+      ]) {
+        final handleRect = Rect.fromCenter(
+          center: corner,
+          width: handle,
+          height: handle,
+        );
+        canvas.drawRect(handleRect, fill);
+        canvas.drawRect(handleRect, border);
       }
     }
 
@@ -335,6 +401,123 @@ class PatchPainter extends CustomPainter {
       path.lineTo(b.dx, b.dy);
     }
     return path;
+  }
+
+  /// One placed image: the decoded bitmap stretched to the
+  /// placement rect, or a placeholder (pale box, diagonals,
+  /// data-key label) while decoding / when the embedded data
+  /// is missing or undecodable.
+  void _paintImage(Canvas canvas, ArPatchImage image, Rect rect) {
+    final decoded = PatchImageCache.instance.imageFor(
+      controller.program.imageData[image.data],
+    );
+    if (decoded != null) {
+      canvas.drawImageRect(
+        decoded,
+        Rect.fromLTWH(
+          0,
+          0,
+          decoded.width.toDouble(),
+          decoded.height.toDouble(),
+        ),
+        rect,
+        Paint()..filterQuality = FilterQuality.medium,
+      );
+      return;
+    }
+    canvas.drawRect(rect, Paint()..color = const Color(0xFFEEEEEE));
+    final border = Paint()
+      ..color = const Color(0xFF9E9E9E)
+      ..strokeWidth = 1.0 / controller.zoom
+      ..style = PaintingStyle.stroke;
+    canvas.drawRect(rect, border);
+    canvas.drawLine(rect.topLeft, rect.bottomRight, border);
+    canvas.drawLine(rect.topRight, rect.bottomLeft, border);
+    final label = image.data.isEmpty ? 'image' : image.data;
+    final fontSize = math.min(12.0, math.min(rect.width, rect.height) / 3);
+    if (fontSize >= 4) {
+      final textPainter = TextPainter(
+        text: TextSpan(
+          text: label,
+          style: TextStyle(
+            color: const Color(0xFF616161),
+            fontFamily: PatchGeometry.boxFontFamily,
+            fontFamilyFallback: PatchGeometry.fontFallback,
+            fontSize: fontSize,
+            height: 1.0,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+        maxLines: 1,
+      )..layout(maxWidth: rect.width);
+      textPainter.paint(
+        canvas,
+        Offset(
+          rect.left + (rect.width - textPainter.width) / 2,
+          rect.top + (rect.height - textPainter.height) / 2,
+        ),
+      );
+    }
+  }
+
+  /// One button annotation: light fill, dark border (blue
+  /// when selected, like object boxes), a small IMG/PDF
+  /// marker at the left edge and the label centred,
+  /// truncated with an ellipsis when it does not fit.
+  void _paintButton(
+    Canvas canvas,
+    ArPatchButton button,
+    Rect rect,
+    bool selected,
+  ) {
+    canvas.drawRect(rect, Paint()..color = const Color(0xFFF0F3F6));
+    final border = Paint()
+      ..color = selected ? selectedColor : const Color(0xFF333333)
+      ..strokeWidth = (selected ? 1.6 : 1.0) / controller.zoom
+      ..style = PaintingStyle.stroke;
+    canvas.drawRect(rect, border);
+    final fontSize = math.min(12.0, rect.height * 0.5);
+    if (fontSize < 4) return;
+    TextPainter painter(String text, double size, Color color) => TextPainter(
+      text: TextSpan(
+        text: text,
+        style: TextStyle(
+          color: color,
+          fontFamily: PatchGeometry.boxFontFamily,
+          fontFamilyFallback: PatchGeometry.fontFallback,
+          fontSize: size,
+          height: 1.0,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+      maxLines: 1,
+    );
+    final marker = painter(
+      button.isPdf ? 'PDF' : 'IMG',
+      math.min(7.0, fontSize),
+      const Color(0xFF6E6E6E),
+    )..layout();
+    marker.paint(
+      canvas,
+      Offset(rect.left + 4, rect.top + (rect.height - marker.height) / 2),
+    );
+    final label = painter(
+      button.label,
+      fontSize,
+      selected ? selectedColor : Colors.black,
+    );
+    final maxLabelWidth = rect.width - marker.width - 16;
+    if (maxLabelWidth <= 0) return;
+    label
+      ..ellipsis = '...'
+      ..layout(maxWidth: maxLabelWidth);
+    label.paint(
+      canvas,
+      Offset(
+        rect.left + (rect.width - label.width) / 2,
+        rect.top + (rect.height - label.height) / 2,
+      ),
+    );
   }
 
   void _paintBox(Canvas canvas, ArInstance instance, bool selected) {
@@ -460,8 +643,14 @@ class PatchPainter extends CustomPainter {
     );
   }
 
-  void _drawDashedLine(Canvas canvas, Offset a, Offset b, Paint paint,
-      {required double dash, required double gap}) {
+  void _drawDashedLine(
+    Canvas canvas,
+    Offset a,
+    Offset b,
+    Paint paint, {
+    required double dash,
+    required double gap,
+  }) {
     final total = (b - a).distance;
     if (total == 0) return;
     final dir = (b - a) / total;
@@ -474,14 +663,38 @@ class PatchPainter extends CustomPainter {
   }
 
   void _drawDashedRect(Canvas canvas, Rect rect, Paint paint) {
-    _drawDashedLine(canvas, rect.topLeft, rect.topRight, paint,
-        dash: 4, gap: 3);
-    _drawDashedLine(canvas, rect.topRight, rect.bottomRight, paint,
-        dash: 4, gap: 3);
-    _drawDashedLine(canvas, rect.bottomRight, rect.bottomLeft, paint,
-        dash: 4, gap: 3);
-    _drawDashedLine(canvas, rect.bottomLeft, rect.topLeft, paint,
-        dash: 4, gap: 3);
+    _drawDashedLine(
+      canvas,
+      rect.topLeft,
+      rect.topRight,
+      paint,
+      dash: 4,
+      gap: 3,
+    );
+    _drawDashedLine(
+      canvas,
+      rect.topRight,
+      rect.bottomRight,
+      paint,
+      dash: 4,
+      gap: 3,
+    );
+    _drawDashedLine(
+      canvas,
+      rect.bottomRight,
+      rect.bottomLeft,
+      paint,
+      dash: 4,
+      gap: 3,
+    );
+    _drawDashedLine(
+      canvas,
+      rect.bottomLeft,
+      rect.topLeft,
+      paint,
+      dash: 4,
+      gap: 3,
+    );
   }
 
   @override

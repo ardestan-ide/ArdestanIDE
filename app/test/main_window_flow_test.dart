@@ -131,6 +131,8 @@ void main() {
     await tester.pumpAndSettle();
     for (final item in [
       'New Patch',
+      'Recent Projects',
+      'Examples',
       'Save',
       'Save As',
       'Export as PDF...',
@@ -154,6 +156,9 @@ void main() {
     ]) {
       expect(find.text(item), findsOneWidget, reason: 'Project > $item');
     }
+    // Recent Projects / Examples live in File, not Project.
+    expect(find.text('Recent Projects'), findsNothing);
+    expect(find.text('Examples'), findsNothing);
     // Close Project is disabled with no project open.
     final closeProject = tester.widget<MenuItemButton>(
       find.ancestor(

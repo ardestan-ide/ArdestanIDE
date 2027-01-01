@@ -156,13 +156,33 @@
 			"src": "ain_0",
 			"outletNo": 0,
 			"dest": "random_0",
-			"inletNo": 1
+			"inletNo": 1,
+			"points": [
+				[
+					326,
+					252.0
+				],
+				[
+					331.2,
+					252.0
+				]
+			]
 		},
 		{
 			"src": "trigger_0",
 			"outletNo": 1,
 			"dest": "ain_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					348.0,
+					217.0
+				],
+				[
+					326.0,
+					217.0
+				]
+			]
 		},
 		{
 			"src": "loadbang_0",
@@ -217,7 +237,7 @@
 		{
 			"x": 467,
 			"y": 332,
-			"comment": "----------------\n    outlets\n----------------\nAn integer value between 0 and \u0027the limit value - 1\u0027.\n\n----------------\n   arguments\n----------------\nfirst argument (optional)\n\n    The initial limit value.\n\nsecond argument (optional)\n\n    The random seed.",
+			"comment": "----------------\n    outlets\n----------------\nAn integer value between 0 and 'the limit value - 1'.\n\n----------------\n   arguments\n----------------\nfirst argument (optional)\n\n    The initial limit value.\n\nsecond argument (optional)\n\n    The random seed.",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,

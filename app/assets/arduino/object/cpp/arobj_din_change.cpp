@@ -13,6 +13,7 @@
 
 #include "ArdestanIDs.h"
 #include "Ardestan.h"
+#include "ArdestanPin.h"
 #include "arobj_din_change.h"
 
 //----------------------------------------------------------------------------
@@ -30,12 +31,10 @@ void init_func_din_change (ARObject*       self        ,
     ARValue v;
     v.i = -1;
     if (argc > 0){
-        if (argt[0] == ARMessageType::INT){
-            if (0 <= argv[0].i && argv[0].i <= 255){
-                v.i = (uint8_t)argv[0].i;
-                pinMode(v.i, INPUT_PULLUP);
-                fields->prev_value = digitalRead(v.i) != 0 ? 1 : 0;
-            }
+        v.i = ardestan_pin_argument(argt[0], argv[0], 255);
+        if (v.i >= 0){
+            pinMode(v.i, INPUT_PULLUP);
+            fields->prev_value = digitalRead(v.i) != 0 ? 1 : 0;
         }
     }
     

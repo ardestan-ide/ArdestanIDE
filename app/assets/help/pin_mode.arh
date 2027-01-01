@@ -119,13 +119,41 @@
 			"src": "trigger_0",
 			"outletNo": 1,
 			"dest": "symbol_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					152.0,
+					165
+				],
+				[
+					34.0,
+					165
+				]
+			]
 		},
 		{
 			"src": "trigger_0",
 			"outletNo": 0,
 			"dest": "int_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					34.0,
+					162.0
+				],
+				[
+					14,
+					162.0
+				],
+				[
+					14,
+					94
+				],
+				[
+					304.0,
+					94
+				]
+			]
 		},
 		{
 			"src": "symbol_0",
@@ -184,7 +212,7 @@
 		{
 			"x": 451,
 			"y": 363,
-			"comment": "----------------\n    outlets\n----------------\nThe pin_mode object has no outlet.\n\n----------------\n   arguments\n----------------\nfirst argument\n\n    The pin number.\n\nsecond argument (optional)\n\n    The initial mode: input, input_pullup or\n    output, applied at startup. For example,\n    pin_mode 13 output sets pin 13 to output\n    mode as soon as the Arduino starts.",
+			"comment": "----------------\n    outlets\n----------------\nThe pin_mode object has no outlet.\n\n----------------\n   arguments\n----------------\nfirst argument\n\n    The pin number.\n    A pin name D0-D69 or A0-A15 (e.g. D13, A1) may be\n    written instead of the pin number.\n\nsecond argument (optional)\n\n    The initial mode: input, input_pullup or\n    output, applied at startup. For example,\n    pin_mode 13 output sets pin 13 to output\n    mode as soon as the Arduino starts.",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,

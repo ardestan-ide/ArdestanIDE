@@ -412,7 +412,7 @@ class SketchWriter {
   /// file that is already there. [files] already holds the generated
   /// sketch and headers when library/framework files are copied, so
   /// this is what stops a user-defined object's `probe.cpp` (for
-  /// sketch `probe`), `ArdestanIDs.h`, `Ardestan.h`, ... from
+  /// sketch `probe`), `ArdestanIDs.h`, `Ardestan.h`, `ArdestanPin.h`, ... from
   /// silently overwriting them (or each other). Comparison is
   /// case-insensitive: the sketch folder may live on a
   /// case-insensitive filesystem.
@@ -460,13 +460,17 @@ class SketchWriter {
     }
   }
 
-  /// Copies `Ardestan.h` and the framework source (as `Ardestan.ino`)
+  /// Copies `Ardestan.h`, `ArdestanPin.h` (pin-name resolution
+  /// used by the pin objects) and the framework source (as `Ardestan.ino`)
   /// into [files].
   Future<void> copyArdestanFrameworkFiles(Map<String, String> files) async {
     final root = await _resolvedAssetsDir();
     final sep = Platform.pathSeparator;
     _addFile(files, 'Ardestan.h',
         await _readAsset('$root${sep}ardestan${sep}Ardestan.h'), 'Ardestan.h');
+    _addFile(files, 'ArdestanPin.h',
+        await _readAsset('$root${sep}ardestan${sep}ArdestanPin.h'),
+        'ArdestanPin.h');
     _addFile(
         files,
         'Ardestan.ino',

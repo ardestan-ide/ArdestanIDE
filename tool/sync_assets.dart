@@ -19,10 +19,25 @@
 /// The one exception is `app/assets/arduino-cli/` (the bundled signed
 /// arduino-cli.exe): it is app-only, has no canonical counterpart, is
 /// excluded from [bundledAssetKeys], and is never touched here.
+///
+/// Retired subtrees in [_unbundledDirs] (the old combined
+/// `examples/ArdestanTutorialProject/`, superseded by the 17
+/// per-tutorial example projects) are likewise excluded from the
+/// copies, the key list, and the pubspec coverage check, and neither
+/// the canonical copy nor the generated `app/assets/` copy is ever
+/// deleted by this tool: the files stay on disk, unbundled, until a
+/// human removes them and drops the exclusion.
 import 'dart:io';
 
 /// App-only subtree under `app/assets/`; never synced or deleted.
 const String _appOnlyDir = 'arduino-cli';
+
+/// Retired canonical subtrees kept on disk but not bundled: excluded
+/// from syncing, [bundledAssetKeys], and pubspec coverage, and their
+/// `app/assets/` copies are left untouched (never stale-deleted).
+const Set<String> _unbundledDirs = <String>{
+  'examples/ArdestanTutorialProject',
+};
 
 void main(List<String> args) {
   var check = false;
@@ -85,12 +100,13 @@ Directory? _repoRoot() {
 }
 
 /// Relative paths (posix separators) of every file and directory under
-/// [base], excluding the app-only [_appOnlyDir] subtree when
-/// [excludeAppOnly] is set. Non-file/non-directory entities (links
-/// etc.) are reported in [problems] instead of being followed.
+/// [base], excluding the [excludePrefixes] subtrees (the app-only
+/// [_appOnlyDir] and the retired [_unbundledDirs]). Non-file/
+/// non-directory entities (links etc.) are reported in [problems]
+/// instead of being followed.
 ({Set<String> files, Set<String> dirs}) _tree(
   Directory base, {
-  required bool excludeAppOnly,
+  required Set<String> excludePrefixes,
   required List<String> problems,
   required String label,
 }) {
@@ -99,8 +115,9 @@ Directory? _repoRoot() {
   if (!base.existsSync()) return (files: files, dirs: dirs);
   for (final entity in base.listSync(recursive: true, followLinks: false)) {
     final rel = _relative(entity.path, base.path);
-    if (excludeAppOnly &&
-        (rel == _appOnlyDir || rel.startsWith('$_appOnlyDir/'))) {
+    if (excludePrefixes.any(
+      (prefix) => rel == prefix || rel.startsWith('$prefix/'),
+    )) {
       continue;
     }
     if (entity is File) {
@@ -213,13 +230,13 @@ int _run(Directory root, {required bool check}) {
   final problems = <String>[];
   final canonical = _tree(
     canonicalDir,
-    excludeAppOnly: false,
+    excludePrefixes: _unbundledDirs,
     problems: problems,
     label: 'assets',
   );
   final app = _tree(
     appAssetsDir,
-    excludeAppOnly: true,
+    excludePrefixes: <String>{_appOnlyDir, ..._unbundledDirs},
     problems: problems,
     label: 'app/assets',
   );
@@ -366,7 +383,8 @@ int _run(Directory root, {required bool check}) {
 
   // Sync: copy missing/differing, delete stale inside generated
   // subdirectories, prune their now-empty stale directories. Unknown
-  // top-level entries and app/assets/arduino-cli/ are left untouched.
+  // top-level entries, app/assets/arduino-cli/, and the retired
+  // _unbundledDirs copies are left untouched.
   var copied = 0;
   for (final rel in [...missing, ...differing]) {
     final dest = File(_join(appAssetsDir.path, rel));

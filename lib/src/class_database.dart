@@ -626,7 +626,44 @@ class ArClassInfo {
     };
   }
 
+  /// Pin-argument positions of the native pin objects: a symbol
+  /// there must be a pin name, D0-D69 or A0-A15 (case-insensitive,
+  /// resolved in ArdestanPin.h), not an arbitrary symbol that
+  /// would silently mean "no pin". Integers keep their historic
+  /// behaviour (out-of-range values are inert at runtime), and a
+  /// `$n` parameter is checked after substitution.
+  static const Map<String, List<int>> _pinArgPositions = {
+    'ain': [0],
+    'din': [0],
+    'din_change': [0],
+    'dout': [0],
+    'aout': [0],
+    'pin_mode': [0],
+    'servo': [0],
+    'tone': [0],
+    'uln2003': [0, 1, 2, 3],
+  };
+
+  static final RegExp _pinNameRe = RegExp(r'^([DA])(0|[1-9][0-9]*)$');
+
+  static bool isPinName(String value) {
+    final m = _pinNameRe.firstMatch(value.toUpperCase());
+    if (m == null) return false;
+    final n = int.parse(m.group(2)!);
+    return m.group(1) == 'D' ? n <= 69 : n <= 15;
+  }
+
   String? _semanticError(List<String> args) {
+    if (!isUserDefined && !isSubpatch) {
+      for (final i in _pinArgPositions[className] ?? const <int>[]) {
+        if (i < args.length &&
+            argTypeOf(args[i]) == 'SYM_ID' &&
+            !isPinName(args[i])) {
+          return 'Argument #$i (pin) must be a pin number or a '
+              'pin name D0-D69 / A0-A15, not ${args[i]}.';
+        }
+      }
+    }
     // pin_mode's optional second argument is the initial mode;
     // init_func_pin_mode only honours these three symbols, so
     // anything else (a typo such as `outpu`) is an error here

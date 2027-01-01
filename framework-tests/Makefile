@@ -59,7 +59,7 @@ $(BUILD)/objects_test: objects_test.cpp mock/mock_arduino.cpp \
 		$(FRAMEWORK)/Ardestan.cpp \
 		$(OBJECT_SOURCES) -o $@
 
-test: all objects-check
+test: all objects-check pin-variant-check
 	./$(BUILD)/framework_test
 	./$(BUILD)/framework_test --only call_depth
 	./$(BUILD)/progmem_test
@@ -83,3 +83,13 @@ clean:
 	rm -rf $(BUILD)
 
 .PHONY: all test clean objects-check
+
+# ArdestanPin.h against simulated Uno / Nano ESP32 / ESP8266
+# board cores (macro vs constexpr vs static const pin names).
+pin-variant-check:
+	@for v in 1 2 3; do \
+		$(CXX) -std=c++17 -Wall -Wextra -DPIN_VARIANT=$$v \
+			-Imock -I$(FRAMEWORK) pin_variant_check.cpp \
+			-o $(BUILD)/pin_variant_$$v && \
+		./$(BUILD)/pin_variant_$$v || exit 1; \
+	done

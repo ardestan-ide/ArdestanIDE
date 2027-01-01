@@ -158,7 +158,17 @@
 			"src": "din_change_0",
 			"outletNo": 0,
 			"dest": "string_0",
-			"inletNo": 1
+			"inletNo": 1,
+			"points": [
+				[
+					467,
+					168.5
+				],
+				[
+					475.0,
+					168.5
+				]
+			]
 		},
 		{
 			"src": "string_0",
@@ -197,7 +207,7 @@
 		{
 			"x": 6,
 			"y": 332,
-			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n   When the spigot object receives an input value at the left\n   inlet, it outputs the input value as it is when it is open.\n   When it is closed, it simply ignores the input value and\n   does nothing.\n\nright inlet\n\n   When it receives an integer or float value, the spigot object\n   sets its state to \u0027open\u0027 when the input value is non-zero, and\n   to \u0027closed\u0027 when the input value is zero.\n",
+			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n   When the spigot object receives an input value at the left\n   inlet, it outputs the input value as it is when it is open.\n   When it is closed, it simply ignores the input value and\n   does nothing.\n\nright inlet\n\n   When it receives an integer or float value, the spigot object\n   sets its state to 'open' when the input value is non-zero, and\n   to 'closed' when the input value is zero.\n",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,

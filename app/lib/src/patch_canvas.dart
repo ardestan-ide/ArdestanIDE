@@ -6,14 +6,25 @@ import 'package:flutter/services.dart';
 
 import 'editor_state.dart';
 import 'geometry.dart';
+import 'patch_image_cache.dart';
 import 'patch_painter.dart';
-
-export 'patch_painter.dart' show boxBackground, invalidColor, selectedColor;
 
 part 'patch_canvas_inline_editor.dart';
 part 'patch_canvas_mouse.dart';
 
-enum _DragMode { none, moveSelection, connect, pan, rubberBand, bendPoint }
+enum _DragMode {
+  none,
+  moveSelection,
+  connect,
+  pan,
+  rubberBand,
+  bendPoint,
+  resizeImage,
+  resizeButton,
+}
+
+/// Which corner of a selected image a resize drag grabbed.
+enum _ImageCorner { topLeft, topRight, bottomLeft, bottomRight }
 
 /// Platform menu-shortcut modifier only (Java
 /// getMenuShortcutKeyMaskEx): Cmd on macOS, Ctrl elsewhere.
@@ -22,18 +33,28 @@ bool _platformModifierPressed() => defaultTargetPlatform == TargetPlatform.macOS
     ? HardwareKeyboard.instance.isMetaPressed
     : HardwareKeyboard.instance.isControlPressed;
 
-/// The patch canvas: object boxes, comments, connections, with
-/// click/shift selection, drag move, outlet->inlet connection drag,
-/// pan (drag empty space / right-drag), rubber-band (shift+drag
-/// empty space), wheel pan and Ctrl+wheel zoom, double-click edit,
-/// right-click context menu (put object/comment here, edit, cut/
-/// copy/paste, delete, select all, undo/redo).
+/// The patch canvas: object boxes, comments, images, buttons
+/// and connections in layer order (z), with click/shift
+/// selection (topmost element wins), drag move, image corner
+/// resize (aspect-locked, Shift for free), button corner
+/// resize (free, min 60x20), outlet->inlet connection drag,
+/// pan (drag empty space / right-drag), rubber-band
+/// (shift+drag empty space), wheel pan and Ctrl+wheel zoom,
+/// double-click edit (double-click a button opens its
+/// embedded document), right-click context menu (put object/
+/// comment, insert image/button here, open button, edit,
+/// layer order, duplicate, cut/copy/paste, delete, select
+/// all, undo/redo).
 class PatchCanvas extends StatefulWidget {
   const PatchCanvas({
     super.key,
     required this.controller,
     this.onOpenHelp,
     this.onEditCommentDialog,
+    this.onInsertImage,
+    this.onInsertButtonImage,
+    this.onInsertButtonPdf,
+    this.onOpenButton,
     this.focusNode,
   });
 
@@ -44,13 +65,29 @@ class PatchCanvas extends StatefulWidget {
 
   /// Open the comment dialog (Java CommentBoxDialog) for a comment.
   final void Function(int index, ArComment comment)? onEditCommentDialog;
+
+  /// Insert an image with its top-left corner at the given
+  /// patch position (context menu). The host shows the file
+  /// dialog and performs the import.
+  final void Function(Offset patchPos)? onInsertImage;
+
+  /// Insert a button annotation (image / PDF) with its
+  /// top-left corner at the given patch position (context
+  /// menu). The host shows the file dialog and label prompt.
+  final void Function(Offset patchPos)? onInsertButtonImage;
+  final void Function(Offset patchPos)? onInsertButtonPdf;
+
+  /// Open a button's embedded document (double-click /
+  /// context-menu Open). The host shows the image popup or
+  /// opens the PDF tab.
+  final void Function(ArPatchButton button)? onOpenButton;
   final FocusNode? focusNode;
 
   @override
   State<PatchCanvas> createState() => PatchCanvasState();
 }
 
-enum _EditKind { newObject, editObject, newComment, editComment }
+enum _EditKind { newObject, editObject, newComment }
 
 class PatchCanvasState extends State<PatchCanvas> {
   _DragMode _mode = _DragMode.none;
@@ -75,6 +112,14 @@ class PatchCanvasState extends State<PatchCanvas> {
   ArConnection? _bendConnection;
   ArWirePoint? _bendPoint;
 
+  // Image resize drag: image held by identity, its rect at
+  // drag start, and the grabbed corner (opposite corner is
+  // the fixed anchor).
+  ArPatchImage? _resizeImage;
+  ArPatchButton? _resizeButton;
+  Rect _resizeStartRect = Rect.zero;
+  _ImageCorner _resizeCorner = _ImageCorner.bottomRight;
+
   DateTime? _lastTapTime;
   Offset _lastTapScreen = Offset.zero;
 
@@ -86,15 +131,12 @@ class PatchCanvasState extends State<PatchCanvas> {
   // Inline text editing on the canvas (Java style, no dialog).
   _EditKind? _editKind;
   String? _editInstanceName;
-  int? _editCommentIndex;
 
-  /// Document the edit session belongs to, and the comment object
-  /// being edited. A commit that finds a different active
-  /// document (tab switch/reorder underneath the editor) or a
-  /// vanished comment discards the text instead of applying it
-  /// to the wrong patch/comment (bug audit H1/H3).
+  /// Document the edit session belongs to. A commit that finds
+  /// a different active document (tab switch/reorder underneath
+  /// the editor) discards the text instead of applying it to
+  /// the wrong patch (bug audit H1/H3).
   int? _editDocumentId;
-  ArComment? _editCommentRef;
   Offset _editPatchPos = Offset.zero;
   final TextEditingController _editText = TextEditingController();
   final FocusNode _editFocus = FocusNode();
@@ -108,8 +150,7 @@ class PatchCanvasState extends State<PatchCanvas> {
   DateTime? _completionAcceptedAt;
 
   bool get isEditing => _editKind != null;
-  bool get _editingComment =>
-      _editKind == _EditKind.newComment || _editKind == _EditKind.editComment;
+  bool get _editingComment => _editKind == _EditKind.newComment;
 
   @override
   void dispose() {
@@ -132,14 +173,6 @@ class PatchCanvasState extends State<PatchCanvas> {
     Offset(instance.x.toDouble(), instance.y.toDouble()),
     instance.boxText,
     instanceName: instance.instanceName,
-    selectAll: true,
-  );
-
-  void startEditComment(int index, ArComment comment) => _beginEdit(
-    _EditKind.editComment,
-    Offset(comment.x.toDouble(), comment.y.toDouble()),
-    comment.comment,
-    commentIndex: index,
     selectAll: true,
   );
 
@@ -168,12 +201,16 @@ class PatchCanvasState extends State<PatchCanvas> {
   Size _viewSize = Size.zero;
   Map<String, Offset> _dragStartInstances = {};
   Map<int, Offset> _dragStartComments = {};
+  Map<int, Offset> _dragStartImages = {};
+  Map<int, Offset> _dragStartButtons = {};
 
   /// Alignment guides of the current object drag (empty when
   /// not snapped / snap disabled by Option/Alt or Ctrl).
   List<SnapGuide> _snapGuides = const [];
   Set<String> _rubberBaseInstances = {};
   Set<int> _rubberBaseComments = {};
+  Set<int> _rubberBaseImages = {};
+  Set<int> _rubberBaseButtons = {};
 
   Offset _toPatch(Offset screen) => (screen - c.pan) / c.zoom;
 
@@ -186,11 +223,14 @@ class PatchCanvasState extends State<PatchCanvas> {
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
-      animation: c,
+      // Also repaint when an image decode lands (placeholder
+      // becomes the bitmap).
+      animation: Listenable.merge([c, PatchImageCache.instance]),
       builder: (context, _) {
         return LayoutBuilder(
           builder: (context, constraints) {
             _viewSize = constraints.biggest;
+            final hoverError = _hoverError();
             return Stack(
               children: [
                 Listener(
@@ -204,6 +244,8 @@ class PatchCanvasState extends State<PatchCanvas> {
                     _connectSrc = null;
                     _bendConnection = null;
                     _bendPoint = null;
+                    _resizeImage = null;
+                    _resizeButton = null;
                     _snapGuides = const [];
                     setState(() {});
                   },
@@ -217,13 +259,17 @@ class PatchCanvasState extends State<PatchCanvas> {
                       // but only when nothing else is selected, so
                       // crossing a cord on the way to a menu does
                       // not destroy a multi-selection (M2).
-                      final conn = _connectionAt(patch);
+                      final hit = _topHitAt(patch);
+                      final conn =
+                          (hit != null && hit.kind == ArLayerKind.connection)
+                          ? hit.index
+                          : null;
                       if (conn != null &&
-                          _instanceAt(patch) == null &&
-                          _commentAt(patch) == null &&
                           c.selectedConnection != conn &&
                           c.selectedInstances.isEmpty &&
-                          c.selectedComments.isEmpty) {
+                          c.selectedComments.isEmpty &&
+                          c.selectedImages.isEmpty &&
+                          c.selectedButtons.isEmpty) {
                         c.selectConnection(conn);
                       }
                       _hoverPatch = patch;
@@ -265,10 +311,6 @@ class PatchCanvasState extends State<PatchCanvas> {
                           editingInstanceName: _editKind == _EditKind.editObject
                               ? _editInstanceName
                               : null,
-                          editingCommentIndex:
-                              _editKind == _EditKind.editComment
-                              ? _editCommentIndex
-                              : null,
                           hoverConnection: _hoverPatch == null
                               ? null
                               : _hoverConnectionAt(_hoverPatch!),
@@ -285,12 +327,12 @@ class PatchCanvasState extends State<PatchCanvas> {
                   ),
                 ),
                 if (isEditing) _inlineEditor(),
-                if (_hoverError() != null)
+                if (hoverError != null)
                   Positioned(
                     left: 6,
                     top: 4,
                     child: Text(
-                      _hoverError()!,
+                      hoverError,
                       style: const TextStyle(color: invalidColor, fontSize: 12),
                     ),
                   ),

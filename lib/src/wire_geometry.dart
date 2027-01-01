@@ -35,17 +35,6 @@ ArWirePoint wireJumpNormal(double ux, double uy) {
   return ArWirePoint(nx, ny);
 }
 
-/// The full polyline of a cord from outlet centre [a] to inlet
-/// centre [b]: the endpoints with the bend points between them.
-/// The bend points are the connection's own objects (not
-/// copies), so a drag mutating one shows up here at once.
-List<ArWirePoint> wirePolyline(
-  ArConnection connection,
-  ArWirePoint a,
-  ArWirePoint b,
-) =>
-    <ArWirePoint>[a, ...connection.points, b];
-
 /// Length of the vertical stub a cord keeps at each port
 /// when routed orthogonally, in patch units: it always
 /// leaves the outlet straight downwards for at least this

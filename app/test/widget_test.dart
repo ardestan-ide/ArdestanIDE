@@ -103,11 +103,12 @@ void main() {
     expect(controller.program.connections, hasLength(1));
   });
 
-  test('window title follows the Java format', () {
+  test('window title is Ardestan-IDE plus the Java format', () {
     final controller = EditorController(db: testDb());
     expect(
       controller.windowTitle,
-      'no project selected yet: no board selected@no port selected',
+      'Ardestan-IDE \u2014 no project selected yet: '
+      'no board selected@no port selected',
     );
   });
 

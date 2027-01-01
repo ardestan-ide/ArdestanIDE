@@ -129,6 +129,24 @@ double jsonDouble(JsonObject json, String key, [double fallback = 0]) {
   return n;
 }
 
+/// Nullable double field: a finite JSON number (ints widen),
+/// or null when missing/null. Used for the optional `z`
+/// layer-order field, where null means "use the kind default"
+/// and the key is omitted on save. A numeric string or a
+/// non-finite value is a file-format error, as in [jsonDouble].
+double? jsonDoubleOrNull(JsonObject json, String key) {
+  final v = json[key];
+  if (v == null) return null;
+  if (v is! num) {
+    throw FormatException('field "$key" must be a number: $v');
+  }
+  final n = v.toDouble();
+  if (!n.isFinite) {
+    throw FormatException('field "$key" is not a finite number: $v');
+  }
+  return n;
+}
+
 /// String list field; missing/null becomes an empty list
 /// (class-database `argTypes` etc.). A non-list value or a
 /// non-string element is a file-format error; a null element

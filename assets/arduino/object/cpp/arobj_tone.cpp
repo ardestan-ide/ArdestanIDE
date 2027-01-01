@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "ArdestanIDs.h"
 #include "Ardestan.h"
+#include "ArdestanPin.h"
 
 #include "arobj_tone.hpp"
 
@@ -38,8 +39,9 @@ void init_func_tone(
 	
 	
 	//pin no.
-	if (argc < 1 || argt[0] != ARMessageType::INT ||
-	    argv[0].i < 0 || 127 <= argv[0].i){
+	int32_t pin_no = (argc < 1) ? -1 :
+	    ardestan_pin_argument(argt[0], argv[0], 126);
+	if (pin_no < 0){
 		//treat 127 as an invalid value.
 		//(we expect there are not that many pins on the Arduino).
 		//out-of-range pins must be rejected here: pin_no is a
@@ -48,7 +50,7 @@ void init_func_tone(
 		return;
 	}
 
-	fields->pin_no = (uint8_t)argv[0].i;
+	fields->pin_no = (uint8_t)pin_no;
 
 	//duration
 	if (argc < 2){

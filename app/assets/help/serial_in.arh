@@ -53,7 +53,7 @@
 			"instanceName": "serial_1",
 			"className": "serial",
 			"x": 5,
-			"y": 645,
+			"y": 709,
 			"w": 120,
 			"h": 16,
 			"numOfInlets": 2,
@@ -171,7 +171,7 @@
 			"instanceName": "serial_print_0",
 			"className": "serial_print",
 			"x": 137,
-			"y": 645,
+			"y": 709,
 			"w": 128,
 			"h": 16,
 			"numOfInlets": 3,
@@ -184,7 +184,7 @@
 			"instanceName": "serial_println_2",
 			"className": "serial_println",
 			"x": 282,
-			"y": 645,
+			"y": 709,
 			"w": 144,
 			"h": 16,
 			"numOfInlets": 3,
@@ -197,7 +197,7 @@
 			"instanceName": "string_0",
 			"className": "string",
 			"x": 9,
-			"y": 330,
+			"y": 366,
 			"w": 136,
 			"h": 16,
 			"numOfInlets": 2,
@@ -250,7 +250,7 @@
 			"instanceName": "serial_println_3",
 			"className": "serial_println",
 			"x": 9,
-			"y": 368,
+			"y": 420,
 			"w": 144,
 			"h": 16,
 			"numOfInlets": 3,
@@ -265,13 +265,41 @@
 			"src": "trigger_0",
 			"outletNo": 1,
 			"dest": "serial_in_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					457.0,
+					192
+				],
+				[
+					451,
+					192
+				]
+			]
 		},
 		{
 			"src": "serial_in_1",
 			"outletNo": 1,
 			"dest": "serial_println_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					207.13,
+					232.0
+				],
+				[
+					147.0,
+					232.0
+				],
+				[
+					147.0,
+					289.0
+				],
+				[
+					126.0,
+					289.0
+				]
+			]
 		},
 		{
 			"src": "loadbang_0",
@@ -283,7 +311,25 @@
 			"src": "serial_in_1",
 			"outletNo": 2,
 			"dest": "serial_println_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					277.27,
+					271
+				],
+				[
+					147.0,
+					271
+				],
+				[
+					147.0,
+					273.0
+				],
+				[
+					126.0,
+					273.0
+				]
+			]
 		},
 		{
 			"src": "trigger_1",
@@ -295,13 +341,33 @@
 			"src": "serial_in_0",
 			"outletNo": 1,
 			"dest": "serial_println_1",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					563.13,
+					256.0
+				],
+				[
+					451.0,
+					256.0
+				]
+			]
 		},
 		{
 			"src": "serial_in_1",
 			"outletNo": 3,
 			"dest": "serial_println_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					347.4,
+					289.0
+				],
+				[
+					126.0,
+					289.0
+				]
+			]
 		},
 		{
 			"src": "serial_in_0",
@@ -313,37 +379,101 @@
 			"src": "serial_in_0",
 			"outletNo": 3,
 			"dest": "serial_println_1",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					787.4,
+					268.0
+				],
+				[
+					451.0,
+					268.0
+				]
+			]
 		},
 		{
 			"src": "serial_in_0",
 			"outletNo": 2,
 			"dest": "serial_println_1",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					675.27,
+					266
+				],
+				[
+					451.0,
+					266
+				]
+			]
 		},
 		{
 			"src": "trigger_1",
 			"outletNo": 1,
 			"dest": "serial_println_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					132.0,
+					262.0
+				],
+				[
+					109.2,
+					262.0
+				],
+				[
+					109.2,
+					289.0
+				],
+				[
+					126.0,
+					289.0
+				]
+			]
 		},
 		{
 			"src": "bang_0",
 			"outletNo": 0,
 			"dest": "string_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					14,
+					352
+				],
+				[
+					13.0,
+					352
+				]
+			]
 		},
 		{
 			"src": "serial_in_1",
 			"outletNo": 0,
 			"dest": "trigger_1",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					14,
+					222.0
+				]
+			]
 		},
 		{
 			"src": "trigger_0",
 			"outletNo": 0,
 			"dest": "serial_in_1",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					339.0,
+					192
+				],
+				[
+					137,
+					192
+				]
+			]
 		},
 		{
 			"src": "string_0",
@@ -375,7 +505,7 @@
 		},
 		{
 			"x": 6,
-			"y": 397,
+			"y": 461,
 			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n    When it receives a symbol: bang, the serial_in object puts itself into\n    the FIFO queue to receive the serial input. When its turn comes, it begins\n    receiving the input as specified by the arguments.\n\n    When an input string is received, it converts the input to a value\n    as specified by each argument and sends it out from the associated\n    outlet as a value of the given type.",
 			"fontName": "Courier",
 			"fontSize": 12.0,
@@ -385,7 +515,7 @@
 		},
 		{
 			"x": 6,
-			"y": 597,
+			"y": 661,
 			"comment": "----------------\n    see also\n----------------\n\n\n\n\n\n\n\n",
 			"fontName": "Courier",
 			"fontSize": 12.0,
@@ -395,7 +525,7 @@
 		},
 		{
 			"x": 535,
-			"y": 397,
+			"y": 461,
 			"comment": "----------------\n    outlets\n----------------\nEach outlet is associated with each argument given. The arguments are processed in the \norder from the right to the left.\n\n----------------\n   arguments\n----------------\nargument(s)\n\n    The serial_in object requires at least one argument. Each argument must be a symbol,\n    integer (or i), float (or f), or a string, standing for the type to which the serial_in\n    object converts an input null-terminated ASCII string.",
 			"fontName": "Courier",
 			"fontSize": 12.0,
@@ -415,7 +545,7 @@
 		},
 		{
 			"x": 248,
-			"y": 331,
+			"y": 395,
 			"comment": "Use the Serial Monitor and send the input values one by one, in this order:\nstring, float, integer, string (for the right serial_in object)\ninteger, string, float, float   (for the left serial_in object).",
 			"fontName": "Courier",
 			"fontSize": 12.0,

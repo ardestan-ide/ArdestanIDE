@@ -20,10 +20,26 @@
 ///    outlet rects 8x2 with the first and last flush with the box
 ///    edges, Courier text with baseline at 0.75 of the box height;
 ///  * connections: polylines through any bend points, width 1.2,
-///    from outlet centre to inlet centre, drawn on top; a cord
-///    with the jump symbol hops (semicircle arc) over cords it
-///    crosses, as on the canvas;
-///  * comments first (as on the canvas), coloured, multi-line;
+///    from outlet centre to inlet centre; a cord with the jump
+///    symbol hops (semicircle arc) over cords it crosses, as on
+///    the canvas;
+///  * comments coloured, multi-line;
+///  * placed images embedded as image XObjects (PNG/JPEG/GIF
+///    decoded by `pdf_image.dart`; WebP/corrupt/missing data
+///    draws a labelled placeholder box);
+///  * button annotations drawn as labelled buttons in layer
+///    order, and each button's embedded document appended
+///    after the patch page: an image attachment as an extra
+///    full page (image fit to the page, captioned with the
+///    button label / file name) so it can be printed with the
+///    patch, a PDF attachment as a note page stating the PDF
+///    is embedded in the `.ard` file (name and size). With no
+///    buttons the export is the single patch page, unchanged;
+///  * everything drawn in layer order (effective z, then kind,
+///    then index -- [ArProgram.layerOrder]), so at the defaults
+///    wires sit under images under comments/object boxes under
+///    buttons, as on the canvas, and an explicit `z` restacks
+///    the PDF exactly as it restacks the canvas;
 ///  * invalid objects: red dashed frame, no inlets/outlets;
 ///  * hand-written PDF 1.4, FlateDecode content stream
 ///    (dart:io [ZLibEncoder]), classic xref table.
@@ -55,12 +71,14 @@
 /// and glyph outlines.
 library;
 
+import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 
 import 'errors.dart';
 import 'model.dart';
 import 'pdf_document.dart';
+import 'pdf_image.dart';
 import 'wire_geometry.dart';
 import 'truetype_font.dart';
 
@@ -128,6 +146,18 @@ class PatchPdfGenerator {
       maxX = math.max(maxX, c.x + _commentWidth(c));
       maxY = math.max(maxY, c.y + _commentHeight(c));
     }
+    for (final image in program.images) {
+      minX = math.min(minX, image.x.toDouble());
+      minY = math.min(minY, image.y.toDouble());
+      maxX = math.max(maxX, image.x + _imageWidth(image));
+      maxY = math.max(maxY, image.y + _imageHeight(image));
+    }
+    for (final button in program.buttons) {
+      minX = math.min(minX, button.x.toDouble());
+      minY = math.min(minY, button.y.toDouble());
+      maxX = math.max(maxX, button.x + _buttonWidth(button));
+      maxY = math.max(maxY, button.y + _buttonHeight(button));
+    }
     // Bend points can route a cord outside the boxes/comments
     // bounds; include them (of drawable cords only) so the
     // whole wire fits the page.
@@ -178,32 +208,116 @@ class PatchPdfGenerator {
     // than ASCII (audit L4).
     final fonts = _LazyFontResolver();
 
-    // Comments first, as on the canvas.
-    for (final c in program.comments) {
-      _appendComment(cs, c, fonts);
+    // Decode placed images once per distinct embedded entry:
+    // several placements of one image share one XObject.
+    final xobjects = <PdfImageXObject>[];
+    final xobjectByContent = <String, String>{}; // content -> name
+    final imageResource = <int, String?>{}; // placement -> name
+    for (var i = 0; i < program.images.length; i++) {
+      final data = program.imageData[program.images[i].data];
+      if (data == null) {
+        imageResource[i] = null;
+        continue;
+      }
+      final contentKey = '${data.mime}\n${data.base64}';
+      var name = xobjectByContent[contentKey];
+      if (name == null) {
+        final payload = decodeImageForPdf(data);
+        if (payload == null) {
+          imageResource[i] = null;
+          continue;
+        }
+        name = 'Im${xobjects.length + 1}';
+        xobjectByContent[contentKey] = name;
+        xobjects.add(PdfImageXObject(
+          name: name,
+          width: payload.width,
+          height: payload.height,
+          colorSpace: payload.colorSpace,
+          filter: payload.filter,
+          stream: payload.stream,
+          decodeArray: payload.decodeArray,
+          alphaStream: payload.alphaStream,
+        ));
+      }
+      imageResource[i] = name;
     }
 
-    // Object boxes.
-    for (final i in program.instances) {
-      _appendObjectBox(cs, i, fonts);
+    // Button image attachments decode the same way, sharing
+    // the XObject pool (an attachment identical to a placed
+    // image, or to another button's, embeds once). PDF
+    // attachments and missing/undecodable data get no
+    // XObject; their extra page is a note page instead.
+    final buttonResource = <int, PdfImageXObject?>{};
+    for (var i = 0; i < program.buttons.length; i++) {
+      final button = program.buttons[i];
+      if (button.isPdf) {
+        buttonResource[i] = null;
+        continue;
+      }
+      final data = program.attachmentData[button.data];
+      if (data == null) {
+        buttonResource[i] = null;
+        continue;
+      }
+      final contentKey = '${data.mime}\n${data.base64}';
+      var name = xobjectByContent[contentKey];
+      if (name == null) {
+        final payload = decodeImageForPdf(
+          ArImageData(mime: data.mime, base64: data.base64),
+        );
+        if (payload == null) {
+          buttonResource[i] = null;
+          continue;
+        }
+        name = 'Im${xobjects.length + 1}';
+        xobjectByContent[contentKey] = name;
+        xobjects.add(
+          PdfImageXObject(
+            name: name,
+            width: payload.width,
+            height: payload.height,
+            colorSpace: payload.colorSpace,
+            filter: payload.filter,
+            stream: payload.stream,
+            decodeArray: payload.decodeArray,
+            alphaStream: payload.alphaStream,
+          ),
+        );
+      }
+      buttonResource[i] = xobjects.firstWhere((x) => x.name == name);
     }
 
-    // Connections on top, as on the canvas.
-    cs.write('0 0 0 RG\n1.2 w\n');
+    // Everything in layer order, as on the canvas. Cord
+    // polylines are computed up front: a jump-symbol cord
+    // needs every other cord's segments to find its crossings.
     final polylines = <List<ArWirePoint>?>[
       for (final c in program.connections)
         _connectionPolyline(c, nameToInstance),
     ];
-    for (var i = 0; i < program.connections.length; i++) {
-      final polyline = polylines[i];
-      if (polyline == null) continue;
-      final crossings = program.connections[i].jump
-          ? wireJumpCrossings(polyline, [
-              for (var j = 0; j < polylines.length; j++)
-                if (j != i && polylines[j] != null) polylines[j]!,
-            ])
-          : const <WireJumpCrossing>[];
-      _appendConnection(cs, polyline, crossings);
+    for (final item in program.layerOrder()) {
+      switch (item.kind) {
+        case ArLayerKind.connection:
+          final i = item.index;
+          final polyline = polylines[i];
+          if (polyline == null) continue;
+          cs.write('0 0 0 RG\n1.2 w\n');
+          final crossings = program.connections[i].jump
+              ? wireJumpCrossings(polyline, [
+                  for (var j = 0; j < polylines.length; j++)
+                    if (j != i && polylines[j] != null) polylines[j]!,
+                ])
+              : const <WireJumpCrossing>[];
+          _appendConnection(cs, polyline, crossings);
+        case ArLayerKind.image:
+          _appendImage(cs, item.image!, imageResource[item.index], fonts);
+        case ArLayerKind.comment:
+          _appendComment(cs, item.comment!, fonts);
+        case ArLayerKind.instance:
+          _appendObjectBox(cs, item.instance!, fonts);
+        case ArLayerKind.button:
+          _appendButton(cs, item.button!, fonts);
+      }
     }
     cs.write('Q\n');
 
@@ -212,6 +326,19 @@ class PatchPdfGenerator {
       pageWidth: pageW,
       pageHeight: pageH,
       title: title,
+      // Only the placed images' XObjects belong to the patch
+      // page's resources; attachment-only XObjects are
+      // referenced by their extra pages (assemble shares an
+      // XObject named on several pages).
+      images: [
+        for (final xobject in xobjects)
+          if (imageResource.values.contains(xobject.name)) xobject,
+      ],
+      extraPages: [
+        for (var i = 0; i < program.buttons.length; i++)
+          _attachmentPage(
+              program, program.buttons[i], buttonResource[i], fonts),
+      ],
     );
   }
 
@@ -239,6 +366,263 @@ class PatchPdfGenerator {
       text = text.substring(0, text.length - 1);
     }
     return text;
+  }
+
+  // ----------------------------------------------------------
+  // Placed images
+
+  /// Display size of a placed image: the stored size, with a
+  /// non-positive dimension (hand-edited file) read as 100 so
+  /// bounds and drawing stay finite. The canvas geometry uses
+  /// the same rule.
+  static double _imageWidth(ArPatchImage image) =>
+      image.w > 0 ? image.w.toDouble() : 100;
+  static double _imageHeight(ArPatchImage image) =>
+      image.h > 0 ? image.h.toDouble() : 100;
+
+  /// One placed image: its XObject painted into the placement
+  /// rect, or a placeholder (grey box, diagonals, data-key
+  /// label) when the embedded data is missing or in a format
+  /// the exporter cannot embed (WebP, corrupt data).
+  static void _appendImage(StringBuffer cs, ArPatchImage image,
+      String? resourceName, _LazyFontResolver fonts) {
+    final w = _imageWidth(image);
+    final h = _imageHeight(image);
+    final x = image.x.toDouble();
+    final y = image.y.toDouble();
+    if (resourceName != null) {
+      // The unit square maps to the placement rect; the
+      // negative height flips the image upright in patch
+      // coordinates (y down), inside the page cm flip.
+      cs.write('q ${pdfNumber(w, 2)} 0 0 ${pdfNumber(-h, 2)} '
+          '${pdfNumber(x, 2)} ${pdfNumber(y + h, 2)} cm '
+          '/$resourceName Do Q\n');
+      return;
+    }
+    cs.write('0.93 0.93 0.93 rg ${pdfNumber(x, 2)} ${pdfNumber(y, 2)} '
+        '${pdfNumber(w, 2)} ${pdfNumber(h, 2)} re f\n');
+    cs.write('0.5 0.5 0.5 RG\n1 w\n'
+        '${pdfNumber(x, 2)} ${pdfNumber(y, 2)} '
+        '${pdfNumber(w, 2)} ${pdfNumber(h, 2)} re S '
+        '${pdfNumber(x, 2)} ${pdfNumber(y, 2)} m '
+        '${pdfNumber(x + w, 2)} ${pdfNumber(y + h, 2)} l '
+        '${pdfNumber(x + w, 2)} ${pdfNumber(y, 2)} m '
+        '${pdfNumber(x, 2)} ${pdfNumber(y + h, 2)} l S\n');
+    final label = image.data.isEmpty ? 'image' : image.data;
+    final fontSize = math.min(12.0, math.min(w, h) / 3);
+    if (fontSize >= 4) {
+      final textW = _textWidth(label, fontSize);
+      _appendText(cs, label, x + (w - textW) / 2, y + h / 2 + fontSize / 3,
+          fontSize, 90, 90, 90, fonts);
+    }
+  }
+
+  // ----------------------------------------------------------
+  // Button annotations
+
+  /// Display size of a button: the stored size, with a
+  /// non-positive dimension (hand-edited file) read as the
+  /// default 200x28, matching the canvas geometry.
+  static double _buttonWidth(ArPatchButton button) =>
+      button.w > 0 ? button.w.toDouble() : 200;
+  static double _buttonHeight(ArPatchButton button) =>
+      button.h > 0 ? button.h.toDouble() : 28;
+
+  /// The small kind marker drawn at the button's left edge.
+  static String _buttonMarker(ArPatchButton button) =>
+      button.isPdf ? 'PDF' : 'IMG';
+
+  /// One button: light fill, dark border, the kind marker at
+  /// the left and the label centred (truncated with `...`
+  /// when it does not fit), as on the canvas.
+  static void _appendButton(
+    StringBuffer cs,
+    ArPatchButton button,
+    _LazyFontResolver fonts,
+  ) {
+    final w = _buttonWidth(button);
+    final h = _buttonHeight(button);
+    final x = button.x.toDouble();
+    final y = button.y.toDouble();
+    cs.write('0.941 0.953 0.965 rg ${pdfNumber(x, 2)} ${pdfNumber(y, 2)} '
+        '${pdfNumber(w, 2)} ${pdfNumber(h, 2)} re f\n');
+    cs.write('0.2 0.2 0.2 RG\n1 w\n'
+        '${pdfNumber(x, 2)} ${pdfNumber(y, 2)} '
+        '${pdfNumber(w, 2)} ${pdfNumber(h, 2)} re S\n');
+    final fontSize = math.min(12.0, h * 0.5);
+    if (fontSize < 4) return;
+    final marker = _buttonMarker(button);
+    final markerSize = math.min(7.0, fontSize);
+    _appendText(
+      cs,
+      marker,
+      x + 4,
+      y + h / 2 + markerSize / 3,
+      markerSize,
+      110,
+      110,
+      110,
+      fonts,
+    );
+    final label = _truncateToWidth(
+      button.label,
+      fontSize,
+      w - _textWidth(marker, markerSize) - 16,
+    );
+    if (label.isEmpty) return;
+    final textW = _textWidth(label, fontSize);
+    _appendText(
+      cs,
+      label,
+      x + (w - textW) / 2,
+      y + h / 2 + fontSize / 3,
+      fontSize,
+      0,
+      0,
+      0,
+      fonts,
+    );
+  }
+
+  /// [text] shortened with a trailing `...` until it fits
+  /// [maxWidth] at [fontSize] (empty when even `...` does
+  /// not fit, or [text] is empty).
+  static String _truncateToWidth(
+      String text, double fontSize, double maxWidth) {
+    if (text.isEmpty || maxWidth <= 0) return '';
+    if (_textWidth(text, fontSize) <= maxWidth) return text;
+    var result = text;
+    while (result.isNotEmpty && _textWidth('$result...', fontSize) > maxWidth) {
+      result = result.substring(0, result.length - 1);
+    }
+    return result.isEmpty ? '' : '$result...';
+  }
+
+  /// Decoded byte size of an attachment, for note pages;
+  /// null when the base64 does not decode.
+  static int? _attachmentByteSize(ArAttachmentData? data) {
+    if (data == null) return null;
+    try {
+      return base64Decode(data.base64.replaceAll(RegExp(r'\s+'), '')).length;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Human-readable byte size (`263 KB`, `1.2 MB`).
+  static String formatByteSize(int bytes) {
+    if (bytes < 1024) return '$bytes B';
+    if (bytes < 1024 * 1024) return '${(bytes / 1024).round()} KB';
+    return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
+  }
+
+  /// The extra page appended for one button: an image
+  /// attachment fit to an A4 page under a caption (button
+  /// label and file name), or a note page for a PDF
+  /// attachment / missing or undecodable data. Coordinates
+  /// are y-down inside a page flip, like the patch page, so
+  /// [_appendText] works unchanged.
+  static PdfExtraPage _attachmentPage(
+    ArProgram program,
+    ArPatchButton button,
+    PdfImageXObject? image,
+    _LazyFontResolver fonts,
+  ) {
+    final landscape = image != null && image.width > image.height;
+    final pageW = landscape ? a4Long : a4Short;
+    final pageH = landscape ? a4Short : a4Long;
+    const margin = 36.0;
+    final cs = StringBuffer()
+      ..write('q 1 0 0 -1 0 ${pdfNumber(pageH, 2)} cm\n');
+    var y = margin;
+    final caption = button.label.isEmpty
+        ? (button.fileName.isEmpty ? 'Attachment' : button.fileName)
+        : button.label;
+    _appendText(
+      cs,
+      _truncateToWidth(caption, 16, pageW - margin * 2),
+      margin,
+      y + 16,
+      16,
+      0,
+      0,
+      0,
+      fonts,
+    );
+    y += 24;
+    if (button.fileName.isNotEmpty && button.fileName != caption) {
+      _appendText(
+        cs,
+        _truncateToWidth(button.fileName, 11, pageW - margin * 2),
+        margin,
+        y + 11,
+        11,
+        90,
+        90,
+        90,
+        fonts,
+      );
+      y += 18;
+    }
+    y += 6;
+    if (image != null) {
+      final availW = pageW - margin * 2;
+      final availH = pageH - y - margin;
+      final scale = math.min(availW / image.width, availH / image.height);
+      final w = image.width * scale;
+      final h = image.height * scale;
+      final x = margin + (availW - w) / 2;
+      cs.write('q ${pdfNumber(w, 2)} 0 0 ${pdfNumber(-h, 2)} '
+          '${pdfNumber(x, 2)} ${pdfNumber(y + h, 2)} cm '
+          '/${image.name} Do Q\n');
+    } else {
+      final data = program.attachmentData[button.data];
+      final size = _attachmentByteSize(data);
+      final lines = <String>[
+        if (button.isPdf) ...[
+          'This button opens a PDF document embedded in the',
+          '.ard patch file. Open the patch in Ardestan and',
+          'click the button to view or print it.',
+          '',
+          'File: ${button.fileName.isEmpty ? '(unnamed)' : button.fileName}',
+          if (size != null) 'Size: ${formatByteSize(size)}',
+          if (data == null) 'The embedded PDF data is missing.',
+        ] else if (data == null) ...[
+          'The image embedded in this button is missing from',
+          'the .ard patch file, so it cannot be printed here.',
+        ] else ...[
+          'The image embedded in this button could not be',
+          'decoded for printing. Open the patch in Ardestan',
+          'and click the button to view it.',
+          '',
+          'File: ${button.fileName.isEmpty ? '(unnamed)' : button.fileName}',
+          if (size != null) 'Size: ${formatByteSize(size)}',
+        ],
+      ];
+      for (final line in lines) {
+        if (line.isNotEmpty) {
+          _appendText(
+            cs,
+            _truncateToWidth(line, 12, pageW - margin * 2),
+            margin,
+            y + 12,
+            12,
+            0,
+            0,
+            0,
+            fonts,
+          );
+        }
+        y += 18;
+      }
+    }
+    cs.write('Q\n');
+    return PdfExtraPage(
+      contentStream: cs.toString(),
+      pageWidth: pageW,
+      pageHeight: pageH,
+      images: [if (image != null) image],
+    );
   }
 
   // ----------------------------------------------------------

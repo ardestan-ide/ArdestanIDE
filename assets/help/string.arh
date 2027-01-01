@@ -3,7 +3,7 @@
 		{
 			"instanceName": "loadbang_0",
 			"className": "loadbang",
-			"x": 270,
+			"x": 306,
 			"y": 102,
 			"w": 96,
 			"h": 16,
@@ -16,7 +16,7 @@
 		{
 			"instanceName": "serial_print_0",
 			"className": "serial_print",
-			"x": 272,
+			"x": 308,
 			"y": 306,
 			"w": 128,
 			"h": 16,
@@ -47,7 +47,7 @@
 		{
 			"instanceName": "string_0",
 			"className": "string",
-			"x": 271,
+			"x": 307,
 			"y": 273,
 			"w": 152,
 			"h": 16,
@@ -65,7 +65,7 @@
 		{
 			"instanceName": "delay_0",
 			"className": "delay",
-			"x": 415,
+			"x": 451,
 			"y": 167,
 			"w": 112,
 			"h": 16,
@@ -83,7 +83,7 @@
 		{
 			"instanceName": "string_1",
 			"className": "string",
-			"x": 415,
+			"x": 451,
 			"y": 194,
 			"w": 152,
 			"h": 16,
@@ -101,7 +101,7 @@
 		{
 			"instanceName": "delay_1",
 			"className": "delay",
-			"x": 428,
+			"x": 464,
 			"y": 231,
 			"w": 112,
 			"h": 16,
@@ -161,7 +161,17 @@
 			"src": "string_1",
 			"outletNo": 0,
 			"dest": "string_0",
-			"inletNo": 1
+			"inletNo": 1,
+			"points": [
+				[
+					455,
+					259
+				],
+				[
+					462.6,
+					259
+				]
+			]
 		},
 		{
 			"src": "delay_0",
@@ -173,31 +183,86 @@
 			"src": "delay_1",
 			"outletNo": 0,
 			"dest": "string_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					468,
+					255.0
+				],
+				[
+					311.0,
+					255.0
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "string_0",
 			"outletNo": 0,
 			"dest": "serial_print_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					312.0,
+					289
+				]
+			]
 		},
 		{
 			"src": "loadbang_0",
 			"outletNo": 0,
 			"dest": "string_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					310,
+					128.0
+				],
+				[
+					292,
+					128.0
+				],
+				[
+					292,
+					264
+				],
+				[
+					311.0,
+					264
+				]
+			]
 		},
 		{
 			"src": "loadbang_0",
 			"outletNo": 0,
 			"dest": "delay_1",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					310,
+					210.0
+				],
+				[
+					468.0,
+					210.0
+				]
+			]
 		},
 		{
 			"src": "loadbang_0",
 			"outletNo": 0,
 			"dest": "delay_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					310,
+					126.0
+				],
+				[
+					455.0,
+					126.0
+				]
+			]
 		}
 	],
 	"comments": [
@@ -214,7 +279,7 @@
 		{
 			"x": -1,
 			"y": 348,
-			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n    When a \u0027bang\u0027 symbol is received, it outputs the stored value. If there is no \n    string value stored previously, it outputs nothing.\n    \n    When a string value is received, it stores the input and immediately outputs\n    the received value. Any other message will simply be ignored.\n\nright inlet\n\n    When a string value is received, it stores the input string without any output.",
+			"comment": "----------------\n    inlets\n----------------\nleft inlet\n\n    When a 'bang' symbol is received, it outputs the stored value. If there is no \n    string value stored previously, it outputs nothing.\n    \n    When a string value is received, it stores the input and immediately outputs\n    the received value. Any other message will simply be ignored.\n\nright inlet\n\n    When a string value is received, it stores the input string without any output.",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,
@@ -252,7 +317,7 @@
 			"b": 0
 		},
 		{
-			"x": 466,
+			"x": 502,
 			"y": 81,
 			"comment": "2) This delay object causes the string \"world!\" to be received\n   by the string object (which initially stores \"Hello, \"),\n   and updates its stored value to \"world!\". (Note that no\n   output to the serial_println object occurs, as it is\n   received at the right inlet.)\n",
 			"fontName": "Courier",
@@ -262,7 +327,7 @@
 			"b": 0
 		},
 		{
-			"x": 550,
+			"x": 586,
 			"y": 231,
 			"comment": "3) This delay object sends out a symbol: bang after 2000 msec.\n   This causes the string object below to send out the stored\n   string value, already updated to \"Bye!\" as above.\n",
 			"fontName": "Courier",

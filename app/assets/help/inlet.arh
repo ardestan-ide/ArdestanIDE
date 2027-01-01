@@ -79,7 +79,17 @@
 			"src": "inlet_1",
 			"outletNo": 0,
 			"dest": "plus_0",
-			"inletNo": 1
+			"inletNo": 1,
+			"points": [
+				[
+					304,
+					99
+				],
+				[
+					68.0,
+					99
+				]
+			]
 		},
 		{
 			"src": "plus_0",

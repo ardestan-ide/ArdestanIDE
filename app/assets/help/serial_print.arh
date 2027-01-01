@@ -268,13 +268,33 @@
 			"src": "trigger_0",
 			"outletNo": 3,
 			"dest": "int_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					165.6,
+					228.0
+				],
+				[
+					969.0,
+					228.0
+				]
+			]
 		},
 		{
 			"src": "trigger_1",
 			"outletNo": 1,
 			"dest": "serial_print_1",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					351.0,
+					337
+				],
+				[
+					476.0,
+					337
+				]
+			]
 		},
 		{
 			"src": "trigger_1",
@@ -298,13 +318,33 @@
 			"src": "symbol_0",
 			"outletNo": 0,
 			"dest": "serial_print_3",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					717,
+					320.0
+				],
+				[
+					718.0,
+					320.0
+				]
+			]
 		},
 		{
 			"src": "loadbang_0",
 			"outletNo": 0,
 			"dest": "trigger_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					13,
+					196
+				],
+				[
+					14,
+					196
+				]
+			]
 		},
 		{
 			"src": "float_0",
@@ -316,13 +356,33 @@
 			"src": "trigger_0",
 			"outletNo": 2,
 			"dest": "symbol_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					115.07,
+					248
+				],
+				[
+					717.0,
+					248
+				]
+			]
 		},
 		{
 			"src": "trigger_0",
 			"outletNo": 1,
 			"dest": "float_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					64.53,
+					262
+				],
+				[
+					233.0,
+					262
+				]
+			]
 		},
 		{
 			"src": "string_0",
@@ -345,7 +405,7 @@
 		{
 			"x": 6,
 			"y": 41,
-			"comment": "The serial_print object converts an incoming value to a string value and then outputs it to the serial\nport. It can also print out the header string before the value and allows the user to specify the number of \ndecimal places for a float value.\n\nUnlike the serial_println object, it doesn\u0027t add a carriage return character (ASCII 13: \u0027\\r\u0027) and a newline character \n(ASCII 10: \u0027\\n\u0027) after the output string.",
+			"comment": "The serial_print object converts an incoming value to a string value and then outputs it to the serial\nport. It can also print out the header string before the value and allows the user to specify the number of \ndecimal places for a float value.\n\nUnlike the serial_println object, it doesn't add a carriage return character (ASCII 13: '\\r') and a newline character \n(ASCII 10: '\\n') after the output string.",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,

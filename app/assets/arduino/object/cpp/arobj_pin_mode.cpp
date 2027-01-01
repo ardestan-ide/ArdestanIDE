@@ -11,6 +11,7 @@
 
 #include "ArdestanIDs.h"
 #include "Ardestan.h"
+#include "ArdestanPin.h"
 
 #include "arobj_pin_mode.h"
 
@@ -26,12 +27,11 @@ void init_func_pin_mode(ARObject*       self        ,
 {
     ARValue v;
     v.i = -1;
-    if (argc > 0 && argt[0] == ARMessageType::INT &&
-        0 <= argv[0].i && argv[0].i <= 255){
-        v.i = (uint8_t)argv[0].i;
+    if (argc > 0){
+        v.i = ardestan_pin_argument(argt[0], argv[0], 255);
     }
-    
-    //it must be an integer, as Ardestan checks the type.
+
+    //stored as the resolved integer pin number.
     self->setInletValue(1, ARMessageType::INT, v);
 
     //an optional second argument is the initial mode:

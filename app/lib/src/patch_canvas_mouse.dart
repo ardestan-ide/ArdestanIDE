@@ -10,18 +10,6 @@ extension _PatchCanvasMouse on PatchCanvasState {
   // ---------------------------------------------------------------
   // Hit testing (patch coordinates)
 
-  ({ArInstance instance, int outlet})? _outletAt(Offset p) {
-    final tol = 5 / c.zoom; // screen pixels, not patch units (M5)
-    for (final i in c.program.instances.reversed) {
-      for (var o = 0; o < i.numOfOutlets; o++) {
-        if ((PatchGeometry.outletCenter(i, o) - p).distance <= tol) {
-          return (instance: i, outlet: o);
-        }
-      }
-    }
-    return null;
-  }
-
   ({ArInstance instance, int inlet})? _inletAt(Offset p) {
     final tol = 5 / c.zoom; // screen pixels, not patch units (M5)
     for (final i in c.program.instances.reversed) {
@@ -34,41 +22,74 @@ extension _PatchCanvasMouse on PatchCanvasState {
     return null;
   }
 
-  ArInstance? _instanceAt(Offset p) {
-    for (final i in c.program.instances.reversed) {
-      if (PatchGeometry.boxRect(i).contains(p)) return i;
-    }
-    return null;
-  }
-
-  int? _commentAt(Offset p) {
-    for (var i = c.program.comments.length - 1; i >= 0; i--) {
-      if (PatchGeometry.commentRect(c.program.comments[i]).contains(p)) {
-        return i;
+  /// The topmost element at [p] in layer order (effective z,
+  /// then kind, then index -- walked back to front in
+  /// reverse), or null over empty canvas. An object box also
+  /// hits through its outlets (within tolerance), reported in
+  /// `outlet`, so a covered box's outlet does not start a
+  /// connection through the image/box covering it.
+  ({ArLayerKind kind, int index, int? outlet})? _topHitAt(Offset p) {
+    final tol = 5 / c.zoom;
+    Map<String, ArInstance>? byName;
+    for (final item in c.program.layerOrder().reversed) {
+      switch (item.kind) {
+        case ArLayerKind.instance:
+          final instance = item.instance!;
+          for (var o = 0; o < instance.numOfOutlets; o++) {
+            if ((PatchGeometry.outletCenter(instance, o) - p).distance <= tol) {
+              return (kind: item.kind, index: item.index, outlet: o);
+            }
+          }
+          if (PatchGeometry.boxRect(instance).contains(p)) {
+            return (kind: item.kind, index: item.index, outlet: null);
+          }
+        case ArLayerKind.comment:
+          if (PatchGeometry.commentRect(item.comment!).contains(p)) {
+            return (kind: item.kind, index: item.index, outlet: null);
+          }
+        case ArLayerKind.image:
+          if (PatchGeometry.imageRect(item.image!).contains(p)) {
+            return (kind: item.kind, index: item.index, outlet: null);
+          }
+        case ArLayerKind.button:
+          if (PatchGeometry.buttonRect(item.button!).contains(p)) {
+            return (kind: item.kind, index: item.index, outlet: null);
+          }
+        case ArLayerKind.connection:
+          byName ??= <String, ArInstance>{
+            for (final i in c.program.instances) i.instanceName: i,
+          };
+          final conn = item.connection!;
+          final src = byName[conn.src];
+          final dest = byName[conn.dest];
+          if (src == null || dest == null) continue;
+          final polyline = PatchGeometry.wirePoints(conn, src, dest);
+          if (PatchGeometry.distanceToPolyline(p, polyline) <= tol) {
+            return (kind: item.kind, index: item.index, outlet: null);
+          }
       }
     }
     return null;
   }
 
-  int? _connectionAt(Offset p) {
-    final tol = 5 / c.zoom;
-    final byName = <String, ArInstance>{
-      for (final i in c.program.instances) i.instanceName: i,
-    };
-    for (var i = c.program.connections.length - 1; i >= 0; i--) {
-      final conn = c.program.connections[i];
-      final src = byName[conn.src];
-      final dest = byName[conn.dest];
-      if (src == null || dest == null) continue;
-      final polyline = PatchGeometry.wirePoints(conn, src, dest);
-      if (PatchGeometry.distanceToPolyline(p, polyline) <= tol) return i;
-    }
-    return null;
+  ArInstance? _instanceAt(Offset p) {
+    final hit = _topHitAt(p);
+    if (hit == null || hit.kind != ArLayerKind.instance) return null;
+    return c.program.instances[hit.index];
   }
 
-  /// Bend point under [p], if any. Checked before boxes and
-  /// cords: the handle is small and sits on its own wire, so it
-  /// must win the click there.
+  int? _connectionAt(Offset p) {
+    final hit = _topHitAt(p);
+    return (hit != null && hit.kind == ArLayerKind.connection)
+        ? hit.index
+        : null;
+  }
+
+  /// Bend point under [p], if any. The handle is small and
+  /// drawn over the boxes while its cord is hovered/selected,
+  /// so it wins the click then; a bend point buried under a
+  /// higher element with its cord unselected does not steal
+  /// the click from that element (see [_bendHitAt]).
   ({int connection, int point})? _bendPointAt(Offset p) {
     final tol = 6 / c.zoom; // screen pixels, as the other hit tests
     for (var i = c.program.connections.length - 1; i >= 0; i--) {
@@ -76,6 +97,72 @@ extension _PatchCanvasMouse on PatchCanvasState {
       for (var j = points.length - 1; j >= 0; j--) {
         if ((PatchGeometry.fromWirePoint(points[j]) - p).distance <= tol) {
           return (connection: i, point: j);
+        }
+      }
+    }
+    return null;
+  }
+
+  /// The bend point a click at [p] should grab, if any: the
+  /// cord is selected (handles shown), or the cord is itself
+  /// the topmost element there.
+  ({int connection, int point})? _bendHitAt(Offset p) {
+    final bend = _bendPointAt(p);
+    if (bend == null) return null;
+    if (c.selectedConnection == bend.connection) return bend;
+    final hit = _topHitAt(p);
+    if (hit != null &&
+        hit.kind == ArLayerKind.connection &&
+        hit.index == bend.connection) {
+      return bend;
+    }
+    return null;
+  }
+
+  /// Corner resize handle of a selected image under [p], if
+  /// any. Handles are drawn over everything, so they win over
+  /// whatever covers the image corner. Topmost selected image
+  /// first (layer order, reversed).
+  ({int image, _ImageCorner corner})? _imageHandleAt(Offset p) {
+    if (c.selectedImages.isEmpty) return null;
+    final tol = (imageHandleSize / 2 + 2) / c.zoom;
+    for (final item in c.program.layerOrder().reversed) {
+      if (item.kind != ArLayerKind.image) continue;
+      if (!c.selectedImages.contains(item.index)) continue;
+      final rect = PatchGeometry.imageRect(item.image!);
+      final corners = <(_ImageCorner, Offset)>[
+        (_ImageCorner.topLeft, rect.topLeft),
+        (_ImageCorner.topRight, rect.topRight),
+        (_ImageCorner.bottomLeft, rect.bottomLeft),
+        (_ImageCorner.bottomRight, rect.bottomRight),
+      ];
+      for (final (corner, at) in corners) {
+        if ((at - p).distance <= tol) {
+          return (image: item.index, corner: corner);
+        }
+      }
+    }
+    return null;
+  }
+
+  /// Corner resize handle of a selected button under [p],
+  /// as [_imageHandleAt] for images.
+  ({int button, _ImageCorner corner})? _buttonHandleAt(Offset p) {
+    if (c.selectedButtons.isEmpty) return null;
+    final tol = (imageHandleSize / 2 + 2) / c.zoom;
+    for (final item in c.program.layerOrder().reversed) {
+      if (item.kind != ArLayerKind.button) continue;
+      if (!c.selectedButtons.contains(item.index)) continue;
+      final rect = PatchGeometry.buttonRect(item.button!);
+      final corners = <(_ImageCorner, Offset)>[
+        (_ImageCorner.topLeft, rect.topLeft),
+        (_ImageCorner.topRight, rect.topRight),
+        (_ImageCorner.bottomLeft, rect.bottomLeft),
+        (_ImageCorner.bottomRight, rect.bottomRight),
+      ];
+      for (final (corner, at) in corners) {
+        if ((at - p).distance <= tol) {
+          return (button: item.index, corner: corner);
         }
       }
     }
@@ -111,7 +198,7 @@ extension _PatchCanvasMouse on PatchCanvasState {
       return;
     }
 
-    // Double-click: edit box/comment.
+    // Double-click: edit box/comment (topmost element only).
     final now = DateTime.now();
     final isDouble =
         _lastTapTime != null &&
@@ -120,36 +207,67 @@ extension _PatchCanvasMouse on PatchCanvasState {
     _lastTapTime = now;
     _lastTapScreen = screen;
     if (isDouble) {
-      final instance = _instanceAt(patch);
-      if (instance != null) {
-        startEditInstance(instance);
-        _mode = _DragMode.none;
-        return;
-      }
-      final commentIndex = _commentAt(patch);
-      if (commentIndex != null) {
-        widget.onEditCommentDialog?.call(
-          commentIndex,
-          c.program.comments[commentIndex],
-        );
-        _mode = _DragMode.none;
-        return;
-      }
-      // Double-click on a cord adds a bend point there (not on
-      // an existing bend point, which a double-click would
-      // otherwise duplicate). Reset the tap clock so a third
-      // click does not add another.
-      final connectionIndex = _connectionAt(patch);
-      if (connectionIndex != null && _bendPointAt(patch) == null) {
-        c.selectConnection(connectionIndex);
-        c.addBendPoint(connectionIndex, patch);
-        _lastTapTime = null;
-        _mode = _DragMode.none;
-        return;
+      final hit = _topHitAt(patch);
+      if (hit != null && hit.outlet == null) {
+        switch (hit.kind) {
+          case ArLayerKind.instance:
+            startEditInstance(c.program.instances[hit.index]);
+            _mode = _DragMode.none;
+            return;
+          case ArLayerKind.comment:
+            widget.onEditCommentDialog?.call(
+              hit.index,
+              c.program.comments[hit.index],
+            );
+            _mode = _DragMode.none;
+            return;
+          case ArLayerKind.connection:
+            // Double-click on a cord adds a bend point there
+            // (not on an existing bend point, which a
+            // double-click would otherwise duplicate). Reset
+            // the tap clock so a third click does not add
+            // another.
+            if (_bendPointAt(patch) == null) {
+              c.selectConnection(hit.index);
+              c.addBendPoint(hit.index, patch);
+              _lastTapTime = null;
+              _mode = _DragMode.none;
+              return;
+            }
+          case ArLayerKind.button:
+            // Double-click opens the embedded document.
+            c.selectButton(hit.index);
+            widget.onOpenButton?.call(c.program.buttons[hit.index]);
+            _lastTapTime = null;
+            _mode = _DragMode.none;
+            return;
+          case ArLayerKind.image:
+            break; // no double-click action; fall through to select/drag
+        }
       }
     }
 
-    final bend = _bendPointAt(patch);
+    // Image resize handles (drawn on top) win first, even
+    // with Shift held: Shift during the drag means free
+    // aspect, not toggle-selection, on a handle.
+    final handle = _imageHandleAt(patch);
+    if (handle != null) {
+      _resizeImage = c.program.images[handle.image];
+      _resizeStartRect = PatchGeometry.imageRect(_resizeImage!);
+      _resizeCorner = handle.corner;
+      _mode = _DragMode.resizeImage;
+      return;
+    }
+    final buttonHandle = _buttonHandleAt(patch);
+    if (buttonHandle != null) {
+      _resizeButton = c.program.buttons[buttonHandle.button];
+      _resizeStartRect = PatchGeometry.buttonRect(_resizeButton!);
+      _resizeCorner = buttonHandle.corner;
+      _mode = _DragMode.resizeButton;
+      return;
+    }
+
+    final bend = _bendHitAt(patch);
     if (bend != null) {
       c.selectConnection(bend.connection);
       _bendConnection = c.program.connections[bend.connection];
@@ -158,53 +276,73 @@ extension _PatchCanvasMouse on PatchCanvasState {
       return;
     }
 
-    final outlet = _outletAt(patch);
-    if (outlet != null) {
-      _mode = _DragMode.connect;
-      _connectSrc = outlet.instance.instanceName;
-      _connectOutlet = outlet.outlet;
-      _refresh(() {});
-      return;
-    }
-
-    final instance = _instanceAt(patch);
-    if (instance != null) {
-      if (_shift) {
-        c.toggleInstance(instance.instanceName);
-      } else if (!c.selectedInstances.contains(instance.instanceName)) {
-        c.selectInstance(instance.instanceName);
+    final hit = _topHitAt(patch);
+    if (hit != null) {
+      switch (hit.kind) {
+        case ArLayerKind.instance:
+          final instance = c.program.instances[hit.index];
+          if (hit.outlet != null && !_shift) {
+            _mode = _DragMode.connect;
+            _connectSrc = instance.instanceName;
+            _connectOutlet = hit.outlet!;
+            _refresh(() {});
+            return;
+          }
+          if (_shift) {
+            c.toggleInstance(instance.instanceName);
+          } else if (!c.selectedInstances.contains(instance.instanceName)) {
+            c.selectInstance(instance.instanceName);
+          }
+          _mode = _DragMode.moveSelection;
+          _captureDragStart();
+          return;
+        case ArLayerKind.comment:
+          if (_shift) {
+            c.toggleComment(hit.index);
+          } else if (!c.selectedComments.contains(hit.index)) {
+            c.selectComment(hit.index);
+          }
+          _mode = _DragMode.moveSelection;
+          _captureDragStart();
+          return;
+        case ArLayerKind.image:
+          if (_shift) {
+            c.toggleImage(hit.index);
+          } else if (!c.selectedImages.contains(hit.index)) {
+            c.selectImage(hit.index);
+          }
+          _mode = _DragMode.moveSelection;
+          _captureDragStart();
+          return;
+        case ArLayerKind.button:
+          if (_shift) {
+            c.toggleButton(hit.index);
+          } else if (!c.selectedButtons.contains(hit.index)) {
+            c.selectButton(hit.index);
+          }
+          _mode = _DragMode.moveSelection;
+          _captureDragStart();
+          return;
+        case ArLayerKind.connection:
+          if (!_shift) {
+            c.selectConnection(hit.index);
+            _mode = _DragMode.none;
+            return;
+          }
       }
-      _mode = _DragMode.moveSelection;
-      _captureDragStart();
-      return;
-    }
-
-    final commentIndex = _commentAt(patch);
-    if (commentIndex != null) {
-      if (_shift) {
-        c.toggleComment(commentIndex);
-      } else if (!c.selectedComments.contains(commentIndex)) {
-        c.selectComment(commentIndex);
-      }
-      _mode = _DragMode.moveSelection;
-      _captureDragStart();
-      return;
-    }
-
-    final connectionIndex = _connectionAt(patch);
-    if (connectionIndex != null && !_shift) {
-      c.selectConnection(connectionIndex);
-      _mode = _DragMode.none;
-      return;
     }
 
     _mode = _DragMode.rubberBand;
     if (_shift) {
       _rubberBaseInstances = {...c.selectedInstances};
       _rubberBaseComments = {...c.selectedComments};
+      _rubberBaseImages = {...c.selectedImages};
+      _rubberBaseButtons = {...c.selectedButtons};
     } else {
       _rubberBaseInstances = {};
       _rubberBaseComments = {};
+      _rubberBaseImages = {};
+      _rubberBaseButtons = {};
       c.clearSelection();
     }
   }
@@ -221,6 +359,22 @@ extension _PatchCanvasMouse on PatchCanvasState {
           index: Offset(
             c.program.comments[index].x.toDouble(),
             c.program.comments[index].y.toDouble(),
+          ),
+    };
+    _dragStartImages = {
+      for (final index in c.selectedImages)
+        if (index >= 0 && index < c.program.images.length)
+          index: Offset(
+            c.program.images[index].x.toDouble(),
+            c.program.images[index].y.toDouble(),
+          ),
+    };
+    _dragStartButtons = {
+      for (final index in c.selectedButtons)
+        if (index >= 0 && index < c.program.buttons.length)
+          index: Offset(
+            c.program.buttons[index].x.toDouble(),
+            c.program.buttons[index].y.toDouble(),
           ),
     };
   }
@@ -272,6 +426,22 @@ extension _PatchCanvasMouse on PatchCanvasState {
                     c.program.comments[entry.key],
                   ).height,
                 ),
+            for (final entry in _dragStartImages.entries)
+              if (entry.key < c.program.images.length)
+                Rect.fromLTWH(
+                  entry.value.dx + delta.dx,
+                  entry.value.dy + delta.dy,
+                  PatchGeometry.imageRect(c.program.images[entry.key]).width,
+                  PatchGeometry.imageRect(c.program.images[entry.key]).height,
+                ),
+            for (final entry in _dragStartButtons.entries)
+              if (entry.key < c.program.buttons.length)
+                Rect.fromLTWH(
+                  entry.value.dx + delta.dx,
+                  entry.value.dy + delta.dy,
+                  PatchGeometry.buttonRect(c.program.buttons[entry.key]).width,
+                  PatchGeometry.buttonRect(c.program.buttons[entry.key]).height,
+                ),
           ];
           final stationary = <Rect>[
             for (final i in c.program.instances)
@@ -280,6 +450,12 @@ extension _PatchCanvasMouse on PatchCanvasState {
             for (var i = 0; i < c.program.comments.length; i++)
               if (!_dragStartComments.containsKey(i))
                 PatchGeometry.commentRect(c.program.comments[i]),
+            for (var i = 0; i < c.program.images.length; i++)
+              if (!_dragStartImages.containsKey(i))
+                PatchGeometry.imageRect(c.program.images[i]),
+            for (var i = 0; i < c.program.buttons.length; i++)
+              if (!_dragStartButtons.containsKey(i))
+                PatchGeometry.buttonRect(c.program.buttons[i]),
           ];
           final snap = PatchGeometry.snapDrag(moving, stationary, 6 / c.zoom);
           delta += snap.adjustment;
@@ -305,6 +481,42 @@ extension _PatchCanvasMouse on PatchCanvasState {
             c.program.comments[index].y = (start.dy + delta.dy).round();
           }
         });
+        _dragStartImages.forEach((index, start) {
+          if (index < c.program.images.length) {
+            c.program.images[index].x = (start.dx + delta.dx).round();
+            c.program.images[index].y = (start.dy + delta.dy).round();
+          }
+        });
+        _dragStartButtons.forEach((index, start) {
+          if (index < c.program.buttons.length) {
+            c.program.buttons[index].x = (start.dx + delta.dx).round();
+            c.program.buttons[index].y = (start.dy + delta.dy).round();
+          }
+        });
+        c.touch();
+        break;
+      case _DragMode.resizeImage:
+        if (!_moved) break;
+        final image = _resizeImage;
+        if (image == null) break;
+        if (!c.program.images.any((im) => identical(im, image))) break;
+        if (!_transactionBegun) {
+          c.beginTransaction();
+          _transactionBegun = true;
+        }
+        _applyImageResize(image, patch, freeAspect: _shift);
+        c.touch();
+        break;
+      case _DragMode.resizeButton:
+        if (!_moved) break;
+        final button = _resizeButton;
+        if (button == null) break;
+        if (!c.program.buttons.any((b) => identical(b, button))) break;
+        if (!_transactionBegun) {
+          c.beginTransaction();
+          _transactionBegun = true;
+        }
+        _applyButtonResize(button, patch);
         c.touch();
         break;
       case _DragMode.bendPoint:
@@ -356,6 +568,12 @@ extension _PatchCanvasMouse on PatchCanvasState {
         c.selectedComments
           ..clear()
           ..addAll(_rubberBaseComments);
+        c.selectedImages
+          ..clear()
+          ..addAll(_rubberBaseImages);
+        c.selectedButtons
+          ..clear()
+          ..addAll(_rubberBaseButtons);
         for (final i in c.program.instances) {
           if (rect.overlaps(PatchGeometry.boxRect(i))) {
             c.selectedInstances.add(i.instanceName);
@@ -364,6 +582,16 @@ extension _PatchCanvasMouse on PatchCanvasState {
         for (var i = 0; i < c.program.comments.length; i++) {
           if (rect.overlaps(PatchGeometry.commentRect(c.program.comments[i]))) {
             c.selectedComments.add(i);
+          }
+        }
+        for (var i = 0; i < c.program.images.length; i++) {
+          if (rect.overlaps(PatchGeometry.imageRect(c.program.images[i]))) {
+            c.selectedImages.add(i);
+          }
+        }
+        for (var i = 0; i < c.program.buttons.length; i++) {
+          if (rect.overlaps(PatchGeometry.buttonRect(c.program.buttons[i]))) {
+            c.selectedButtons.add(i);
           }
         }
         c.touch(markDirty: false);
@@ -413,6 +641,14 @@ extension _PatchCanvasMouse on PatchCanvasState {
         _bendConnection = null;
         _bendPoint = null;
         break;
+      case _DragMode.resizeImage:
+        if (_transactionBegun) c.endTransaction();
+        _resizeImage = null;
+        break;
+      case _DragMode.resizeButton:
+        if (_transactionBegun) c.endTransaction();
+        _resizeButton = null;
+        break;
       case _DragMode.pan:
       case _DragMode.none:
         break;
@@ -420,6 +656,85 @@ extension _PatchCanvasMouse on PatchCanvasState {
     _mode = _DragMode.none;
     _snapGuides = const [];
     _refresh(() {});
+  }
+
+  /// Resize [image] from its drag-start rect so the grabbed
+  /// corner follows [patch], the opposite corner anchored.
+  /// Aspect-locked to the start rect by default (the larger
+  /// of the x/y ratios wins, so the corner tracks the
+  /// pointer); Shift ([freeAspect]) resizes width and height
+  /// independently. Minimum size 8x8 patch units; the image
+  /// never flips past its anchor.
+  void _applyImageResize(
+    ArPatchImage image,
+    Offset patch, {
+    required bool freeAspect,
+  }) {
+    final start = _resizeStartRect;
+    final anchor = switch (_resizeCorner) {
+      _ImageCorner.topLeft => start.bottomRight,
+      _ImageCorner.topRight => start.bottomLeft,
+      _ImageCorner.bottomLeft => start.topRight,
+      _ImageCorner.bottomRight => start.topLeft,
+    };
+    final signX =
+        (_resizeCorner == _ImageCorner.topLeft ||
+            _resizeCorner == _ImageCorner.bottomLeft)
+        ? -1.0
+        : 1.0;
+    final signY =
+        (_resizeCorner == _ImageCorner.topLeft ||
+            _resizeCorner == _ImageCorner.topRight)
+        ? -1.0
+        : 1.0;
+    var width = (patch.dx - anchor.dx) * signX;
+    var height = (patch.dy - anchor.dy) * signY;
+    if (!freeAspect && start.width > 0 && start.height > 0) {
+      final ratioX = width / start.width;
+      final ratioY = height / start.height;
+      final ratio = ratioX > ratioY ? ratioX : ratioY;
+      width = start.width * ratio;
+      height = start.height * ratio;
+    }
+    const minSize = 8.0;
+    if (width < minSize) width = minSize;
+    if (height < minSize) height = minSize;
+    image.w = width.round();
+    image.h = height.round();
+    image.x = (signX < 0 ? anchor.dx - image.w : anchor.dx).round();
+    image.y = (signY < 0 ? anchor.dy - image.h : anchor.dy).round();
+  }
+
+  /// Resize [button] from its drag-start rect so the grabbed
+  /// corner follows [patch], the opposite corner anchored.
+  /// Free width/height (no aspect lock), minimum 60x20 patch
+  /// units; the button never flips past its anchor.
+  void _applyButtonResize(ArPatchButton button, Offset patch) {
+    final start = _resizeStartRect;
+    final anchor = switch (_resizeCorner) {
+      _ImageCorner.topLeft => start.bottomRight,
+      _ImageCorner.topRight => start.bottomLeft,
+      _ImageCorner.bottomLeft => start.topRight,
+      _ImageCorner.bottomRight => start.topLeft,
+    };
+    final signX =
+        (_resizeCorner == _ImageCorner.topLeft ||
+            _resizeCorner == _ImageCorner.bottomLeft)
+        ? -1.0
+        : 1.0;
+    final signY =
+        (_resizeCorner == _ImageCorner.topLeft ||
+            _resizeCorner == _ImageCorner.topRight)
+        ? -1.0
+        : 1.0;
+    var width = (patch.dx - anchor.dx) * signX;
+    var height = (patch.dy - anchor.dy) * signY;
+    if (width < 60) width = 60;
+    if (height < 20) height = 20;
+    button.w = width.round();
+    button.h = height.round();
+    button.x = (signX < 0 ? anchor.dx - button.w : anchor.dx).round();
+    button.y = (signY < 0 ? anchor.dy - button.h : anchor.dy).round();
   }
 
   void _onPointerSignal(PointerSignalEvent event) {
@@ -477,20 +792,31 @@ extension _PatchCanvasMouse on PatchCanvasState {
   // Right-click context menu
 
   Future<void> _showContextMenu(Offset globalPos, Offset patchPos) async {
-    // A bend point wins over whatever is under it, as in the
-    // left-click hit test.
-    final bend = _bendPointAt(patchPos);
-    final instance = bend == null ? _instanceAt(patchPos) : null;
-    final commentIndex = (bend == null && instance == null)
-        ? _commentAt(patchPos)
+    // Topmost element wins, as in the left-click hit test; a
+    // grabbable bend point (selected cord, or topmost cord)
+    // wins over the element under it.
+    final bend = _bendHitAt(patchPos);
+    final hit = bend == null ? _topHitAt(patchPos) : null;
+    final instance = (hit != null && hit.kind == ArLayerKind.instance)
+        ? c.program.instances[hit.index]
         : null;
+    final commentIndex = (hit != null && hit.kind == ArLayerKind.comment)
+        ? hit.index
+        : null;
+    final imageIndex = (hit != null && hit.kind == ArLayerKind.image)
+        ? hit.index
+        : null;
+    final buttonIndex = (hit != null && hit.kind == ArLayerKind.button)
+        ? hit.index
+        : null;
+    final button = buttonIndex == null ? null : c.program.buttons[buttonIndex];
     _menuComment = commentIndex == null
         ? null
         : c.program.comments[commentIndex];
     final connectionIndex =
         bend?.connection ??
-        ((instance == null && commentIndex == null)
-            ? _connectionAt(patchPos)
+        ((hit != null && hit.kind == ArLayerKind.connection)
+            ? hit.index
             : null);
     // Captured by identity: indices may shift while the modal
     // menu is up (see the comment resolution below).
@@ -507,6 +833,11 @@ extension _PatchCanvasMouse on PatchCanvasState {
     } else if (commentIndex != null &&
         !c.selectedComments.contains(commentIndex)) {
       c.selectComment(commentIndex);
+    } else if (imageIndex != null && !c.selectedImages.contains(imageIndex)) {
+      c.selectImage(imageIndex);
+    } else if (buttonIndex != null &&
+        !c.selectedButtons.contains(buttonIndex)) {
+      c.selectButton(buttonIndex);
     } else if (connectionIndex != null) {
       c.selectConnection(connectionIndex);
     }
@@ -532,6 +863,15 @@ extension _PatchCanvasMouse on PatchCanvasState {
       ]);
     } else if (commentIndex != null) {
       items.addAll([item('editComment', 'Edit'), const PopupMenuDivider()]);
+    } else if (button != null) {
+      items.addAll([
+        item(
+          'openButton',
+          button.isPdf ? 'Open Document (PDF)' : 'Open Image',
+          enabled: widget.onOpenButton != null,
+        ),
+        const PopupMenuDivider(),
+      ]);
     } else if (connection != null) {
       items.addAll([
         if (bendPoint != null) item('deleteBendPoint', 'Delete Bend Point'),
@@ -552,13 +892,37 @@ extension _PatchCanvasMouse on PatchCanvasState {
         const PopupMenuDivider(),
       ]);
     }
+    if (c.hasSelection) {
+      items.addAll([
+        item('bringToFront', 'Bring to Front\tCtrl+Shift+]'),
+        item('bringForward', 'Bring Forward\tCtrl+]'),
+        item('sendBackward', 'Send Backward\tCtrl+['),
+        item('sendToBack', 'Send to Back\tCtrl+Shift+['),
+        const PopupMenuDivider(),
+      ]);
+    }
     items.addAll([
       item('putObject', 'Object Box\tCtrl+1'),
       item('putComment', 'Comment Box\tCtrl+2'),
+      if (widget.onInsertImage != null)
+        item('insertImage', 'Insert Image...\tCtrl+3'),
+      if (widget.onInsertButtonImage != null)
+        item('insertButtonImage', 'Insert Button (Image)...'),
+      if (widget.onInsertButtonPdf != null)
+        item('insertButtonPdf', 'Insert Button (PDF)...'),
       const PopupMenuDivider(),
       item('cut', 'Cut\tCtrl+X', enabled: c.hasSelection),
       item('copy', 'Copy\tCtrl+C', enabled: c.hasSelection),
       item('paste', 'Paste\tCtrl+V', enabled: c.hasClipboard),
+      item(
+        'duplicate',
+        'Duplicate\tCtrl+D',
+        enabled:
+            c.selectedInstances.isNotEmpty ||
+            c.selectedComments.isNotEmpty ||
+            c.selectedImages.isNotEmpty ||
+            c.selectedButtons.isNotEmpty,
+      ),
       item('delete', 'Delete\tDel', enabled: c.hasSelection),
       const PopupMenuDivider(),
       item('selectAll', 'Select All\tCtrl+A'),
@@ -625,10 +989,31 @@ extension _PatchCanvasMouse on PatchCanvasState {
               if (pointIndex >= 0) c.deleteBendPoint(index, pointIndex);
           }
         }
+      case 'bringToFront':
+        c.applyZOrderToSelection(ZOrderAction.bringToFront);
+      case 'bringForward':
+        c.applyZOrderToSelection(ZOrderAction.bringForward);
+      case 'sendBackward':
+        c.applyZOrderToSelection(ZOrderAction.sendBackward);
+      case 'sendToBack':
+        c.applyZOrderToSelection(ZOrderAction.sendToBack);
       case 'putObject':
         startNewObject(patchPos);
       case 'putComment':
         startNewComment(patchPos);
+      case 'insertImage':
+        widget.onInsertImage?.call(patchPos);
+      case 'insertButtonImage':
+        widget.onInsertButtonImage?.call(patchPos);
+      case 'insertButtonPdf':
+        widget.onInsertButtonPdf?.call(patchPos);
+      case 'openButton':
+        if (button != null &&
+            c.program.buttons.any((b) => identical(b, button))) {
+          widget.onOpenButton?.call(button);
+        }
+      case 'duplicate':
+        c.duplicateSelected();
       case 'cut':
         c.cutSelected();
       case 'copy':
@@ -647,28 +1032,42 @@ extension _PatchCanvasMouse on PatchCanvasState {
   }
 
   /// Cord whose bend-point handles should show for the
-  /// cursor at [patch]: the cord of a bend point under the
-  /// cursor, else the cord under the cursor (not when a box
-  /// or comment covers it). Null when the cursor is
-  /// elsewhere, so the circles disappear at rest.
+  /// cursor at [patch]: the cord of a grabbable bend point
+  /// under the cursor, else the topmost cord under the
+  /// cursor. Null when the cursor is elsewhere, so the
+  /// circles disappear at rest.
   int? _hoverConnectionAt(Offset patch) {
-    final bend = _bendPointAt(patch);
+    final bend = _bendHitAt(patch);
     if (bend != null) return bend.connection;
-    if (_instanceAt(patch) != null || _commentAt(patch) != null) {
-      return null;
-    }
     return _connectionAt(patch);
   }
 
   MouseCursor _hoverCursor() {
     final patch = _hoverPatch;
     if (patch == null) return SystemMouseCursors.basic;
-    if (_bendPointAt(patch) != null) return SystemMouseCursors.move;
-    if (_instanceAt(patch) != null || _commentAt(patch) != null) {
-      return SystemMouseCursors.click;
+    final handle = _imageHandleAt(patch);
+    if (handle != null) {
+      return (handle.corner == _ImageCorner.topLeft ||
+              handle.corner == _ImageCorner.bottomRight)
+          ? SystemMouseCursors.resizeUpLeftDownRight
+          : SystemMouseCursors.resizeUpRightDownLeft;
     }
-    if (_connectionAt(patch) != null) return SystemMouseCursors.precise;
-    return SystemMouseCursors.basic;
+    final buttonHandle = _buttonHandleAt(patch);
+    if (buttonHandle != null) {
+      return (buttonHandle.corner == _ImageCorner.topLeft ||
+              buttonHandle.corner == _ImageCorner.bottomRight)
+          ? SystemMouseCursors.resizeUpLeftDownRight
+          : SystemMouseCursors.resizeUpRightDownLeft;
+    }
+    if (_bendHitAt(patch) != null) return SystemMouseCursors.move;
+    final hit = _topHitAt(patch);
+    if (hit == null) return SystemMouseCursors.basic;
+    return switch (hit.kind) {
+      ArLayerKind.connection => SystemMouseCursors.precise,
+      ArLayerKind.image => SystemMouseCursors.move,
+      ArLayerKind.button => SystemMouseCursors.click,
+      _ => SystemMouseCursors.click,
+    };
   }
 
   String? _hoverError() {
@@ -702,6 +1101,20 @@ extension _PatchCanvasMouse on PatchCanvasState {
       if (cm.y < minY) minY = cm.y.toDouble();
       if (cm.x + 200 > maxX) maxX = cm.x + 200.0;
       if (cm.y + 60 > maxY) maxY = cm.y + 60.0;
+    }
+    for (final image in c.program.images) {
+      final rect = PatchGeometry.imageRect(image);
+      if (rect.left < minX) minX = rect.left;
+      if (rect.top < minY) minY = rect.top;
+      if (rect.right > maxX) maxX = rect.right;
+      if (rect.bottom > maxY) maxY = rect.bottom;
+    }
+    for (final button in c.program.buttons) {
+      final rect = PatchGeometry.buttonRect(button);
+      if (rect.left < minX) minX = rect.left;
+      if (rect.top < minY) minY = rect.top;
+      if (rect.right > maxX) maxX = rect.right;
+      if (rect.bottom > maxY) maxY = rect.bottom;
     }
     for (final conn in c.program.connections) {
       for (final p in conn.points) {

@@ -47,14 +47,6 @@ enum ArdestanErrorCategory {
 }
 
 extension ArdestanErrorCategoryLabel on ArdestanErrorCategory {
-  /// Short English label, for logs and tests.
-  String get label => switch (this) {
-        ArdestanErrorCategory.userError => 'user error',
-        ArdestanErrorCategory.fileFormat => 'file-format error',
-        ArdestanErrorCategory.externalTool => 'external-tool failure',
-        ArdestanErrorCategory.programmingBug => 'programming bug',
-      };
-
   /// Default "next action" sentence for this category, used when
   /// the throw/report site does not supply a more specific one.
   String get defaultNextAction => switch (this) {

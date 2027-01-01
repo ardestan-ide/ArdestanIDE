@@ -172,7 +172,17 @@
 			"src": "loadbang_0",
 			"outletNo": 0,
 			"dest": "int_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					38,
+					123
+				],
+				[
+					573.0,
+					123
+				]
+			]
 		},
 		{
 			"src": "string_1",
@@ -184,7 +194,18 @@
 			"src": "delay_1",
 			"outletNo": 0,
 			"dest": "serial_println_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					573,
+					195
+				],
+				[
+					38.0,
+					195
+				]
+			],
+			"jump": true
 		},
 		{
 			"src": "delay_0",
@@ -202,13 +223,41 @@
 			"src": "string_0",
 			"outletNo": 0,
 			"dest": "serial_println_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					259,
+					210.0
+				],
+				[
+					38.0,
+					210.0
+				]
+			]
 		},
 		{
 			"src": "loadbang_0",
 			"outletNo": 0,
 			"dest": "delay_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					38,
+					109.0
+				],
+				[
+					251.6,
+					109.0
+				],
+				[
+					251.6,
+					123.0
+				],
+				[
+					259.0,
+					123.0
+				]
+			]
 		}
 	],
 	"comments": [

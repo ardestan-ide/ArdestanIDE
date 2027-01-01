@@ -6,14 +6,14 @@ void main() {
   runApp(const ArdestanApp());
 }
 
-/// Ardestan IDE - Flutter port of the Java Swing patching IDE.
+/// Ardestan-IDE - Flutter port of the Java Swing patching IDE.
 class ArdestanApp extends StatelessWidget {
   const ArdestanApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Ardestan',
+      title: 'Ardestan-IDE',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF2046F0)),

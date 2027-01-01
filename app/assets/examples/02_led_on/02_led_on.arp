@@ -1,0 +1,7 @@
+{
+	"fqbn": "arduino:avr:uno",
+	"portName": null,
+	"boardName": "Arduino UNO",
+	"usePROGMEMforConnections": false,
+	"usePROGMEMforOutlets": false
+}

@@ -4,7 +4,7 @@
 			"instanceName": "serial_println_0",
 			"className": "serial_println",
 			"x": 954,
-			"y": 303,
+			"y": 389,
 			"w": 304,
 			"h": 16,
 			"numOfInlets": 3,
@@ -35,7 +35,7 @@
 			"instanceName": "trigger_0",
 			"className": "trigger",
 			"x": 570,
-			"y": 273,
+			"y": 359,
 			"w": 392,
 			"h": 16,
 			"numOfInlets": 1,
@@ -73,7 +73,7 @@
 			"instanceName": "trigger_1",
 			"className": "trigger",
 			"x": 9,
-			"y": 308,
+			"y": 394,
 			"w": 408,
 			"h": 16,
 			"numOfInlets": 1,
@@ -103,7 +103,7 @@
 			"instanceName": "serial_println_1",
 			"className": "serial_println",
 			"x": 878,
-			"y": 330,
+			"y": 434,
 			"w": 272,
 			"h": 16,
 			"numOfInlets": 3,
@@ -121,7 +121,7 @@
 			"instanceName": "serial_println_2",
 			"className": "serial_println",
 			"x": 725,
-			"y": 386,
+			"y": 526,
 			"w": 280,
 			"h": 16,
 			"numOfInlets": 3,
@@ -139,7 +139,7 @@
 			"instanceName": "serial_println_3",
 			"className": "serial_println",
 			"x": 648,
-			"y": 415,
+			"y": 573,
 			"w": 288,
 			"h": 16,
 			"numOfInlets": 3,
@@ -157,7 +157,7 @@
 			"instanceName": "serial_println_4",
 			"className": "serial_println",
 			"x": 571,
-			"y": 442,
+			"y": 618,
 			"w": 288,
 			"h": 16,
 			"numOfInlets": 3,
@@ -175,7 +175,7 @@
 			"instanceName": "serial_println_5",
 			"className": "serial_println",
 			"x": 800,
-			"y": 358,
+			"y": 480,
 			"w": 264,
 			"h": 16,
 			"numOfInlets": 3,
@@ -193,7 +193,7 @@
 			"instanceName": "serial_println_6",
 			"className": "serial_println",
 			"x": 181,
-			"y": 361,
+			"y": 465,
 			"w": 336,
 			"h": 16,
 			"numOfInlets": 3,
@@ -211,7 +211,7 @@
 			"instanceName": "serial_println_7",
 			"className": "serial_println",
 			"x": 69,
-			"y": 388,
+			"y": 510,
 			"w": 336,
 			"h": 16,
 			"numOfInlets": 3,
@@ -229,7 +229,7 @@
 			"instanceName": "serial_println_8",
 			"className": "serial_println",
 			"x": 15,
-			"y": 416,
+			"y": 556,
 			"w": 312,
 			"h": 16,
 			"numOfInlets": 3,
@@ -247,7 +247,7 @@
 			"instanceName": "serial_println_9",
 			"className": "serial_println",
 			"x": 9,
-			"y": 446,
+			"y": 604,
 			"w": 328,
 			"h": 16,
 			"numOfInlets": 3,
@@ -299,7 +299,7 @@
 			"instanceName": "serial_println_10",
 			"className": "serial_println",
 			"x": 9,
-			"y": 200,
+			"y": 252,
 			"w": 208,
 			"h": 16,
 			"numOfInlets": 3,
@@ -317,7 +317,7 @@
 			"instanceName": "symbol_0",
 			"className": "symbol",
 			"x": 617,
-			"y": 152,
+			"y": 190,
 			"w": 176,
 			"h": 16,
 			"numOfInlets": 2,
@@ -335,7 +335,7 @@
 			"instanceName": "int_0",
 			"className": "int",
 			"x": 477,
-			"y": 153,
+			"y": 191,
 			"w": 104,
 			"h": 16,
 			"numOfInlets": 2,
@@ -353,7 +353,7 @@
 			"instanceName": "float_0",
 			"className": "float",
 			"x": 330,
-			"y": 155,
+			"y": 193,
 			"w": 112,
 			"h": 16,
 			"numOfInlets": 2,
@@ -371,7 +371,7 @@
 			"instanceName": "string_0",
 			"className": "string",
 			"x": 9,
-			"y": 155,
+			"y": 193,
 			"w": 288,
 			"h": 16,
 			"numOfInlets": 2,
@@ -389,7 +389,7 @@
 			"instanceName": "symbol_1",
 			"className": "symbol",
 			"x": 832,
-			"y": 152,
+			"y": 190,
 			"w": 120,
 			"h": 16,
 			"numOfInlets": 2,
@@ -427,7 +427,25 @@
 			"src": "string_0",
 			"outletNo": 0,
 			"dest": "serial_println_10",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					13,
+					219.0
+				],
+				[
+					-1,
+					219.0
+				],
+				[
+					-1,
+					242.0
+				],
+				[
+					13.0,
+					242.0
+				]
+			]
 		},
 		{
 			"src": "serial_println_10",
@@ -439,127 +457,349 @@
 			"src": "trigger_0",
 			"outletNo": 1,
 			"dest": "serial_println_3",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					654.72,
+					512
+				],
+				[
+					652.0,
+					512
+				]
+			]
 		},
 		{
 			"src": "trigger_0",
 			"outletNo": 0,
 			"dest": "serial_println_4",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					574.0,
+					512
+				],
+				[
+					575.0,
+					512
+				]
+			]
 		},
 		{
 			"src": "serial_println_10",
 			"outletNo": 0,
 			"dest": "trigger_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					13,
+					278.0
+				],
+				[
+					37,
+					278.0
+				],
+				[
+					37,
+					349.0
+				],
+				[
+					574,
+					349.0
+				]
+			]
 		},
 		{
 			"src": "float_0",
 			"outletNo": 0,
 			"dest": "serial_println_10",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					334,
+					217.0
+				],
+				[
+					13.0,
+					217.0
+				]
+			]
 		},
 		{
 			"src": "trigger_2",
 			"outletNo": 3,
 			"dest": "symbol_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					138.3,
+					151
+				],
+				[
+					621.0,
+					151
+				]
+			]
 		},
 		{
 			"src": "trigger_1",
 			"outletNo": 0,
 			"dest": "serial_println_9",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					13.0,
+					420.0
+				],
+				[
+					-1,
+					420.0
+				],
+				[
+					-1,
+					594.0
+				],
+				[
+					13.0,
+					594.0
+				]
+			]
 		},
 		{
 			"src": "loadbang_0",
 			"outletNo": 0,
 			"dest": "trigger_2",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					11,
+					96.5
+				],
+				[
+					12,
+					96.5
+				]
+			]
 		},
 		{
 			"src": "trigger_1",
 			"outletNo": 3,
 			"dest": "serial_println_6",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					433.4,
+					451
+				],
+				[
+					185.0,
+					451
+				]
+			]
 		},
 		{
 			"src": "symbol_1",
 			"outletNo": 0,
 			"dest": "serial_println_10",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					836,
+					242.0
+				],
+				[
+					13.0,
+					242.0
+				]
+			]
 		},
 		{
 			"src": "symbol_0",
 			"outletNo": 0,
 			"dest": "serial_println_10",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					621,
+					238
+				],
+				[
+					13.0,
+					238
+				]
+			]
 		},
 		{
 			"src": "trigger_0",
 			"outletNo": 5,
 			"dest": "serial_println_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					977.6,
+					389.0
+				]
+			]
 		},
 		{
 			"src": "trigger_0",
 			"outletNo": 2,
 			"dest": "serial_println_2",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					735.44,
+					512
+				],
+				[
+					729.0,
+					512
+				]
+			]
 		},
 		{
 			"src": "trigger_2",
 			"outletNo": 2,
 			"dest": "int_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					96.2,
+					165
+				],
+				[
+					481.0,
+					165
+				]
+			]
 		},
 		{
 			"src": "int_0",
 			"outletNo": 0,
 			"dest": "serial_println_10",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					481,
+					226.0
+				],
+				[
+					13.0,
+					226.0
+				]
+			]
 		},
 		{
 			"src": "trigger_2",
 			"outletNo": 0,
 			"dest": "string_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					12.0,
+					161.0
+				],
+				[
+					13.0,
+					161.0
+				]
+			]
 		},
 		{
 			"src": "trigger_1",
 			"outletNo": 1,
 			"dest": "serial_println_8",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					153.13,
+					418.0
+				],
+				[
+					19.0,
+					418.0
+				]
+			]
 		},
 		{
 			"src": "trigger_0",
 			"outletNo": 3,
 			"dest": "serial_println_5",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					816.16,
+					389
+				],
+				[
+					804.0,
+					389
+				]
+			]
 		},
 		{
 			"src": "trigger_1",
 			"outletNo": 2,
 			"dest": "serial_println_7",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					293.27,
+					432.0
+				],
+				[
+					73.0,
+					432.0
+				]
+			]
 		},
 		{
 			"src": "trigger_2",
 			"outletNo": 4,
 			"dest": "symbol_1",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					180.4,
+					137.0
+				],
+				[
+					836.0,
+					137.0
+				]
+			]
 		},
 		{
 			"src": "trigger_2",
 			"outletNo": 1,
 			"dest": "float_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					54.1,
+					183.0
+				],
+				[
+					334.0,
+					183.0
+				]
+			]
 		},
 		{
 			"src": "trigger_0",
 			"outletNo": 4,
 			"dest": "serial_println_1",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					896.88,
+					417
+				],
+				[
+					882.0,
+					417
+				]
+			]
 		}
 	],
 	"comments": [
@@ -585,8 +825,8 @@
 		},
 		{
 			"x": 6,
-			"y": 462,
-			"comment": "----------------\n    inlets\n----------------\nThe trigger object receives an input value of any type.\nIt then converts the input value as specified by the argument(s)\nand outputs it from its outlets in right-to-left order.\n\nThe input value is converted as follows.\n\nbang:\n    anything, bang, symbol -\u003e bang \n    int, float             -\u003e 0 or 0.0 respectively.\n    string                 -\u003e neglected.\n    constant value         -\u003e the constant value itself. \n\nint:\n    bang                   -\u003e bang\n    anything, int          -\u003e the input integer value as it is.\n    float                  -\u003e the input value is converted to a float value.\n    symbol, string         -\u003e neglected.\n    constant value         -\u003e the constant value itself. \n\nfloat: \n    bang                   -\u003e bang\n    int                    -\u003e the input float value is truncated to an integer value.\n    anything, float        -\u003e the input float value as it is.\n    symbol, string         -\u003e neglected.\n    constant value         -\u003e the constant value itself. \n\nsymbol:\n    bang                   -\u003e bang\n    anything, symbol       -\u003e the input symbol value as it is.\n    int, float             -\u003e 0 or 0.0 as it is.\n    string                 -\u003e neglected.\n    constant value         -\u003e the constant value itself. \n\nstring:\n    bang                   -\u003e bang\n    symbol, int, float     -\u003e neglected.\n    anything, string       -\u003e the input string value as it is.\n    constant value         -\u003e the constant value itself. \n\n            \n\n   ",
+			"y": 842,
+			"comment": "----------------\n    inlets\n----------------\nThe trigger object receives an input value of any type.\nIt then converts the input value as specified by the argument(s)\nand outputs it from its outlets in right-to-left order.\n\nThe input value is converted as follows.\n\nbang:\n    anything, bang, symbol -> bang \n    int, float             -> 0 or 0.0 respectively.\n    string                 -> neglected.\n    constant value         -> the constant value itself. \n\nint:\n    bang                   -> bang\n    anything, int          -> the input integer value as it is.\n    float                  -> the input value is converted to a float value.\n    symbol, string         -> neglected.\n    constant value         -> the constant value itself. \n\nfloat: \n    bang                   -> bang\n    int                    -> the input float value is truncated to an integer value.\n    anything, float        -> the input float value as it is.\n    symbol, string         -> neglected.\n    constant value         -> the constant value itself. \n\nsymbol:\n    bang                   -> bang\n    anything, symbol       -> the input symbol value as it is.\n    int, float             -> 0 or 0.0 as it is.\n    string                 -> neglected.\n    constant value         -> the constant value itself. \n\nstring:\n    bang                   -> bang\n    symbol, int, float     -> neglected.\n    anything, string       -> the input string value as it is.\n    constant value         -> the constant value itself. \n\n            \n\n   ",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,
@@ -595,7 +835,7 @@
 		},
 		{
 			"x": 467,
-			"y": 462,
+			"y": 652,
 			"comment": "----------------\n    outlets\n----------------\nThe converted value(s).\n\n----------------\n   arguments\n----------------\nAny of bang (or b), int (or i), float (or f), symbol (or s),\nstring, or a constant value.\n",
 			"fontName": "Courier",
 			"fontSize": 12.0,
@@ -615,8 +855,8 @@
 		},
 		{
 			"x": 407,
-			"y": 188,
-			"comment": "Note that its internal symbol ID is printed out when printing a symbol\n(Ardestan does not keep the ID-to-name mapping, to avoid wasting the\nArduino\u0027s memory space). Hence, \u0027bang\u0027 and \u0027some_symbol\u0027 above will be\nconverted to their symbol IDs when printed by the serial_println\nobject on the left.",
+			"y": 260,
+			"comment": "Note that its internal symbol ID is printed out when printing a symbol\n(Ardestan does not keep the ID-to-name mapping, to avoid wasting the\nArduino's memory space). Hence, 'bang' and 'some_symbol' above will be\nconverted to their symbol IDs when printed by the serial_println\nobject on the left.",
 			"fontName": "Courier",
 			"fontSize": 12.0,
 			"r": 0,

@@ -79,7 +79,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   FlutterWindow window(project);
   Win32Window::Point origin(10, 10);
   Win32Window::Size size = RestoredWindowSize();
-  if (!window.Create(L"ardestan_app", origin, size)) {
+  if (!window.Create(L"Ardestan-IDE", origin, size)) {
     return EXIT_FAILURE;
   }
   window.SetQuitOnClose(true);

@@ -171,7 +171,17 @@
 			"src": "symbol_1",
 			"outletNo": 0,
 			"dest": "string_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					311,
+					258.0
+				],
+				[
+					139.0,
+					258.0
+				]
+			]
 		},
 		{
 			"src": "delay_0",
@@ -189,7 +199,17 @@
 			"src": "loadbang_0",
 			"outletNo": 0,
 			"dest": "delay_0",
-			"inletNo": 0
+			"inletNo": 0,
+			"points": [
+				[
+					139,
+					165.0
+				],
+				[
+					311.0,
+					165.0
+				]
+			]
 		}
 	],
 	"comments": [

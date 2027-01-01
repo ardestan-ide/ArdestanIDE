@@ -11,6 +11,7 @@
 
 #include "ArdestanIDs.h"
 #include "Ardestan.h"
+#include "ArdestanPin.h"
 #include "arobj_ain.h"
 
 //----------------------------------------------------------------------------
@@ -29,41 +30,8 @@ void init_func_ain (ARObject*       self        ,
 	if (argc < 1){
 		return;
 	}
-
-	if (argt[0] == ARMessageType::INT){
-		if (argv[0].i < 0 || 127 < argv[0].i){
-			return;
-		}
-		fields->pin_no = (int8_t)argv[0].i;
-		return;
-	}
-
-    if (argt[0] != ARMessageType::SYM_ID){
-    	return;
-    }
-
-    switch(argv[0].sym_id){
-    case ID_A0:
-    	fields->pin_no = A0;
-        break;
-    case ID_A1:
-    	fields->pin_no = A1;
-        break;
-    case ID_A2:
-    	fields->pin_no = A2;
-        break;
-    case ID_A3:
-    	fields->pin_no = A3;
-        break;
-    case ID_A4:
-    	fields->pin_no = A4;
-        break;
-    case ID_A5:
-    	fields->pin_no = A5;
-        break;
-    default:
-    	break;
-    }
+	//integer, D-name (D13) or A-name (A1); see ArdestanPin.h.
+	fields->pin_no = (int8_t)ardestan_pin_argument(argt[0], argv[0], 127);
 
     return;
 }

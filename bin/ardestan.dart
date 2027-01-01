@@ -108,6 +108,21 @@ Future<void> _info(List<String> args) async {
     stdout.writeln('  ${c.src}:${c.outletNo} -> ${c.dest}:${c.inletNo}');
   }
   stdout.writeln('comments: ${program.comments.length}');
+  stdout.writeln('images: ${program.images.length}');
+  for (final image in program.images) {
+    final data = program.imageData[image.data];
+    stdout.writeln('  ${image.id}: ${image.data} '
+        '(${data?.mime ?? 'missing data'}) at (${image.x}, ${image.y}) '
+        '${image.w}x${image.h}');
+  }
+  stdout.writeln('buttons: ${program.buttons.length}');
+  for (final button in program.buttons) {
+    final data = program.attachmentData[button.data];
+    stdout.writeln('  ${button.id}: "${button.label}" '
+        '(${button.kind}, ${data?.mime ?? 'missing data'}, '
+        '${button.fileName}) at (${button.x}, ${button.y}) '
+        '${button.w}x${button.h}');
+  }
 }
 
 Future<void> _validate(List<String> args) async {
