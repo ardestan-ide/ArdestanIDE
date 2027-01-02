@@ -99,6 +99,16 @@ access to GitHub; the library is cached under `app/.dart_tool`
 afterwards. No Flutter plugin is used, so Windows Developer Mode
 is not required.
 
+Dependency note: `app/pubspec.yaml` allows pdfrx_engine `^0.4.5`
+because pdfrx_engine 0.4.7 requires meta `^1.18.0` while some
+Flutter versions (e.g. 3.38.5) pin meta 1.17.0 in their SDK
+packages. On such Flutter, `flutter pub get` resolves
+pdfrx_engine 0.4.5 and downgrades the pdfrx_engine/meta entries
+in `app/pubspec.lock` locally; newer Flutter resolves 0.4.7 as
+recorded in the committed lock file. Both work (the PDF API used
+is identical) — please do not commit the locally downgraded
+lock file.
+
 ## Layout
 
 - `lib/`, `bin/` — core Dart package `ardestan` (patch model,

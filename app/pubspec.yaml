@@ -12,13 +12,24 @@ environment:
 # (not the pdfrx plugin), and its pdfium_dart dependency downloads
 # PDFium at build time through a Dart native-assets hook, so the
 # first build needs network access (cached under .dart_tool after).
+# The lower bound is 0.4.5, not 0.4.7: pdfrx_engine 0.4.7 requires
+# meta ^1.18.0, but some Flutter versions (e.g. 3.38.5) pin meta
+# 1.17.0 via the flutter/flutter_test SDK packages, so ^0.4.7 fails
+# version solving there. With ^0.4.5 the solver backtracks to
+# 0.4.5 (whose meta dependency is unpinned) on such Flutter and
+# uses 0.4.7 on newer Flutter; the API used here
+# (Pdfrx.pdfiumModulePath, pdfrxInitialize, PdfDocument.openData,
+# page render/dispose) is identical in both. pubspec.lock records
+# the newer resolution, so `flutter pub get` on Flutter 3.38.5
+# downgrades the pdfrx_engine/meta lock entries locally; that is
+# expected -- do not commit the downgraded lock file.
 dependencies:
   flutter:
     sdk: flutter
   ardestan:
     path: ../
   ffi: ^2.1.0
-  pdfrx_engine: ^0.4.7
+  pdfrx_engine: ^0.4.5
 
 dev_dependencies:
   flutter_test:

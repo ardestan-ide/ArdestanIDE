@@ -1,0 +1,5 @@
+# Ardestan main window — one check per line, keep each short and visual.
+A toolbar or menu bar is visible at the top
+A patch canvas area is visible and not blank white/black
+No error dialog or crash message is shown
+Text is rendered legibly, not as boxes or mojibake

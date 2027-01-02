@@ -486,18 +486,31 @@ void ${_triggerFuncOf(info)}(
 /// The stub help patch (`.arh` JSON) the Java wizard generates:
 /// a title comment and an abstract comment, no objects. Tab-indented
 /// like Gson's writer in Java, with no trailing newline. The saved
-/// font name is always `Courier` (Java converts the platform default
-/// font name to the Mac name when saving).
+/// font name is explicitly `Courier`, matching Java's stub
+/// generator (`UserDefinedObjectFileWriter.createHelpStabFile`
+/// sets `GUIFont.getDefaultFontName()` -- the Courier platform
+/// default, canonicalised to `Courier` on save -- on both
+/// comments). This is deliberately not the Arial default for new
+/// comment boxes ([ArComment.fontName] / Java
+/// `getDefaultCommentFontName()`), so the stub must name the font
+/// itself rather than inherit that default.
 String udoHelpPatchJson(ArClassInfo info) {
   final program = ArProgram(
     comments: [
-      ArComment(x: 1, y: 1, comment: info.className, fontSize: 30),
+      ArComment(
+        x: 1,
+        y: 1,
+        comment: info.className,
+        fontName: 'Courier',
+        fontSize: 30,
+      ),
       ArComment(
         x: 3,
         y: 40,
         comment:
             'This is a stab help file for the user-defined '
             'object: ${info.className}',
+        fontName: 'Courier',
         fontSize: 12,
       ),
     ],

@@ -292,6 +292,9 @@ void main() {
       expect(title['x'], 1);
       expect(title['y'], 1);
       expect(title['comment'], 'my_obj');
+      // Java's stub generator explicitly sets the Courier platform
+      // default font on both comments, even though new comment
+      // boxes default to Arial; the stub must not inherit Arial.
       expect(title['fontName'], 'Courier');
       expect(title['fontSize'], 30.0);
       final abstract = asJsonObject(comments[1]);
@@ -301,6 +304,7 @@ void main() {
         abstract['comment'],
         'This is a stab help file for the user-defined object: my_obj',
       );
+      expect(abstract['fontName'], 'Courier');
       expect(abstract['fontSize'], 12.0);
       // Tab-indented like Gson.
       expect(udoHelpPatchJson(info), contains('\n\t"instances"'));
